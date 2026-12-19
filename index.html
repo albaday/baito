@@ -400,10 +400,10 @@ function result(){stopTimer();$('phone').hidden=true;cur=null;$('cust').innerHTM
  ${gifts.length?`<div class="fb"><b>오늘 받은 것</b>${gifts.map(esc).join('<br>')}</div>`:''}
  ${wrong.length?`<div class="fb"><b>내일 아침 조회에서 복습할 표현</b>${wrong.map(w=>`<div>${esc(w.tag)} → ${w.a}</div>`).join('')}</div>`:'<div class="fb"><b>실수 없이 완벽한 근무였어요!</b></div>'}
  <p class="sys" style="margin-top:14px">내일은 점장님이 쉬는 날. 린 선배와 둘이서 근무해요.</p>
- <button class="next" id="buy">2일차 이어하기 · 2,900원</button>
+ <button class="next" id="buy">2일차 이어하기 (무료 체험)</button>
  ${again}<button class="btn2" id="home">처음 화면으로</button><div id="sv"></div>`;
  survey();
- $('buy').onclick=()=>{track('buy_click',{mode,real,score});$('modal').classList.add('on')};
+ $('buy').onclick=()=>{track('day2_click',{mode,real,score});hush();location.href='day2.html'};
  $('again').onclick=()=>{hush();if(mode==='easy')start('basic',false);else start('basic',true)};
  $('home').onclick=()=>{hush();intro()}}
 
