@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>알바 2일차 · 점장 없는 날</title>
-<meta name="claude:search" content="일본 편의점 아르바이트 2일차(점장 없는 날)를 체험하는 접객 일본어 게임 체험판. 출근 인사, 점장 지시 듣기, 손님 응대, 무작위 돌발 상황, 퇴근 인사, 선배와의 LINE까지 하루를 따라가며 일본어 대답을 고른다. 입문·기본 난이도, 출근 전 오늘의 단어, 후리가나 켜고 끄기, 선배 힌트, 점장 평가와 복습 목록.">
+<meta name="claude:search" content="일본 편의점 아르바이트 2일차(점장 없는 날)를 체험하는 접객 일본어 게임 체험판. 선배 지시 듣기, 튀김 주문, 택배 접수, 무작위 돌발 상황, 단골 손님의 클레임 사과와 확인, 선배에게 부탁하기, 교대 인사, 점장과의 LINE까지 하루를 따라가며 일본어 대답을 고른다. 입문·기본 난이도, 출근 전 오늘의 단어, 후리가나 켜고 끄기, 선배 힌트, 선배 평가와 복습 목록.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <header>
 <div class="sign"><b class="jp">ミナトマート</b><span id="dayLabel">2일차</span></div>
 <div class="stripe"></div>
-<div class="hud"><span>시급 <strong id="wage">¥1,100</strong></span><button class="fz jp" id="fz" aria-pressed="true">ふりがな ON</button><span>만족도 <strong id="score">0</strong> / <span id="max">26</span></span></div>
+<div class="hud"><span>시급 <strong id="wage">¥1,150</strong></span><button class="fz jp" id="fz" aria-pressed="true">ふりがな ON</button><span>만족도 <strong id="score">0</strong> / <span id="max">26</span></span></div>
 </header>
 
 <style>
@@ -232,7 +232,7 @@ const S=[
  after:[['sys','린 선배가 계산대 기록을 함께 확인해 줬어요. 어제 계산은 한 번만 찍혀 있었어요.'],['me','お待{ま}たせいたしました。昨日{きのう}のお会計{かいけい}は一回{いっかい}だけでした。','오래 기다리셨습니다. 어제 계산은 한 번뿐이었습니다.'],['tanaka','……そっか。ならいいや。','……그래요. 그럼 됐어요.']],leave:1},
 {id:'6',tag:'선배에게 부탁',who:'rin',enter:1,timer:15,sys:'저녁 7시. 계산대 앞에 손님이 다섯 명이나 줄을 섰어요. 린 선배는 매장 안쪽에서 상품을 정리하고 있어요.',p:'린 선배에게 뭐라고 할까요?',o:[
  {t:'レジお願{ねが}いできますか。',pre:'リンさん、',k:'(린 선배,) 계산대 부탁드려도 될까요?',r:2,e:'お願{ねが}いできますか는 선배나 동료에게 일을 부탁할 때 쓰는 정중한 표현이에요. 1일차에 점장님이 「品出{しなだ}し、お願{ねが}いできる？」라고 한 것의 정중한 버전이에요.',re:['rin','はーい、今{いま}行{い}く！','네~, 지금 갈게!']},
- {t:'レジ！',pre:'リンさん、',k:'(린 선배,) 계산대!',r:1,e:'급한 건 전해지지만 부탁하는 말이 빠져서 선배에게 명령하는 느낌이 나요.',re:['rin','お、おう、行{い}くね！','어, 어, 갈게!']},
+ {t:'レジ！',pre:'リンさん、',k:'(린 선배,) 계산대!',r:1,e:'급한 건 전해지지만 부탁하는 말이 빠져서 선배에게 명령하는 느낌이 나요.',re:['rin','あ、うん、行{い}くね！','아, 응, 갈게!']},
  {t:'レジに入{はい}ってもいいですか？',pre:'すみません、',k:'(저기요,) 제가 계산대에 들어가도 될까요?',r:-1,e:'내가 들어가도 되는지 허락을 구하는 말이 돼서 뜻이 반대예요. 지금은 선배가 와 줘야 해요.',re:['rin','え？もう入{はい}ってるよね？','어? 벌써 들어가 있잖아?']}],ng:['rin','あ、ごめん！今{いま}行{い}く！','아, 미안! 지금 갈게!'],
  after:[['me','次{つぎ}にお待{ま}ちのお客様{きゃくさま}、こちらへどうぞ。','다음 기다리시는 손님, 이쪽으로 오세요.']]},
 {id:'7',cond:'tanaka',who:'tanaka',enter:1,items:9,sys:'밤 9시, 다나카 씨가 다시 들어왔어요. 아까보다 표정이 부드러워요.',gift:'캔커피 1개 (다나카 씨)',
@@ -246,7 +246,7 @@ const S=[
  lines:[['rin','あとはナカイさんに任{まか}せて、上{あ}がろっか。','나머지는 나카이 씨한테 맡기고 퇴근하자.']],p:'나카이 씨에게 뭐라고 하고 나갈까요?',o:[
  {t:'お先{さき}に失礼{しつれい}します。',k:'먼저 실례하겠습니다.',r:2,e:'1일차 복습! 남아서 일하는 사람에게 하는 퇴근 인사예요. 1일차 단어 上{あ}がる(퇴근하다)도 다시 나왔어요.',re:['rin','ナカイさん、お先{さき}に〜！','나카이 씨, 먼저 갈게요~!']},
  {t:'お疲{つか}れ様{さま}でした。',k:'수고하셨습니다.',r:1,e:'틀리진 않지만, 이제부터 일하는 나카이 씨에게는 「お先{さき}に失礼{しつれい}します」가 더 맞아요.',re:['rin','ナカイさん、お先{さき}に〜！','나카이 씨, 먼저 갈게요~!']},
- {t:'お邪魔{じゃま}しました。',k:'실례했습니다. (남의 집을 나설 때)',r:-1,e:'남의 집에 놀러 갔다가 나올 때 하는 인사예요. 일터에서는 쓰지 않아요.',re:['rin','あはは、お客{きゃく}さんみたい！','아하하, 손님 같아!']}]},
+ {t:'お邪魔{じゃま}しました。',k:'실례했습니다. (남의 집을 나설 때)',r:-1,e:'남의 집이나 다른 회사를 방문했다가 나올 때 하는 인사예요. 내 일터에서 퇴근할 때 쓰면 손님처럼 들려요.',re:['rin','あはは、お客{きゃく}さんみたい！','아하하, 손님 같아!']}]},
 {id:'9',kind:'line',who:'',from:'boss',sys:'퇴근길, 휴대폰이 울려요. 이번엔 오노 점장님에게서 LINE이 왔어요.',
  lines:[['boss','今日{きょう}は二人{ふたり}でありがとう。大丈夫{だいじょうぶ}だった？','오늘 둘이서 고마워. 괜찮았어?']],p:'뭐라고 답장할까요? (점수 없음)',o:[
  {t:'はい、リンさんのおかげで無事{ぶじ}に終{お}わりました！',k:'네, 린 선배 덕분에 무사히 끝났습니다!',e:'점장님에게는 정중한 말(です・ます)로, 그리고 도와준 선배를 함께 언급하면 아주 좋은 답장이에요. 반말이던 린 선배와 다른 점을 느껴 보세요.',re:['boss','それはよかった！リンさんにも伝{つた}えとくね。','다행이다! 린 씨한테도 전해 둘게.']},
@@ -265,7 +265,7 @@ const C={boss:{name:'오노 점장',suit:'#2f8f6e',skin:'#efc8a0',hair:'#6b6b6b'
  kimura:{name:'기무라 씨',suit:'#7a6a4f',skin:'#e6b98f',hair:'#8d8d8d',rate:.95,pitch:.75},
  nakai:{name:'나카이 씨',suit:'#2f8f6e',skin:'#efc6a0',hair:'#3a2a1a',uni:1,rate:1,pitch:.95}};
 const MAX=26;
-const RANK=[[23,5,'二日目{ふつかめ}でこれはすごいよ！店長{てんちょう}に自慢{じまん}しとくね。','이틀째에 이건 대단해! 점장님한테 자랑해 둘게.',50],[18,4,'田中{たなか}さんの時{とき}、かっこよかったよ！','다나카 씨 때 멋있었어!',30],[13,3,'店長{てんちょう}なしでよく頑張{がんば}ったね。','점장님 없이 잘 버텼어.',20],[8,2,'謝{あやま}り方{かた}、一緒{いっしょ}に練習{れんしゅう}しよっか。','사과하는 법, 같이 연습하자.',10],[-99,1,'大丈夫{だいじょうぶ}、私{わたし}も最初{さいしょ}はボロボロだったよ。','괜찮아, 나도 처음엔 엉망이었어.',0]];
+const RANK=[[23,5,'二日目{ふつかめ}でこれはすごいよ！店長{てんちょう}に自慢{じまん}しとくね。','이틀째에 이건 대단해! 점장님한테 자랑해 둘게.',50],[18,4,'落{お}ち着{つ}いて対応{たいおう}できてたね！','침착하게 잘 대응했어!',30],[13,3,'店長{てんちょう}なしでよく頑張{がんば}ったね。','점장님 없이 잘 버텼어.',20],[8,2,'謝{あやま}り方{かた}、一緒{いっしょ}に練習{れんしゅう}しよっか。','사과하는 법, 같이 연습하자.',10],[-99,1,'大丈夫{だいじょうぶ}、私{わたし}も最初{さいしょ}はボロボロだったよ。','괜찮아, 나도 처음엔 엉망이었어.',0]];
 
 
 // ===== 도구 =====
@@ -407,7 +407,7 @@ async function evaluate(){const r=rank();await wait(300);line('sys','린 선배�
  if((badBy.tanaka||0)>=2){const t='田中{たなか}さん、最後{さいご}までちょっと怒{おこ}ってたね。謝{あやま}るときは、まず「申{もう}し訳{わけ}ございません」だよ。';bub('rin',t,'다나카 씨, 끝까지 좀 화나 있었지. 사과할 땐 먼저 申し訳ございません이야.');await speak(t,vo('rin'))}
  bub('rin',r[2],r[3]);await speak(r[2],vo('rin'));
  line('prompt',`린 선배 평가 ${'★'.repeat(r[1])}${'☆'.repeat(5-r[1])} · 만족도 ${score}/${MAX} · 시급 +${r[4]}엔`);
- $('wage').textContent='¥'+(1100+r[4]).toLocaleString('ja-JP')}
+ $('wage').textContent='¥'+(1150+r[4]).toLocaleString('ja-JP')}
 function result(){stopTimer();$('phone').hidden=true;cur=null;$('cust').innerHTML='';setItems(0);const r=rank();
  const key=mode==='easy'?'easy':real?'real':'basic';track('day_complete',{mode,real,score,stars:r[1],variant});
  const best=store.get('baito-d2-best',{});const prev=best[key];const isBest=prev!=null&&score>prev;if(prev==null||score>prev){best[key]=score;store.set('baito-d2-best',best)}
@@ -438,7 +438,7 @@ function pickVariant(){const all=S.filter(s=>s.rand).map(s=>s.id);let seen=store
  const v=pool[Math.floor(Math.random()*pool.length)];seen.push(v);store.set('baito-d2-seen',seen);return v}
 function unlock(){try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}loadVoices()}
 function start(m,r){mode=m;real=r;variant=pickVariant();steps=S.filter(s=>!s.rand||s.id===variant);idx=0;score=0;wrong=[];gifts=[];badBy={};cur=null;
- $('wage').textContent='¥1,100';$('phone').hidden=true;$('cust').innerHTML='';setItems(0);hud();track('day_start',{mode,real,variant});words(()=>run())}
+ $('wage').textContent='¥1,150';$('phone').hidden=true;$('cust').innerHTML='';setItems(0);hud();track('day_start',{mode,real,variant});words(()=>run())}
 function words(done){let i=0;$('phone').hidden=true;cur='rin';draw('happy');
  const show=()=>{const w=WORDS[i];talk.innerHTML=`<p class="sys">출근 전, 린 선배가 오늘 쓸 단어를 알려 줘요. (${i+1}/${WORDS.length})</p>
   <div class="word"><p class="jp big">${furi(w[0])}</p><p class="mean">${esc(w[1])}</p><p class="jp ex">${furi(w[2])}</p><p class="exk">${esc(w[3])}</p><button class="say" id="wSay" aria-label="다시 듣기">${ICON}</button></div>
@@ -453,11 +453,12 @@ $('fz').onclick=()=>{fOn=!fOn;setFuri(fOn)};
 $('mClose').onclick=()=>$('modal').classList.remove('on');
 $('pOpen').onclick=()=>$('pModal').classList.add('on');
 $('pClose').onclick=()=>$('pModal').classList.remove('on');
-function intro(){stopTimer();$('phone').hidden=true;cur='rin';draw('happy');setItems(0);score=0;mode='basic';real=false;hud();$('dayLabel').textContent='2일차';$('wage').textContent='¥1,100';
+function intro(){stopTimer();$('phone').hidden=true;cur='rin';draw('happy');setItems(0);score=0;mode='basic';real=false;hud();$('dayLabel').textContent='2일차';$('wage').textContent='¥1,150';
  const best=store.get('baito-d2-best',{});
  talk.innerHTML=`<p class="sys">미나토마트 아르바이트 2일차. 오늘은 점장님이 쉬는 날이라 린 선배와 둘이서 오후 5시부터 밤 10시까지 근무해요.</p>
  <div class="bub c"><p class="jp"><span class="who">린 선배</span>${furi('今日{きょう}は二人{ふたり}だけど、一緒{いっしょ}に頑張{がんば}ろう！')}<small>오늘은 둘뿐이지만 같이 힘내자!</small></p></div>
  <div class="fb">점장님, 선배, 손님의 일본어를 듣고 하나씩 올라오는 대답 중 하나를 고르세요. 모르겠으면 린 선배에게 물어볼 수 있어요. 한자 위 읽기(ふりがな)는 위 버튼으로 끄고 켤 수 있어요. 소리를 켜고 시작해 주세요.</div>
+ <p class="best" style="margin-top:4px">1일차를 아직 안 했다면 <a href="index.html" style="color:var(--teal)">1일차부터 하기</a></p>
  <p class="prompt">일본어 수준을 골라 주세요</p>
  <button class="mode" id="goEasy"><b>입문</b><span>일본어 처음이에요 · 선택지 뜻이 처음부터 보이고, 힌트를 써도 감점이 없어요</span></button>
  <button class="mode" id="goBasic"><b>기본</b><span>어느 정도 해요 · 뜻은 답한 뒤에 보이고, 한 번 끝내면 제한 시간 있는 실전 근무가 열려요</span></button>
