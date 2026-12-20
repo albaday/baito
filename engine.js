@@ -54,6 +54,8 @@ const ITEMS={1:'<rect x="150" y="186" width="58" height="22" rx="4" fill="#fff"/
  7:'<rect x="160" y="160" width="80" height="48" rx="3" fill="#c79a5b"/><path d="M160 172 h80" stroke="#a87d43" stroke-width="3"/><rect x="194" y="160" width="12" height="48" fill="#e3c38c"/><rect x="214" y="180" width="20" height="14" fill="#fff"/>',
  9:'<rect x="188" y="172" width="22" height="36" rx="4" fill="#5b3a26"/><rect x="188" y="182" width="22" height="14" fill="#e8d5b5"/><rect x="191" y="168" width="16" height="6" rx="2" fill="#b0b8c0"/>'};
 
+Object.assign(C,D.chars||{});Object.assign(ITEMS,D.items||{});
+
 // ===== 도구 =====
 const $=id=>document.getElementById(id);
 const talk=$('talk');
@@ -101,11 +103,14 @@ function face(m){const c=C[cur];if(!c)return'';
  const stub=c.cap?'<g fill="#7a5a44" opacity=".35"><circle cx="186" cy="128" r="1.6"/><circle cx="194" cy="131" r="1.6"/><circle cx="202" cy="132" r="1.6"/><circle cx="210" cy="131" r="1.6"/><circle cx="218" cy="128" r="1.6"/></g>':'';
  const base=`<path d="M140 210 q0 -62 60 -66 q60 4 60 66z" fill="${c.suit}"/>`;
  const body=c.uni?`${base}<path d="M184 148 l16 18 l16 -18" stroke="#fff" stroke-width="3" fill="none"/><rect x="214" y="170" width="26" height="12" rx="2" fill="#fff"/><rect x="217" y="174" width="20" height="3" fill="#2f8f6e"/>`
+  :c.tee?`${base}<path d="M184 148 q16 12 32 0" stroke="#fff" stroke-width="3" fill="none"/>`
   :c.hood?`${base}<path d="M186 150 l14 18 l14 -18" stroke="#fff" stroke-width="3" fill="none"/>`
   :c.bun?`${base}<path d="M200 150 v60" stroke="#fff" stroke-width="2" stroke-dasharray="2 8"/>`
   :c.cap?`${base}<path d="M170 160 v50 M230 160 v50" stroke="#465565" stroke-width="4"/><rect x="176" y="176" width="16" height="12" rx="2" fill="#465565"/>`
   :`${base}<path d="M188 146 l12 22 l12 -22z" fill="#fff"/><path d="M198 152 l2 22 l2 -22z" fill="#c0392b"/>`;
- return `${body}<rect x="190" y="130" width="20" height="18" fill="${c.skin}"/><ellipse cx="200" cy="104" rx="34" ry="38" fill="${c.skin}"/>${hair}${eye}${glass}${mous}${stub}${mouth}${c.bun?'<path d="M180 116 q-4 4 0 8 M220 116 q4 4 0 8" stroke="#c98" stroke-width="2" fill="none"/>':''}`}
+ const pack=c.pack?'<path d="M172 150 q-6 30 -2 60 M228 150 q6 30 2 60" stroke="#4a3426" stroke-width="9" fill="none"/><path d="M164 196 h10 M226 196 h10" stroke="#c9a227" stroke-width="3"/>':'';
+ const flag=c.flag?'<path d="M262 54 v156" stroke="#6b6b6b" stroke-width="3"/><path d="M262 56 h38 l-9 11 l9 11 h-38z" fill="#ffc531"/><circle cx="262" cy="52" r="4" fill="#6b6b6b"/>':'';
+ return `${flag}${body}${pack}<rect x="190" y="130" width="20" height="18" fill="${c.skin}"/><ellipse cx="200" cy="104" rx="34" ry="38" fill="${c.skin}"/>${hair}${eye}${glass}${mous}${stub}${mouth}${c.bun?'<path d="M180 116 q-4 4 0 8 M220 116 q4 4 0 8" stroke="#c98" stroke-width="2" fill="none"/>':''}`}
 function draw(m){mood=m;$('cust').innerHTML=face(m)}
 function setItems(n){$('items').innerHTML=ITEMS[n]||''}
 async function enter(){const g=$('cust');g.classList.add('out');await wait(50);draw('normal');await wait(30);g.classList.remove('out');await wait(450)}
