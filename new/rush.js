@@ -46,9 +46,9 @@ function brief(){const n=store.get('rush-plays',0);noVoice=!voices.length;const 
  speak(ja,{pitch:.8,rate:1});$('#go').onclick=()=>{hush();start(rule)};$('#bk').onclick=()=>home();scrollTo(0,0)}
 
 /* ── 손님 순서 ── */
-function maker(rule,first){const x={[rule&&rule.id]:1},yam0=store.get('rush-yamada',null),h=yam0?{...yam0.h,known:1}:WHO.yamada.habit(x);if(!yam0)G0=h;let i=0,visit=0,bag=[],prev=[];const yam=yam0?[1+R(4)]:[1,4+R(2)];
- return()=>{let w,lv;if(yam.includes(i))w='yamada';else{if(!i&&first)w='tanaka';else{const all=()=>['suzuki','sato','miyamoto','emma','kimura','tanaka'].sort(()=>Math.random()-.5),ok=()=>bag.findIndex(k=>!prev.includes(k));if(ok()<0)bag=[...bag,...all().filter(k=>!bag.includes(k))];w=bag.splice(ok(),1)[0]}}
-  lv=!i&&first?0:i<4?1:i<8?2:3;i++;prev=[prev[prev.length-1],w];const o=WHO[w].order(lv,x,h,w==='yamada'?visit++:0);o.id=w;o.goods=[...o.goods];if(rule&&rule.id==='oshi')o.want.oshi=1;o.pat=1;return o}}
+function maker(rule,first){const x={[rule&&rule.id]:1},yam0=store.get('rush-yamada',null),h=yam0?{...yam0.h,known:1}:WHO.yamada.habit(x);if(!yam0)G0=h;let i=0,visit=0,bag=[],prev=[];const yam=first?(yam0?[3]:[3,7]):yam0?[1+R(4)]:[1,4+R(2)],intro=first?['tanaka','kimura','miyamoto','','suzuki','emma']:[];
+ return()=>{let w,lv;if(yam.includes(i))w='yamada';else{if(intro[i])w=intro[i];else{const all=()=>['suzuki','sato','miyamoto','emma','kimura','tanaka'].sort(()=>Math.random()-.5),ok=()=>bag.findIndex(k=>!prev.includes(k));if(ok()<0)bag=[...bag,...all().filter(k=>!bag.includes(k))];w=bag.splice(ok(),1)[0]}}
+  lv=!i&&first?0:i<(first?6:4)?1:i<(first?10:8)?2:3;i++;prev=[prev[prev.length-1],w];const o=WHO[w].order(lv,x,h,w==='yamada'?visit++:0);o.id=w;o.goods=[...o.goods];if(rule&&rule.id==='oshi')o.want.oshi=1;o.pat=1;o.no=i-1;return o}}
 
 /* ── 화면 틀 (이야기 장면도 같이 쓴다) ── */
 const hudHTML=(ck,pct,label,right)=>`<div class="hud"><button class="pz" id="pz" aria-label="일시정지"><svg viewBox="0 0 20 20"><path d="M6 3 V17 M14 3 V17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div class="clock" id="ck">${ck}</div><div><div class="day"><i id="dy" style="width:${pct}%"></i></div><small id="cb">${label}</small></div><div class="rt">${right}</div></div>`;
@@ -71,10 +71,14 @@ function start(rule){const first=!store.get('rush-plays',0),next=maker(rule,firs
  g.iv=setInterval(()=>{if(G!==g)return clearInterval(g.iv);const n=performance.now(),dt=Math.min(.25,(n-last)/1000);last=n;tick(dt)},100);
  enter();scrollTo(0,0)}
 
+// 첫 러시: 손님 순서대로 도구가 열린다
+const OPEN=[['chop'],['heat'],['straw','bag'],['oshi'],['spoon']],NEWTIP=['','새 도구: 데우기! 3초쯤 기다리면 따뜻해져요.','새 도구: 빨대와 봉투!','새 도구: 물수건!','새 도구: 숟가락! 이제 전부 모였어요.'];
+const opened=k=>!G.first||!G.c||OPEN.slice(0,G.c.no+1).some(a=>a.includes(k));
+function locks(){$('#pan').querySelectorAll('.tool').forEach(b=>{const k=b.dataset.k,o=opened(k);b.classList.toggle('lk',!o);b.disabled=!o;b.classList.toggle('new',!!(G.first&&G.c&&G.c.no&&(OPEN[G.c.no]||[]).includes(k)))})}
 function panel(){$('#pan').innerHTML=`<div class="say"><span id="tip"></span>${G.rule&&mode!=='real'?`<em class="jp">${mode==='easy'?G.rule.short[1]:furi(G.rule.short[0])}</em>`:''}</div><div class="tray" id="tray"></div>
  <div class="tools">${Object.keys(TOOL).map(k=>`<button class="tool" data-k="${k}" aria-label="${plain(TOOL[k][0])}">${k==='heat'?'<div class="run"></div>':''}${icon(k)}<span>${word(k)}</span></button>`).join('')}</div>
  <div class="acts"><button id="again">${two('もう一度{いちど}お願{ねが}いします','다시 말해 주세요')}</button><button class="go" id="give">${two('お待{ま}たせいたしました！','다 챙겼으면 건네기')}</button></div>`;
- $('#pan').querySelectorAll('.tool').forEach(b=>b.onclick=()=>tool(b.dataset.k,b));$('#again').onclick=again;$('#give').onclick=give;tray()}
+ $('#pan').querySelectorAll('.tool').forEach(b=>b.onclick=()=>tool(b.dataset.k,b));$('#again').onclick=again;$('#give').onclick=give;tray();locks()}
 // 손님 말이 남아 있으면(말을 바꿀 사토 포함) 건네기 버튼을 잠근다
 const speaking=c=>!!c&&(c.talking||!c.heard||!!(c.later&&!c.changed));
 function lockGive(){const b=$('#give');if(!b||!G||!G.c)return;const w=speaking(G.c)||G.busy;b.disabled=w;const k=w?'w':'g';if(b.dataset.k===k)return;b.dataset.k=k;b.innerHTML=w?'<span class="dots"><i></i><i></i><i></i></span><small>손님이 말하는 중</small>':two('お待{ま}たせいたしました！','다 챙겼으면 건네기')}
@@ -89,7 +93,7 @@ async function enter(){const g=G;G.busy=true;const c=G.c=G.line.shift();if(G.t<L
  const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.id,'normal');drawLine();$('#bub').innerHTML='';$('#goods').innerHTML='';void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await wait(300);if(G!==g)return;
  const xs=c.goods.length>1?[36,56.5]:[43];$('#goods').innerHTML=c.goods.map((k,i)=>`<button class="good" data-i="${i}" aria-label="${GOOD[k][1]} 바코드 찍기" style="left:${xs[i]}%;width:${GOOD[k][2]/4}%;bottom:8.6%;animation-delay:${i*.08}s"><img src="stage/${k}.webp" alt="">${STEAM.replace('class="steam"','class="steam" hidden')}</button>`).join('');
  $('#goods').querySelectorAll('.good').forEach(b=>b.onclick=()=>item(+b.dataset.i,b));
- tray();G.busy=false;coach();talk(c.lines,true)}
+ tray();locks();G.busy=false;coach();talk(c.lines,true)}
 
 /* 손님이 말한다. 최근 두 마디만 말풍선에 남는다 */
 async function talk(lines,orig){const c=G.c,g=G;hush();const me=tok;c.unsaid=lines.length;c.talking=true;
@@ -105,6 +109,7 @@ function pop(t,k=''){const d=document.createElement('div');d.className='pop '+k;
 /* 첫 손님 때만 순서를 알려 준다 */
 function coach(){const c=G.c;if(!c||c.done)return;document.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));
  if(G.aim)return tip('무엇을 데울까요? 상품을 누르세요.');
+ if(G.first&&NEWTIP[c.no]&&!c.heard)return tip(NEWTIP[c.no]);
  if(!(G.first&&G.n===0))return tip(G.heat?'데우는 동안 다른 걸 챙겨요.':c.scan.length<c.goods.length?'바코드를 찍고, 들은 것만 챙겨요.':'부탁한 것만 챙겨서 건네요.');
  if(c.scan.length<c.goods.length){tip('먼저 상품을 눌러 바코드를 찍어요.');$('#goods').querySelectorAll('.good').forEach(b=>b.classList.add('hint'));return}
  const k=Object.keys(c.give).find(k=>c.give[k]<c.want[k]);
@@ -117,7 +122,7 @@ function tick(dt){const c=G.c;if(!c||G.pause)return;lockGive();
  if(G.busy||c.done)return;
  G.t=Math.min(LEN,G.t+dt);const m=Math.floor(G.t/LEN*60);$('#ck').textContent=m>=60?'20:00':'19:'+String(m).padStart(2,'0');$('#dy').style.width=G.t/LEN*100+'%';
  if(G.t>=LEN&&!G.last){G.last=1;G.line=[];drawLine();$('#cb').textContent='마지막 손님!'}
- if(PAT[mode]&&!(G.first&&!G.n)){if(!speaking(c))c.pat-=dt/(PAT[mode]*WHO[c.id].pat);G.line.forEach(q=>q.pat=Math.max(.5,q.pat-dt/(PAT[mode]*3)));
+ if(PAT[mode]&&!(G.first&&G.n<3)){if(!speaking(c))c.pat-=dt/(PAT[mode]*WHO[c.id].pat);G.line.forEach(q=>q.pat=Math.max(.5,q.pat-dt/(PAT[mode]*3)));
   document.querySelectorAll('.wp i').forEach((e,i)=>{if(G.line[i])e.style.transform=`scaleX(${G.line[i].pat})`})}
  const p=$('#pat');p.hidden=!PAT[mode];p.firstChild.style.transform=`scaleX(${Math.max(0,c.pat)})`;p.className='pat'+(c.pat<.25?' low':c.pat<.55?' mid':'');
  if(c.pat<.25&&!c.cross){c.cross=1;Actor.set('worry')}

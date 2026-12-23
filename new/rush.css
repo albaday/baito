@@ -176,3 +176,5 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .srow.hint,.sg.hint{animation:hint .7s infinite alternate}.sg.hint{border-radius:12px}.srow.hint{overflow:visible}
 .blink{background:var(--sun);color:#17302b;border-radius:14px;text-decoration:none!important;animation:hint .7s infinite alternate}
 .soon{margin-top:12px;border:2.5px dashed var(--line);border-radius:16px;padding:10px 14px;color:var(--mute)}.soon b{display:block}.soon small{font-size:13.5px}
+.tool.lk{background:none;border:2.5px dashed var(--line);box-shadow:none;cursor:default}.tool.lk>*{visibility:hidden}.tool.new{animation:newt .5s 4 alternate}@keyframes newt{to{box-shadow:0 0 0 5px #ffc531}}
+.ask small{font-weight:500;font-size:13.5px;color:var(--mute);display:block}.more{font-size:14px;color:var(--mute);margin:6px 2px 0!important}
