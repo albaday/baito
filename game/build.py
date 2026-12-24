@@ -3,6 +3,7 @@ open('site/rush.css','w').write(''.join(open(f'css/{n}.css').read() for n in ('r
 import glob,base64,json,os
 b=lambda f:'data:image/webp;base64,'+base64.b64encode(open(f,'rb').read()).decode()
 I={}
+VO=glob.glob('voice/clips/*.json') if os.environ.get('VOICES') else []  # VOICES=1 이면 녹음한 목소리를 넣는다
 for f in sorted(glob.glob('site/char/*.webp')):
     n=os.path.basename(f)[:-5]
     pass
@@ -10,6 +11,7 @@ for f in sorted(glob.glob('site/char/*.webp')):
 for f in sorted(glob.glob('site/stage/*.webp')): I['stage/'+os.path.basename(f)[:-5]]=b(f)
 import re
 JS=['rush','day','days','story','events','book','day2','day3','day4','boot'];js='\n'.join(open(f'site/{n}.js').read() for n in JS if os.path.exists(f'site/{n}.js'))
+if VO: js=js.replace("app.innerHTML='<p style=",'VOICE='+json.dumps({os.path.basename(f)[:-5]:json.load(open(f)) for f in VO},ensure_ascii=False)+";\napp.innerHTML='<p style=",1)
 assert js.count('OPEN_ALL=false')==1;js=js.replace('OPEN_ALL=false','OPEN_ALL=true')
 def r(a,c,n):
     global js
@@ -25,4 +27,4 @@ h=h.replace('<link rel="stylesheet" href="rush.css">','<style>'+__import__('re')
 h=h.replace('<script src="actor.js"></script>','<script>const IMG='+json.dumps(I)+';</script>\n<script>'+open('site/actor.js').read()+'</script>')
 h=h.replace('<script src="orders.js"></script>','<script>'+open('site/orders.js').read()+'</script>').replace('<script src="puppet.js"></script>','<script>'+open('site/puppet.js').read()+'</script>').replace('<script src="rush.js"></script>','<script>'+js+'</script>')
 assert 'src="orders' not in h and 'src="rush' not in h
-open('dist.html','w').write(h);print(len(h))
+open(os.environ.get('OUT','dist.html'),'w').write(h);print(len(h))

@@ -16,6 +16,9 @@ let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices().filter(v=>
 let tok=0;
 // 녹음한 목소리: VOICE[누가][말] = {src, len(ms), env(크기)}. 없는 말은 기기 음성으로 읽는다
 let VOICE=null;const AU=new Audio();AU.preload='auto';
+// 아이폰은 화면을 누르는 순간에 한 번 재생해 둬야 그 뒤로 소리가 난다
+const HUSH='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
+addEventListener('pointerup',function un(){if(!VOICE||!AU.paused)return;removeEventListener('pointerup',un,true);AU.src=HUSH;const p=AU.play();if(p)p.catch(()=>{})},true);
 const vkey=t=>plain(t).replace(/[\s\u3000「」♪]/g,'');
 function clipOf(ja,o){const k=vkey(ja),w=o.who||(o.lip&&Actor.id)||'';if(window.__said)window.__said(w,ja);if(!VOICE)return null;if(VOICE[w]&&VOICE[w][k])return VOICE[w][k];if(!w||o.any)for(const x in VOICE)if(VOICE[x][k])return VOICE[x][k];return null}
 const mute=()=>!voices.length&&!VOICE;

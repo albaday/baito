@@ -2,3 +2,5 @@ dist.html
 shots/
 __pycache__/
 demo/
+voice/clips/
+voice.html
