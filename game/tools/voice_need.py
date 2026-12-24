@@ -8,7 +8,7 @@ def tts(x):
 N=json.load(open('voice/need.json'));S=json.load(open('voice/script.json'))
 G5=[['唐揚{からあ}げ'],['カップ麺{めん}']]
 goods=['カップ麺{めん}','みかん','アイス','パン','お弁当{べんとう}','唐揚{からあ}げ','お茶{ちゃ}','牛乳{ぎゅうにゅう}','コーヒー','缶{かん}コーヒー','ビール']
-MOOD={'me':'[cheerful] [energetic]','rin':'[bright] [friendly]','tencho':'[warm]','nakai':'[relaxed]','yamada':'[gruff]','tanaka':'[polite]','suzuki':'[gentle]','emma':'[cheerful] [slight foreign accent]','leo':'[cheerful] [strong American accent]','miyamoto':'[calm] [polite]','sato':'[shy]','kimura':'[low voice] [curt]','mori':'[energetic]'}
+MOOD={'me':'[cheerful] [energetic]','rin':'','tencho':'','nakai':'','yamada':'[deep voice] [relaxed]','tanaka':'','suzuki':'','emma':'[cheerful]','leo':'[strong American accent]','miyamoto':'[friendly]','sato':'','kimura':'','mori':'[low voice] [firm]'}
 def mood(x):
     s=x['scene'];w=x['who']
     if w=='rin' and s=='촛불 하나':return '[soft] [shy]'
@@ -17,11 +17,11 @@ def mood(x):
     return MOOD[w]
 no=max(o['no'] for o in S)+1;out=[];by={}
 for x in N:by.setdefault((x['who'],mood(x)),[]).append(x['ja'])
-by[('rin','[bright] [friendly] ')]=goods
+by[('rin',' ')]=goods
 for (w,m),L in by.items():
     k=-(-len(L)//11);n=-(-len(L)//k)
     for q in range(0,len(L),n):
-        p=L[q:q+n];T=[tts(l) for l in p];txt='\n[pause]\n'.join((m.strip()+' ' if i%4==0 else '')+t for i,t in enumerate(T))
+        p=L[q:q+n];T=[tts(l) for l in p];txt='\n[pause]\n'.join((m.strip()+' ' if i%4==0 and m.strip() else '')+t for i,t in enumerate(T))
         S.append({'who':w,'part':q//n+1,'of':k,'no':no,'lines':[{'tts':t,'ja':[l]} for t,l in zip(T,p)],'text':'|'.join(T)});out.append({'no':no,'who':w,'n':len(p),'text':txt});no+=1
 json.dump(out,open('/tmp/rec.json','w'),ensure_ascii=False,indent=1)
 if '-w' in sys.argv:json.dump(S,open('voice/script.json','w'),ensure_ascii=False,indent=0)
