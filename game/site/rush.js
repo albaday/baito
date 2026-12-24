@@ -20,7 +20,9 @@ let VOICE=null;const AU=new Audio();AU.preload='auto';
 const HUSH='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA==';
 addEventListener('pointerup',function un(){if(!VOICE||!AU.paused)return;removeEventListener('pointerup',un,true);AU.src=HUSH;const p=AU.play();if(p)p.catch(()=>{})},true);
 const vkey=t=>plain(t).replace(/[\s\u3000「」♪]/g,'');
-function clipOf(ja,o){const k=vkey(ja),w=o.who||(o.lip&&Actor.id)||'';if(window.__said)window.__said(w,ja);if(!VOICE)return null;if(VOICE[w]&&VOICE[w][k])return VOICE[w][k];for(const x in VOICE)if(VOICE[x][k])return VOICE[x][k];return null}
+function clipOf(ja,o){const k=vkey(ja),w=o.who||(o.lip&&Actor.id)||'';if(window.__said)window.__said(w,ja);if(!VOICE)return null;if(VOICE[w]&&VOICE[w][k])return VOICE[w][k];if(w)return null;const x=teller(ja);return x?VOICE[x][k]:null}
+// 이 말을 녹음한 사람. 손님 말이면 그 손님, 내가 할 말이면 me
+const teller=(ja,like)=>{if(!VOICE)return like||'';const k=vkey(ja);if(like&&VOICE[like]&&VOICE[like][k])return like;return['yamada','tanaka','suzuki','sato','miyamoto','emma','kimura','leo','mori','nakai','rin','tencho','me'].find(x=>VOICE[x]&&VOICE[x][k])||''};
 const mute=()=>!voices.length&&!VOICE;
 function hush(){tok++;if(!AM.paused&&PAUSED)AM.pause();try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
 function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(!d){d=1;if(me===tok&&Actor.el&&o.lip)Actor.hush();res(me===tok)}},open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;emote(ja,est);Actor.talk(kana(ja),o.rate||1)}};

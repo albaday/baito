@@ -2,7 +2,7 @@
 const CAST={nakai:{n:'나카이',tag:'야간 근무',pitch:.85,rate:.85},mori:{n:'모리',tag:'관광 가이드',pitch:1,rate:1.1},leo:{n:'레오',tag:'여행 온 대학생',pitch:1.05,rate:.95},rin:{n:'린 선배',tag:'2년 차',pitch:1.3,rate:1.05},tencho:{n:'오노 점장',tag:'점장',pitch:.8,rate:1}};
 const who=id=>CAST[id]||WHO[id],BASE=1100;
 const note=()=>store.get('baito2-note',[]);
-function noteAdd(ls){const n=note();for(const l of ls){if(!l||!l.ja)continue;if(DAY){const t=DAY.miss.find(x=>x.ja===l.ja);if(t)t.c++;else DAY.miss.push({ja:l.ja,ko:l.ko,c:1,q:l.k&&typeof l.r!=='number'?1:0})}const f=n.find(x=>x.ja===l.ja);if(f){f.c++;f.t=Date.now()}else n.push({ja:l.ja,ko:l.ko,c:1,t:Date.now()})}store.set('baito2-note',n.slice(-80))}
+function noteAdd(ls){const n=note();for(const l of ls){if(!l||!l.ja)continue;if(DAY){const t=DAY.miss.find(x=>x.ja===l.ja);if(t)t.c++;else DAY.miss.push({ja:l.ja,ko:l.ko,c:1,q:l.k&&typeof l.r!=='number'?1:0})}const f=n.find(x=>x.ja===l.ja);if(f){f.c++;f.t=Date.now()}else n.push({ja:l.ja,ko:l.ko,c:1,t:Date.now(),w:l.w||Actor.id||''})}store.set('baito2-note',n.slice(-80))}
 const EXIT={};const alive=d=>{if(DAY!==d)throw EXIT};
 
 /* ── 장면 도구 ── */
