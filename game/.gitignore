@@ -3,4 +3,5 @@ shots/
 __pycache__/
 demo/
 voice/clips/
+voice/pack/
 voice.html

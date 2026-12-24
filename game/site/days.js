@@ -29,7 +29,7 @@ async function tell(d,q,os,note='정답은 없어요.'){alive(d);$('#pan').inner
 /* ── 하루 돌리기 ── */
 const DAYS={1:{title:'처음 듣는 손님들',sub:'듣고 챙기기',who:'rin',ev:EVAL,sc:[['출근',s1],['상품 진열',s2],['길 안내',s3],['저녁 러시',s4],['잃어버린 물건',s5],['퇴근',s6],['퇴근길 LINE',s7]]}};
 const dayRec=n=>store.get('baito2-day'+n,{})||{},wage=n=>BASE+Array.from({length:n-1},(_,i)=>store.get('baito2-raise'+(i+1),0)).reduce((a,b)=>a+b,0);
-async function runDay(n,from){if(n>LAST)return home();const sv=from?store.get('baito2-save',null):null,D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{}};if(sv)mode=sv.mode;noVoice=mute();
+async function runDay(n,from){if(n>LAST)return home();await voiceFor(n);const sv=from?store.get('baito2-save',null):null,D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{}};if(sv)mode=sv.mode;noVoice=mute();
  try{for(;d.i<D.sc.length;d.i++){store.set('baito2-save',{n,i:d.i,got:d.got,max:d.max,rush:d.rush,miss:d.miss,x:d.x,mode});await D.sc[d.i][1](d);alive(d)}
   store.set('baito2-save',null);payday(d)}catch(e){if(e!==EXIT)throw e}}
 const day1=from=>runDay(1,from);

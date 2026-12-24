@@ -2,6 +2,7 @@
 import re,shutil,subprocess
 subprocess.check_call(['python3','build.py'])
 shutil.rmtree('demo',ignore_errors=True);shutil.copytree('site','demo')
+if __import__('os').path.isdir('voice/pack'):shutil.copytree('voice/pack','demo/voice')
 d=open('site/day4.js').read();m=re.search(r"DAYS\[4\]=\{title:'[^']*',sub:'[^']*',who:'nakai',night:1,tease:'[^']*'",d).group(0)
 open('demo/day4.js','w').write('// 4일차는 준비 중\n'+m+',ev:[],sc:[]};\n')
 b=open('demo/book.js').read();b=re.sub(r",4:\[('[^']*'),'[^']*'\]",'',b);b=re.sub(r",4:'[^']*'",'',b);open('demo/book.js','w').write(b)

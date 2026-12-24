@@ -34,6 +34,9 @@ prev=0;warn=0
 for q,((s,e),l) in enumerate(zip(cut,L)):
     a,b=seg[s][0],seg[e-1][1];g0=a-(seg[s-1][1] if s else 0);g1=(seg[e][0] if e<M else len(x)/SR)-b
     a0,b0=max(0,a-min(.06,g0/2)),min(len(x)/SR,b+min(.16,g1/2));y=(x[int(a0*SR):int(b0*SR)]*gain).copy();y=np.tanh(y/.9)*.9 if abs(y).max()>.9 else y
+    # 대사마다 크기를 고르게: 큰 말은 줄이고 작은 말은 키운다. 점장은 조금 더 조용하게
+    m=len(y)//480;v=10*np.log10((y[:m*480].reshape(m,480)**2).mean(1)+1e-9);v=10*np.log10((10**(v[v>v.max()-25]/10)).mean());y*=10**(np.clip(.8*({'tencho':-21}.get(o['who'],-18)-v),-9,7)/20)
+    y=np.tanh(y/.9)*.9 if abs(y).max()>.9 else y
     n=int(.012*SR);y[:n]*=np.linspace(0,1,n);n=int(.05*SR);y[-n:]*=np.linspace(1,0,n)
     mp=subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar',str(SR),'-ac','1','-i','-','-b:a','48k','-map_metadata','-1','-f','mp3','-'],input=(y*32767).clip(-32768,32767).astype('<i2').tobytes(),capture_output=True,check=True).stdout
     h=SR//50;e2=np.array([np.sqrt((y[max(0,i-180):i+h+180]**2).mean()) for i in range(0,len(y)-h,h)]);d2=20*np.log10(e2+1e-6);t=np.percentile(d2,95);env=''.join(np.base_repr(int(round(v*35)),36).lower() for v in np.clip((d2-(t-26))/26,0,1))
