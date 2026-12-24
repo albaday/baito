@@ -22,12 +22,6 @@ async function listen(d,id,ls,o={}){alive(d);const T={easy:0,basic:7,real:4.7}[m
  if(wrong.length){$('#pan').innerHTML=`<div class="miss"><h3>이럴 땐 이렇게</h3><ul>${wrong.slice(0,2).map(([a,b,k])=>`<li><b>${furi(a)}</b>${b}<br><strong class="jp">${furi(AIZ[k][0])}</strong> ${AIZ[k][1]}</li>`).join('')}</ul></div><button class="cta" id="nx">다음</button>`;await new Promise(r=>$('#nx').onclick=r);alive(d)}
  return open}
 
-/* ── 나카이의 그림 노트: 게임 속 그림을 연필 그림으로 바꾼다 ── */
-async function sketch(id,mood){const im=new Image;im.src=Puppet.ok?Puppet.still(id,mood):SRC(id);try{await im.decode()}catch(e){return SRC(id)}const W=240,H=Math.round(W*im.height/im.width),c=document.createElement('canvas'),s=document.createElement('canvas');c.width=W;c.height=H;s.width=Math.round(W/7);s.height=Math.round(H/7);const x=c.getContext('2d'),y=s.getContext('2d');
- try{x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);const p=x.getImageData(0,0,W,H),a=p.data;for(let i=0;i<a.length;i+=4){const v=.3*a[i]+.59*a[i+1]+.11*a[i+2];a[i]=a[i+1]=a[i+2]=v}x.putImageData(p,0,0);
-  y.imageSmoothingEnabled=true;y.drawImage(c,0,0,s.width,s.height);x.imageSmoothingEnabled=true;const o=document.createElement('canvas');o.width=W;o.height=H;const z=o.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(s,0,0,W,H);const b=z.getImageData(0,0,W,H).data;
-  for(let i=0;i<a.length;i+=4){const v=Math.min(255,a[i]*255/Math.max(1,b[i])),q=Math.max(0,Math.min(255,(v-150)*2.4)),t=Math.min(q,150+a[i]*.45);a[i]=t*.96+6;a[i+1]=t*.95+4;a[i+2]=t*.9+8}x.putImageData(p,0,0);return c.toDataURL('image/png')}catch(e){return im.src}}
-
 /* ── 4일차 장면 ── */
 const NT='#0b1540';
 async function e1(d){scene('22:00','밤 출근',NT,.36);SE.door();
