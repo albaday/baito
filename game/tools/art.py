@@ -75,12 +75,26 @@ def ooh(im,L):   # 놀라서 동그랗게 벌어진 입
     for k in range(160):
         u=(1-np.sin(t[k]))/2;cv2.circle(C,tuple(int(v) for v in p[k]),max(1,int(Q*(.55+.75*u**2))),bgr(PEN['ink']).tolist() if u>.35 else bgr(PEN['low']).tolist(),-1,cv2.LINE_AA)
     b[Y0:Y0+n,X0:X0+n,:3]=cv2.resize(C,(n,n),interpolation=cv2.INTER_AREA);return b
-AUTO={'happy':lambda:mouth(brows(eyes(base,'soft',S.get('soft',1.0)),-3,-2),L['happy'],1),'worry':lambda:mouth(brows(eyes(base,'droop',.0,.16),-8,5),L['worry'],.3),'angry':lambda:mouth(brows(eyes(base,'droop',.26,.04),9,-3),L['angry'],0),
- 'shock':lambda:ooh(brows(eyes(base,'open',1),*S.get('shb',(-12,-8))),L['shock']),'sad':lambda:mouth(brows(eyes(base,'droop',.04,.30),-10,6),L['sad'],0)}
-for m,f in AUTO.items():
-    g=f'{D}/{m}.png';src[m]=crop(aligned(g)) if os.path.exists(g) else f();save(f'{ID}-{m}',part(src[m],S['face'],10),86)
-save(f'{ID}-skin',part(clean,big,S.get('sf',4)),92);save(f'{ID}-blink',part(eyes(base,'blink'),S['eye'],6),88)
+SHEET=D+'/sheet.png';SPR={}
+if os.path.exists(SHEET):   # ChatGPT 가 그린 표정 모음이 있으면 그것을 쓴다
+    from sheet import split,lips
+    fb=[int(v) for v in(cx+S['face'][0]/K,cy+S['face'][1]/K,cx+(S['face'][0]+S['face'][2])/K,cy+(S['face'][1]+S['face'][3])/K)];R=split(SHEET,cv2.imread(D+'/normal.png',cv2.IMREAD_UNCHANGED),fb)
+    g=lambda x,y:((x-cx)*K,(y-cy)*K);bx=S['skin']['normal'];zone=[int(cx+bx[0]/K)-26,int(cy+bx[1]/K)+S.get('mz',0),int(cx+(bx[0]+bx[2])/K)+26,int(cy+(bx[1]+bx[3])/K)+S.get('mb',26)];ext=[1e9,1e9,0,0]
+    for m in('happy','shock','worry','sad','angry'):
+        im=crop(R[m]);src[m]=im;save(f'{ID}-{m}',part(im,S['face'],10),90);B4,Q4=lips(R[m],S['skinc'],zone);ext=[min(ext[0],B4[0]),min(ext[1],B4[1]),max(ext[2],B4[2]),max(ext[3],B4[3])]
+        a0,b0=g(Q4[0]+1.5,Q4[1]);a1,b1=g(Q4[2]-1.5,Q4[3]);L[m]=[round(v,1) for v in(a0,b0,a1,b1,(Q4[4]-(Q4[1]+Q4[3])/2)*K)]
+        if m in('happy','shock') and (B4[3]-B4[1])*K>7:q0=g(B4[0]-5,B4[1]-5);q1=g(B4[2]+5,B4[3]+6);SPR[m]=[round(v,1) for v in(*q0,q1[0]-q0[0],q1[1]-q0[1],g(0,min(Q4[1],Q4[3]))[1] if m=='happy' else (q0[1]+q1[1])/2)]
+        print(m,'입',B4,L[m])
+    q0=g(ext[0]-17,ext[1]-17);q1=g(ext[2]+17,ext[3]+17);big=[round(min(big[0],q0[0])),round(min(big[1],q0[1])),0,0];big[2]=round(max(box[0]+box[2]+3,q1[0]))-big[0];big[3]=round(max(box[1]+box[3],q1[1]))-big[1]
+    bl=part(crop(R['blink']),S['eye'],6);save(f'{ID}-blink',bl,90)
+else:
+    AUTO={'happy':lambda:mouth(brows(eyes(base,'soft',S.get('soft',1.0)),-3,-2),L['happy'],1),'worry':lambda:mouth(brows(eyes(base,'droop',.0,.16),-8,5),L['worry'],.3),'angry':lambda:mouth(brows(eyes(base,'droop',.26,.04),9,-3),L['angry'],0),
+     'shock':lambda:ooh(brows(eyes(base,'open',1),*S.get('shb',(-12,-8))),L['shock']),'sad':lambda:mouth(brows(eyes(base,'droop',.04,.30),-10,6),L['sad'],0)}
+    for m,f in AUTO.items():
+        g=f'{D}/{m}.png';src[m]=crop(aligned(g)) if os.path.exists(g) else f();save(f'{ID}-{m}',part(src[m],S['face'],10),86)
+    save(f'{ID}-blink',part(eyes(base,'blink'),S['eye'],6),88)
+save(f'{ID}-skin',part(clean,big,S.get('sf',4)),92)
 S['skin']={k:big for k in('normal','happy','angry','worry','shock','sad')}
 import re
-t=open('site/actor.js').read();i=t.index('const GEO=')+10;j=t.index('\n',i);G=json.loads(t[i:j].rstrip(';'));G[ID]={'w':627,**{k:S[k] for k in('face','eye','skin','lip')},'pen':PEN}; # pen: 선 굵기, 색, 벌림
+t=open('site/actor.js').read();i=t.index('const GEO=')+10;j=t.index('\n',i);G=json.loads(t[i:j].rstrip(';'));G[ID]={'w':627,**{k:S[k] for k in('face','eye','skin','lip')},'pen':PEN,**({'spr':SPR} if SPR else {})}; # pen: 선 굵기, 색, 벌림
 open('site/actor.js','w').write(t[:i]+json.dumps(G)+';'+t[j:])
