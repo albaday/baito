@@ -86,9 +86,9 @@ function start(rule,solo){LEN=DAY?115:150; // 하루 안에서는 짧게: 같은
  enter();scrollTo(0,0)}
 
 // 첫 러시: 손님 순서대로 도구가 열린다
-const OPEN=[['chop'],['heat'],['straw','bag'],['oshi'],['spoon']],NEWTIP=['','새 도구: 데우기! 3초쯤 기다리면 따뜻해져요.','새 도구: 빨대와 봉투!','새 도구: 물수건!','새 도구: 숟가락! 이제 전부 모였어요.'];
+const OPEN=[['chop'],['heat'],['straw','bag'],['oshi'],['spoon']],NEWTIP=['','이제 데우기도 할 수 있어요. 부탁받으면 눌러요.','빨대와 봉투가 생겼어요. 부탁받을 때만 챙겨요.','물수건이 생겼어요. 부탁받을 때만 챙겨요.','숟가락까지 다 모였어요. 부탁받을 때만 챙겨요.'];
 const opened=k=>!G.first||!G.c||OPEN.slice(0,G.c.no+1).some(a=>a.includes(k));
-function locks(){$('#pan').querySelectorAll('.tool').forEach(b=>{const k=b.dataset.k,o=opened(k);b.classList.toggle('lk',!o);b.disabled=!o;b.classList.toggle('new',!!(G.first&&G.c&&G.c.no&&(OPEN[G.c.no]||[]).includes(k)))})}
+function locks(){$('#pan').querySelectorAll('.tool').forEach(b=>{const k=b.dataset.k,o=opened(k);b.classList.toggle('lk',!o);b.disabled=!o;b.classList.toggle('new',!!(G.first&&G.c&&!G.c.done&&G.c.no&&(OPEN[G.c.no]||[]).includes(k)))})}
 function panel(){$('#pan').innerHTML=`<div class="say"><span id="tip"></span>${G.rule&&mode!=='real'?`<em class="jp">${mode==='easy'?G.rule.short[1]:furi(G.rule.short[0])}</em>`:''}</div><div class="tray" id="tray"></div>
  <div class="tools">${Object.keys(TOOL).map(k=>`<button class="tool" data-k="${k}" aria-label="${plain(TOOL[k][0])}">${k==='heat'?'<div class="run"></div>':''}${icon(k)}<span>${word(k)}</span></button>`).join('')}</div>
  <div class="acts"><button id="again">${two('もう一度{いちど}お願{ねが}いします','다시 말해 주세요')}</button><button class="go" id="give">${two('お待{ま}たせいたしました！','다 챙겼으면 건네기')}</button></div>`;
