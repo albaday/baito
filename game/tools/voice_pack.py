@@ -15,7 +15,7 @@ with sync_playwright() as p:
       for(const id in WHO){if(!WHO[id].order)continue;for(let i=0;i<4000;i++){const h=WHO.yamada.habit({});for(const v of[0,1,2]){const q=WHO[id].order(i%4,{},h,v);q.lines.forEach(l=>A(l.ja));if(q.later)A(q.later.line.ja);if(q.reveal)q.reveal.forEach(l=>A(l.ja));q.goods.forEach(x=>{const o=x!==q.want.heat&&oops(id,'hot',x);o&&A(o[0])})}}
         A(WHO[id].thx[0]);A(leaveL(id).ja);A(oops(id,'cold')[0]);for(const k of['chop','spoon','straw','oshi','bag'])for(const m of['few','many'])A(oops(id,k,m)[0])}
       c='2';for(const id in ORDERS)ORDERS[id].forEach(({o})=>{o.lines.forEach(l=>A(l.ja));Object.values(o.alt).forEach(l=>A(l.ja))});Object.values(ASK).forEach(a=>A(a[0]));
-      c='3';for(const k in TALK){const s=TALK[k].s,go=(i,t)=>i===s.length?A(t):s[i].forEach(x=>go(i+1,t+x[0]));go(0,'')}
+      c='3';for(const k in DECK){const [w,g,n]=DECK[k];A(priceJa(sumOf(g)));for(const t in n)A(THING[t][0]+VERB[THING[t][2]][0])}for(const w in YES){A(YES[w][0]);A(NO[w][0])}for(const k in TELL)A(TELL[k].s.map(r=>r.find(x=>x[2])[0]).join(''))
       for(const k in g)g[k]=[...new Set(g[k])];return g}""");b.close()
 DYN={k:{N(x) for x in v} for k,v in DYN.items()}
 FIT=[('1a',r'の段に。$|の隣に。$|逆だった！$|^それは.+だよ！$'),('1b',r'円、取ってくださる？$'),('2',r'^(\d+個|.{1,2}つ|十)です。$'),('3',r'^それは、.+です！$')]   # 숫자나 물건 이름을 끼워 만드는 말

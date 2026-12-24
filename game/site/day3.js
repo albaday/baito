@@ -1,90 +1,86 @@
-// 3일차: 이번엔 내가 말하기. 문장 조각을 골라 외국인 손님에게 통하는 일본어를 만든다
-// 조각: [일본어, 뜻, 엠마에게, 레오에게, 엉뚱하게 알아듣는 말, 뜻]  2 통함 · 1 갸우뚱 · 0 안 통함
-const TALK={
- heat:{q:'도시락을 데울지 물어보기',g:'전자레인지를 가리켜요',s:[
-  [['お弁当{べんとう}、','도시락',2,2],['こちら、','이쪽',1,1,'こちら？ どちら？','이쪽? 어느 쪽?'],['お品物{しなもの}、','상품',0,0,'しなもの……くだもの？ りんご、ほしいです！','시나모노… 구다모노(과일)? 사과, 갖고 싶어요!']],
-  [['温{あたた}かくしますか？','따뜻하게 할까요?',2,1,'なが〜い。もっと、みじかく！','길어~. 더 짧게!'],['温{あたた}めますか？','데울까요?',1,1,'え、わたし？ わたしは、さむくないです！','어, 저요? 저는 안 추워요!'],['チンする？','땡 할까? (반말)',0,2,'チン……？ だれですか？','칭…? 누구예요?']]],ok:['はい！ あつあつ、おねがいします！','네! 뜨끈하게 부탁해요!']},
- bag:{q:'봉투가 3엔인데 필요한지 묻기',g:'봉투를 들어 보여요',s:[
-  [['袋{ふくろ}は、','봉투는',2,2],['レジ袋{ぶくろ}は、','비닐봉투는',1,1,'レジ……？ レシート？','레지…? 영수증?'],['ビニールは、','비닐은',0,0,'ビニール？ レコードは、かいません！','바이닐? 레코드는 안 사요!']],
-  [['三円{さんえん}です。','3엔이에요.',2,2],['有料{ゆうりょう}です。','유료예요.',0,0,'むりょう？ やったー！','무료? 야호!']],
-  [['いりますか？','필요해요?',2,1,'いりま……すか？ うーん。','이리마…스카? 음.'],['いる？','필요해? (반말)',1,2,'いる？ だれが、いる？','있어? 누가 있어?'],['よろしいですか？','괜찮으시겠어요?',0,1,'よろしく！ こちらこそ！','잘 부탁해요? 저야말로!']]],ok:['ひとつ、ください！','하나 주세요!']},
- cash:{q:'단말기 고장! 현금만 된다고 하기',g:'카드에 ✕ 표시를 해요',s:[
-  [['カードは使{つか}えません。','카드는 못 써요.',2,2],['カード、だめなんだ。','카드, 안 돼. (반말)',1,2,'だめ……？ わたし、だめ？','안 돼…? 제가 안 돼요?'],['カードはご利用{りよう}いただけません。','카드는 이용하실 수 없습니다.',0,0,'カード！ はい、どうぞ！','카드! 네, 여기요!']],
-  [['お金{かね}だけです。','돈만 돼요.',2,2],['現金{げんきん}のみです。','현금만 됩니다.',0,1,'げんき？ はい、げんきです！','건강해요? 네, 건강해요!']]],ok:['オッケー！ お金{かね}、あります！','오케이! 돈 있어요!']},
- sold:{q:'다 팔렸고 내일 또 오라고 하기',g:'빈 선반을 보여 줘요',s:[
-  [['ごめんなさい、','미안해요',2,2],['申{もう}し訳{わけ}ございません、','대단히 죄송합니다',1,1,'もうしわ……け？ まほうの言葉{ことば}？','모시와…케? 마법의 말?']],
-  [['もうありません。','이제 없어요.',2,2],['売{う}り切{き}れちゃった。','다 팔려 버렸어. (반말)',1,2,'ちゃった？ お茶{ちゃ}？','찻타? 차(오차)?'],['品切{しなぎ}れです。','품절입니다.',0,0,'きれい？ ありがとう！','예쁘다고요? 고마워요!']],
-  [['明日{あした}、また来{き}てね。','내일 또 와요.',2,2],['明日{あした}、入荷{にゅうか}します。','내일 입고됩니다.',0,0,'ちゅうか？ ラーメン、すきです！','주카(중화요리)? 라멘 좋아해요!']]],ok:['ざんねん！ 明日{あした}、来{き}ます！','아쉽다! 내일 올게요!']},
- toilet:{q:'화장실 위치 알려 주기 (쭉 가서 왼쪽)',g:'손으로 방향을 가리켜요',s:[
-  [['トイレは、','화장실은',2,2],['お手洗{てあら}いは、','화장실은 (공손)',0,1,'て？ わたしの手{て}、きれいです！','손? 제 손은 깨끗해요!'],['化粧室{けしょうしつ}は、','화장실은 (격식)',0,0,'けしき？ ふじさん？','케시키(경치)? 후지산?']],
-  [['まっすぐ行{い}って、','쭉 가서',2,2],['突{つ}き当{あ}たりを、','막다른 곳에서',0,0,'つき？ お月{つき}さま？','쓰키(달)? 달님?']],
-  [['左{ひだり}です。','왼쪽이에요.',2,2],['左手{ひだりて}でございます。','왼편에 있습니다.',1,0,'ひだりて？ この手{て}？','왼손? 이 손이요?']]],ok:['あ、あそこ！ ありがとう！','아, 저기! 고마워요!']},
- hot:{q:'아주 뜨거우니 조심하라고 하기',g:'후후 부는 흉내를 내요',s:[
-  [['とても熱{あつ}いです。','아주 뜨거워요.',2,2],['熱{あつ}いよ！','뜨거워! (반말)',1,2,'あついよ……？ 今日{きょう}は、さむいです。','더워요…? 오늘은 추운데요.'],['お熱{あつ}くなっております。','뜨거워져 있습니다.',0,0,'おあつく……お肉{にく}、あつい？','오아쓰쿠… 고기가 두꺼워요?']],
-  [['気{き}をつけて！','조심해요!',2,2],['お気{き}をつけくださいませ。','부디 조심하십시오.',1,0,'おき……おきなわ？ 行{い}きたい！','오키… 오키나와? 가고 싶어요!']]],ok:['ふーふー、します！','후후 불게요!']},
- chop:{q:'젓가락이 몇 개 필요한지 묻기',g:'손가락으로 하나, 둘 세요',s:[
-  [['お箸{はし}、','젓가락',2,2],['割{わ}り箸{ばし}、','나무젓가락',1,1,'わり……さんすう？','와리… 산수(나누기)?']],
-  [['いくつ、','몇 개',2,2],['何人分{なんにんぶん}、','몇 사람 것',1,2,'なんにん？ にんじん？','난닌? 닌진(당근)?'],['何膳{なんぜん}、','몇 벌',0,0,'せん？ 千本{せんぼん}も、いりません！','천? 천 개나 필요 없어요!']],
-  [['いりますか？','필요해요?',2,1,'いりま……すか？ うーん。','이리마…스카? 음.'],['いる？','필요해? (반말)',1,2,'いる？ だれが、いる？','있어? 누가 있어?']]],ok:['ふたつ、おねがい！','두 개 부탁해요!']},
- line:{q:'선에 맞춰 줄을 서 달라고 하기',g:'바닥의 선을 가리켜요',s:[
-  [['この線{せん}に、','이 선에',2,2],['こちらに、','이쪽에',1,1,'こちら？ どちら？','이쪽? 어느 쪽?'],['ラインに、','라인에',0,0,'LINE？ はい、友{とも}だちになりましょう！','LINE? 좋아요, 친구 해요!']],
-  [['並{なら}んでください。','줄 서 주세요.',2,2],['並{なら}んで！','줄 서! (반말)',1,2,'ならんで？ らんらんらん♪','나란데? 랄랄라♪'],['お並{なら}びくださいませ。','줄 서 주십시오.',0,1,'ならび……ナビ？ スマホ、あります！','나라비… 내비? 스마트폰 있어요!']]],ok:['はーい、ならびます！','네~, 줄 설게요!']}};
-const MARK=['✕','△','◎'],POL={'お品物{しなもの}、':1,'温{あたた}かくしますか？':1,'チンする？':0,'ビニールは、':1,'いりますか？':1,'いる？':0,'カードは使{つか}えません。':1,'カード、だめなんだ。':0,'お金{かね}だけです。':1,'ごめんなさい、':1,'もうありません。':1,'売{う}り切{き}れちゃった。':0,'明日{あした}、また来{き}てね。':0,'トイレは、':1},
- hearV=(x,id)=>id==='miyamoto'?POL[x[0]]??2:x[id==='leo'?3:2];
-CAST.group={n:'단체 손님',tag:'엠마와 레오'};
+// 3일차: 이번엔 내가 말하기. 계산대에 놓인 상품을 보고 꼭 필요한 말을 직접 만든다 → 대답을 듣고 움직인다 → 합계를 말한다
+// 정답은 상품과 상황으로만 정해진다. 직원의 말은 누구에게나 정중한 です・ます
+const THING={bento:['お弁当{べんとう}、','도시락','heat'],chicken:['唐揚{からあ}げ、','가라아게',''],chop:['お箸{はし}、','젓가락','give'],spoon:['スプーン、','숟가락','give'],straw:['ストロー、','빨대','give'],bag:['レジ袋{ぶくろ}、','봉투','use'],ice:['アイス、','아이스크림',''],tea:['お茶{ちゃ}、','차',''],milk:['牛乳{ぎゅうにゅう}、','우유',''],mikan:['みかん、','귤',''],cupnoodle:['カップ麺{めん}、','컵라면',''],bread:['パン、','빵','']},
+ VERB={heat:['温{あたた}めますか？','데울까요?'],give:['お付{つ}けしますか？','함께 넣어 드릴까요?'],use:['ご利用{りよう}ですか？','이용하시나요?']},
+ YEN={bento:480,chicken:230,tea:150,ice:150,milk:140,cupnoodle:210,mikan:110,bread:140},
+ ASKWHY={bento:'도시락은 데울지 물어봐요.',chop:'젓가락으로 먹는 상품이 있어요.',spoon:'숟가락으로 먹는 상품이 있어요.',straw:'종이팩 우유에는 빨대가 필요해요.',bag:'상품이 세 개예요. 봉투가 필요한지 물어봐요.'},
+ HUN=['','百{ひゃく}','二百{にひゃく}','三百{さんびゃく}','四百{よんひゃく}','五百{ごひゃく}','六百{ろっぴゃく}','七百{ななひゃく}','八百{はっぴゃく}'],TEN=['','十{じゅう}','二十{にじゅう}','三十{さんじゅう}','四十{よんじゅう}','五十{ごじゅう}','六十{ろくじゅう}','七十{ななじゅう}','八十{はちじゅう}','九十{きゅうじゅう}'],
+ sumOf=g=>g.reduce((a,k)=>a+YEN[k],0),priceJa=n=>`${HUN[n/100|0]}${TEN[n%100/10]}円{えん}です。`,
+ // 손님: 상품, 필요한 말과 대답(1 네 / 0 괜찮아요)
+ DECK={t1:['emma',['bento'],{bento:1,chop:1}],t2:['leo',['ice'],{spoon:1}],a:['emma',['bento','tea'],{bento:1,chop:0}],b:['leo',['cupnoodle','bento'],{bento:1,chop:1}],c:['miyamoto',['bento','milk'],{bento:0,straw:1}],
+  d:['leo',['chicken','tea','mikan'],{chop:1,bag:1}],e:['emma',['ice','milk'],{spoon:1,straw:0}],f:['emma',['cupnoodle','mikan','milk'],{chop:1,straw:1,bag:0}],g:['miyamoto',['ice','tea','bread'],{spoon:1,bag:1}],h:['miyamoto',['bento','chicken'],{bento:1,chop:1}]},
+ HEY={emma:['これ、たべたいです！','이거 먹고 싶어요!','これと、これと、これ！','이거랑, 이거랑, 이거!'],leo:['これ、たべたいです！','이거 먹고 싶어요!','これと、これと、これ！','이거랑, 이거랑, 이거!'],miyamoto:['こちらを、お願{ねが}いします。','이걸로 부탁드려요.','こちらを、お願{ねが}いします。','이걸로 부탁드려요.']},
+ YES={emma:['はい、おねがいします！','네, 부탁해요!'],leo:['はい、おねがいします！','네, 부탁해요!'],miyamoto:['はい、お願{ねが}いします。','네, 부탁드려요.']},NO={emma:['いいえ、だいじょうぶです！','아니요, 괜찮아요! (필요 없어요)'],leo:['いいえ、だいじょうぶです！','아니요, 괜찮아요! (필요 없어요)'],miyamoto:['いえ、結構{けっこう}です。','아뇨, 괜찮습니다. (필요 없어요)']},
+ PAY={emma:['オッケー！ お金{かね}、あります！','오케이! 돈 있어요!'],leo:['オッケー！ お金{かね}、あります！','오케이! 돈 있어요!'],miyamoto:['はい。……とても、いいですね。','네. …아주 좋네요.']},
+ ACT={heat:['데우기','그대로 드리기'],give:['넣어 드리기','넣지 않기'],use:['봉투에 담기','그대로 드리기']},ICON3={bento:'heat',chop:'chop',spoon:'spoon',straw:'straw',bag:'bag'},
+ // 모두에게 한 번에 알리는 말: 전할 내용이 정해져 있고, 맞는 조각은 줄마다 하나뿐이다
+ TELL={line:{q:'계산대 앞에 한 줄로 서 달라고 하기',s:[[['こちらに、','이쪽에',1],['お弁当{べんとう}、','도시락',0],['レジ袋{ぶくろ}、','봉투',0]],[['お並{なら}びくださいませ。','줄 서 주십시오.',1],['温{あたた}めますか？','데울까요?',0],['ご利用{りよう}ですか？','이용하시나요?',0]]],ok:['はーい、ならびます！','네~, 줄 설게요!']},
+  cash:{q:'카드 단말기 고장! 현금만 된다고 하기',s:[[['カードは','카드는',1],['現金{げんきん}は','현금은',0],['お箸{はし}は','젓가락은',0]],[['ご利用{りよう}いただけません。','이용하실 수 없습니다.',1],['ご利用{りよう}いただけます。','이용하실 수 있습니다.',0],['お付{つ}けしますか？','넣어 드릴까요?',0]],[['現金{げんきん}のみです。','현금만 됩니다.',1],['カードのみです。','카드만 됩니다.',0],['無料{むりょう}です。','무료입니다.',0]]],ok:['オッケー！ お金{かね}、あります！','오케이! 돈 있어요!']}};
 
-/* o: {ids, topics, calm, tut, group} */
-function talkShift(d,o){return new Promise(done=>{const ks=Object.keys(TALK);let bag=[],i=0;const LEN=150,list=o.topics?[...o.topics]:null;
- const g=G={t:0,pts:0,combo:0,n:0,perf:0,sum:0,ges:o.ges??3,c:null,busy:true};
- const next=()=>{if(list)return list.shift();if(!bag.length)bag=[...ks].sort(()=>Math.random()-.5);return[i++%2?'leo':'emma',bag.shift()]};
+/* o: {list:[손님 키 또는 'line','cash'], calm, tut, group} */
+function talkShift(d,o){return new Promise(done=>{const list=[...o.list],N=list.length;
+ const g=G={t:0,pts:0,combo:0,n:0,perf:0,sum:0,hint:o.hint??3,c:null,busy:true};
  app.innerHTML=hudHTML(o.ck||'18:00',o.pct??20,o.label||'관광객 응대','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML(o.tint||'#ff8a3c',o.op??.06)+'<div class="pan" id="pan"></div>';bindPause();scrollTo(0,0);const st=$('#st');st.classList.remove('tall');st.classList.add('short','talk');st.querySelectorAll('svg').forEach(e=>(e.getAttribute('viewBox')||'').startsWith('0 -46')&&e.setAttribute('viewBox','0 0 400 286'));
  let last=performance.now();g.iv=setInterval(()=>{if(G!==g)return clearInterval(g.iv);const n=performance.now(),dt=Math.min(.25,(n-last)/1000);last=n;if(!g.pause&&!g.mid)tk(dt)},100);
- const say2=(id,ja,ko,force)=>{$('#bub').innerHTML=`<div class="bub${force?' react':''}"><p>${jp(ja)}${mode==='easy'||force?`<small>${ko}</small>`:''}</p><div class="who">${who(id).n} · ${id==='leo'?'반말이 편해요':id==='emma'?'쉬운 말만 알아요':id==='miyamoto'?'정중한 말이 좋아요':who(id).tag}</div></div>`;return speak(ja.replace('♪',''),{pitch:who(id).pitch,rate:who(id).rate,lip:1})};
- const tip=t=>{const e=$('#tip');if(e)e.innerHTML=t};
- const val=x=>{const c=g.c,m=Math.min(...c.ids.map(id=>hearV(x,id)));return c.ges&&m===1?2:m};
- const ui=()=>{const c=g.c,T=TALK[c.k];$('#pan').innerHTML=`<div class="say"><span id="tip"></span></div><div class="cards${o.group?' crowd':''}"><p class="goal"><small>전할 말</small>${T.q}</p>${c.s.map((s,a)=>`<div class="prow">${s.map((x,b)=>`<button class="pc" data-a="${a}" data-b="${b}"><span class="jp">${jp(x[0])}</span>${mode==='easy'||c.mean?`<small>${x[1]}</small>`:''}<i></i></button>`).join('')}</div>`).join('')}</div>
+ const live=c=>G===g&&g.c===c,tip=t=>{const e=$('#tip');if(e)e.innerHTML=t},hear=()=>mode==='easy'||g.c.mean;
+ const say2=(id,ja,ko,force)=>{$('#bub').innerHTML=`<div class="bub${force?' react':''}"><p>${jp(ja)}${mode==='easy'||force?`<small>${ko}</small>`:''}</p><div class="who">${who(id).n} · ${who(id).tag}</div></div>`;return speak(ja,{pitch:who(id).pitch,rate:who(id).rate,lip:1})};
+ const mebub=t=>{const e=document.createElement('div');e.className='mebub jp';e.innerHTML=jp(t);$('#st').append(e);return e};
+ const goods=c=>{const xs=c.goods.length>2?[39,52,65]:c.goods.length>1?[42,57]:[49];$('#goods').innerHTML=c.goods.map((k,i)=>`<span class="good g3${c.hot===k?' hot':''}" style="--x:${xs[i]}%;width:${GOOD[k][2]/4.3}%;bottom:8.600%;animation-delay:${i*.08}s"><img src="${SRC('stage/'+k)}" alt="${GOOD[k][1]}">${c.hot&&c.hot===k?STEAM:''}</span>`).join('')+(c.got.length?`<div class="got3">${c.got.map(k=>`<i>${icon(k)}</i>`).join('')}</div>`:'')};
+ // 지금 줄에 놓을 조각
+ const rows=c=>{if(c.tell){const n=mode!=='easy'&&innerHeight>=800?3:2;return c.tell.s.map(r=>[...r].slice(0,n).sort(()=>Math.random()-.5))}
+  if(c.step==='sum'){const h=c.sum/100|0,t=c.sum%100/10,near=(v,lo,hi)=>{const p=[v];for(const q of[v+1,v-1,v+2,v-2])if(q>=lo&&q<=hi&&p.length<3)p.push(q);return p.sort((a,b)=>a-b)};return[near(h,1,8).map(x=>[HUN[x],String(x*100),x===h?1:0]),near(t,1,9).map(x=>[TEN[x],String(x*10),x===t?1:0])]}
+  const left=c.need.filter(k=>!c.said.includes(k)),pool=['bento','chop','spoon','straw','bag',...c.goods].filter((k,i,a)=>a.indexOf(k)===i&&!c.said.includes(k)&&!left.includes(k)&&!(k==='bento'&&!c.goods.includes(k))&&!(k==='bag')).sort(()=>Math.random()-.5);
+  const th=[...left,...pool].slice(0,4).sort(()=>Math.random()-.5);return[th.map(k=>[THING[k][0],THING[k][1],k]),['heat','give','use'].map(v=>[VERB[v][0],VERB[v][1],v])]};
+ const ui=()=>{const c=g.c;c.s=rows(c);c.sel=c.s.map(()=>null);c.res=c.s.map(()=>null);const q=c.tell?c.tell.q:c.step==='sum'?'합계 금액 말하기':'상품을 보고, 필요한 말 하기';
+  $('#pan').innerHTML=`<div class="say"><span id="tip"></span></div><div class="cards"><p class="goal"><small>${c.tell?'전할 말':'할 일'}</small>${q}${c.tell||c.step==='sum'?'':`<span class="need">${c.need.map(k=>`<i${c.said.includes(k)?' class="on"':''}></i>`).join('')}</span>`}</p>${c.s.map((s,a)=>`<div class="prow${c.step==='sum'?' num':!c.tell&&!a?' things':''}">${s.map((x,b)=>`<button class="pc" data-a="${a}" data-b="${b}">${!c.tell&&c.step!=='sum'&&!a&&mode!=='real'?(GOOD[x[2]]?`<img src="${SRC('stage/'+x[2])}" alt="">`:icon(ICON3[x[2]])):''}<span class="jp">${jp(x[0].replace(/、$/,''))}</span>${mode==='easy'||c.mean?`<small>${x[1]}</small>`:''}<i></i></button>`).join('')}</div>`).join('')}${c.step==='sum'?`<p class="tail jp">${jp('円{えん}です。')}</p>`:''}</div>
   <div class="acts"><button id="ges"></button><button class="go" id="give">${two('言{い}う','이렇게 말하기')}</button></div>${mode==='easy'?'':'<div class="mini"><button id="mean">뜻 보기</button></div>'}`;
   $('#pan').querySelectorAll('.pc').forEach(b=>b.onclick=()=>{if(c.done||g.busy)return;const a=+b.dataset.a;c.sel[a]=+b.dataset.b;c.res[a]=null;SE.put();paint()});
-  $('#ges').onclick=()=>{if(c.done||g.busy||c.ges||!g.ges)return;c.ges=1;g.ges--;SE.put();pop(T.g);paint()};$('#give').onclick=go;if($('#mean'))$('#mean').onclick=()=>{c.mean=1;ui()};paint()};
- const paint=()=>{const c=g.c;$('#pan').querySelectorAll('.pc').forEach(b=>{const a=+b.dataset.a,on=c.sel[a]===+b.dataset.b,r=on?c.res[a]:null;b.className='pc'+(on?' on':'')+(r!=null?' r'+r:'');b.querySelector('i').textContent=r!=null?MARK[r]:''});
-  $('#ges').innerHTML=c.ges?`<b>몸짓 함께!</b><small>${TALK[c.k].g}</small>`:`<b>몸짓도 하기</b><small>△를 ◎로 · ${g.ges}번 남음</small>`;$('#ges').disabled=g.busy||c.done||!!c.ges||!g.ges;$('#ges').classList.toggle('used',!!c.ges);$('#give').disabled=g.busy||c.done||c.sel.some(x=>x==null);
-  if(o.tut&&!c.done&&!g.busy){const e=c.sel.findIndex(x=>x==null),w=c.res.findIndex(x=>x!=null&&x<2);tip(w>=0?'<b>✕, △ 조각만</b> 바꿔서 다시 말해요.':e>=0?`<b>${e+1}번째 줄</b>에서 조각을 하나 골라요.`:'문장이 됐어요. <b>말하기</b>를 눌러요.')}};
- const me=t=>{const e=document.createElement('div');e.className='mebub jp';e.innerHTML=jp(t);$('#st').append(e);return e};
- const best=c=>{const p=c.s.map(s=>[...s].sort((x,y)=>Math.min(...c.ids.map(i=>hearV(y,i)))-Math.min(...c.ids.map(i=>hearV(x,i))))[0]);return{ja:p.map(x=>x[0]).join(''),ko:p.map(x=>x[1].replace(/ \(.*\)/,'')).join(' ')+' (내가 말하기)'}};
- async function go(){const c=g.c;if(!c||c.done||g.busy||c.sel.some(x=>x==null))return;g.busy=true;c.tries++;paint();hush();$('#bub').innerHTML='';const p=c.sel.map((b,a)=>c.s[a][b]),b=me(p.map(x=>x[0]).join('')),k=tok;await speak(p.map(x=>x[0]).join(''),{who:'me',pitch:1.15,rate:1.1});if(G!==g||tok!==k)return;b.remove();c.res=p.map(val);paint();const lo=Math.min(...c.res);
-  if(lo===2)return win(c);g.combo=0;const wi=c.res.indexOf(lo);let x=p[wi],id=c.ids.find(i=>hearV(x,i)===Math.min(...c.ids.map(i=>hearV(x,i))));SE.bad();if(o.group&&id!==c.cur){await face(c,id);if(G!==g)return}Actor.set('hmm');if(c.tries===1)noteAdd([best(c)]);
-  const m=id==='miyamoto'?(lo?['もう少{すこ}し、丁寧{ていねい}だと嬉{うれ}しいです。','조금 더 정중하면 기쁘겠어요.']:['あら……お友{とも}だちみたいですね。','어머… 친구 사이 같네요.']):x[4]?[x[4],x[5]]:['ん……？','응…?'];const s=say2(id,m[0],m[1],mode!=='real');if(c.tries>=3&&!o.tut){c.done=true;paint();await s;await wait(500);if(G!==g)return;g.n++;Actor.set('bright');tip(`통하는 말: <b class="jp">${furi(best(c).ja)}</b>`);await say2(id,...(id==='miyamoto'?['大丈夫{だいじょうぶ}です。ありがとうございます。','괜찮아요. 감사합니다.']:['……だいじょうぶ！ ありがとう！','…괜찮아요! 고마워요!']),true);await wait(1700);return G===g&&out()}
-  tip(['','<b>✕, △ 조각만</b> 바꿔서 다시 말해요.',id==='miyamoto'?'한 번만 더! 가장 정중한 말을 골라요.':id==='leo'?'한 번만 더! 친구에게 하듯 말해 봐요.':'한 번만 더! 짧고 쉬운 말이 잘 통해요.'][Math.min(2,c.tries)]||'');await s;if(G!==g)return;g.busy=false;paint()}
- async function win(c){c.done=true;paint();g.n++;const q=c.tries===1?1:c.tries===2?.6:.3;g.sum+=q;let add=c.tries===1?100+Math.min(g.combo,5)*20+(o.calm||!PAT[mode]?20:Math.round(Math.max(0,c.pat)*50)):c.tries===2?60:30;if(c.tries===1){g.perf++;g.combo++}g.pts+=add;$('#pt').textContent=g.pts.toLocaleString();$('#cb').textContent=g.combo>1?`${g.combo}명 연속으로 통했어요!`:o.label||'관광객 응대';SE.ok();pop(c.tries===1&&g.combo>1?`${g.combo}연속! +${add}`:`통했다! +${add}`,'y');if(o.group)for(const i of c.ids)fc(i,2);
-  Actor.set(joy(c.cur,g.combo));const T=TALK[c.k],ok=c.cur==='miyamoto'?['はい。……とても、いいですね。','네. …아주 좋네요.']:T.ok;await Promise.all([say2(c.cur,ok[0],ok[1]),wait(1500)]);await wait(150);if(G===g)out()}
- const fc=(id,v)=>{};
- async function face(c,id){c.cur=id;const el=$('#cust');el.classList.add('gone');await wait(200);if(G!==g)return;Actor.show(Puppet.ok?el:$('#cg'),id,'normal');el.classList.remove('gone');await wait(200)}
- async function out(){g.busy=true;hush();if(!(o.group&&list&&list.length)){$('#cust').classList.add('gone');$('#bub').innerHTML='';await wait(260)}if(G!==g||!await interlude(g))return;if((!list&&g.t>=LEN)||(list&&!list.length)){clearInterval(g.iv);hush();G={story:1};return done(g)}enter()}
- async function enter(){g.busy=true;const[w,k]=next(),ids=w==='both'?['emma','leo']:[w],c=g.c={k,ids,cur:ids[0],s:TALK[k].s.map(s=>[...s].sort(()=>Math.random()-.5)),tries:0,pat:1};c.sel=c.s.map(()=>null);c.res=c.s.map(()=>null);ui();tip(o.tut?'':o.group?'<b>둘 다</b> 알아들을 말을 골라요.':w==='miyamoto'?'<b>미야모토</b>: 가장 정중한 말을 좋아해요.':w==='leo'?'<b>레오</b>: 딱딱한 말보다 반말이 통해요.':'<b>엠마</b>: 짧고 쉬운 말이 통해요.');
-  const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.cur,'normal');void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await wait(280);if(G!==g)return;const H={heat:'これ、たべたいです！',bag:'これと、これと、これ！',cash:'おかいけい、おねがいします！',sold:'おにぎり、どこですか？',toilet:'すみません、トイレ……！',hot:'おいしそう！ たべます！',chop:'いっしょに、たべます！',line:'レジは、どこですか？'}[k],HK={heat:'이거 먹고 싶어요!',bag:'이거랑, 이거랑, 이거!',cash:'계산 부탁해요!',sold:'삼각김밥 어디 있어요?',toilet:'저기요, 화장실…!',hot:'맛있겠다! 먹을게요!',chop:'같이 먹을 거예요!',line:'계산대가 어디예요?'}[k];
-  const MH={heat:['こちらを、お願{ねが}いします。','이걸로 부탁드려요.'],bag:['お会計{かいけい}を、お願{ねが}いします。','계산 부탁드려요.'],cash:['カードで、お願{ねが}いします。','카드로 부탁드려요.'],sold:['鮭{さけ}のおにぎりは、ありますか？','연어 삼각김밥 있나요?'],toilet:['お手洗{てあら}いは、どちらでしょうか？','화장실은 어느 쪽인가요?']}[k];
-  g.busy=false;paint();if(w==='miyamoto')say2(c.cur,...MH);else say2(c.cur,H,HK);if(o.clock)$('#ck').textContent='18:'+String(g.n*10).padStart(2,'0'),$('#dy').style.width=20+g.n*3+'%'}
- g.retalk=()=>{if(g.busy&&g.c&&!g.c.done&&g.c.tries){g.busy=false;$('#st').querySelectorAll('.mebub').forEach(e=>e.remove());paint()}};
- function tk(dt){const c=g.c;if(!c||c.done)return;if(!list){g.t=Math.min(LEN,g.t+dt);const m=Math.floor(g.t/LEN*60);$('#ck').textContent=m>=60?'19:00':'18:'+String(m).padStart(2,'0');$('#dy').style.width=20+g.t/LEN*20+'%'}
-  const p=$('#pat');if(o.calm||!PAT[mode]||g.n<2){p.hidden=true;return}if(!g.busy)c.pat-=dt/(PAT[mode]*1.5);p.hidden=false;p.firstChild.style.transform=`scaleX(${Math.max(0,c.pat)})`;p.className='pat'+(c.pat<.25?' low':c.pat<.55?' mid':'');if(c.pat<=0&&!g.busy){c.done=true;g.n++;g.combo=0;g.busy=true;paint();SE.bad();noteAdd([best(c)]);Actor.set('hmm');tip(`통하는 말: <b class="jp">${furi(best(c).ja)}</b>`);say2(c.cur,'また、あとで……。','나중에 다시 올게요…',true);wait(2200).then(()=>G===g&&out())}}
+  $('#ges').onclick=()=>{if(c.done||g.busy||!g.hint)return;g.hint--;SE.put();c.hinted=1;const k=c.need&&c.need.find(k=>!c.said.includes(k));tip(c.tell?`<b>${c.tell.s.map(r=>r.find(x=>x[2])[1]).join(' ')}</b>라는 뜻이 되게 골라요.`:c.step==='sum'?`계산대에 <b>${c.sum}엔</b>이라고 나와 있어요.`:`린 선배가 눈짓했어요. <b>${ASKWHY[k]}</b>`);paint()};
+  $('#give').onclick=go;if($('#mean'))$('#mean').onclick=()=>{c.mean=1;$('#pan').querySelectorAll('.pc').forEach(b=>{if(!b.querySelector('small'))b.querySelector('.jp').insertAdjacentHTML('afterend',`<small>${c.s[+b.dataset.a][+b.dataset.b][1]}</small>`)});$('#mean').remove()};paint()};
+ const paint=()=>{const c=g.c;$('#pan').querySelectorAll('.pc').forEach(b=>{const a=+b.dataset.a,on=c.sel[a]===+b.dataset.b,r=on?c.res[a]:null;b.className='pc'+(on?' on':'')+(r!=null?' r'+(r?2:0):'');b.querySelector('i').textContent=r!=null?(r?'○':'✕'):''});
+  const h=$('#ges');if(!h)return;h.innerHTML=`<b>린 선배에게 눈짓</b><small>힌트 · ${g.hint}번 남음</small>`;h.disabled=g.busy||c.done||!g.hint;$('#give').disabled=g.busy||c.done||c.sel.some(x=>x==null);
+  if(o.tut&&!c.done&&!g.busy&&!c.hinted&&!c.res.some(x=>x===0)){const e=c.sel.findIndex(x=>x==null);tip(c.step==='sum'?(e>=0?'계산대에 나온 금액을 <b>백, 십 순서로</b> 골라요.':'<b>말하기</b>를 눌러요.'):e===0?'계산대 위 <b>상품</b>을 보고, 물어볼 물건을 골라요.':e>0?'그 물건에 <b>맞는 말</b>을 골라요.':'문장이 됐어요. <b>말하기</b>를 눌러요.')}};
+ const right=c=>c.tell?L(c.tell.s.map(r=>r.find(x=>x[2])[0]).join(''),c.tell.s.map(r=>r.find(x=>x[2])[1]).join(' ')+' (내가 말하기)'):c.step==='sum'?L(priceJa(c.sum),`${c.sum}엔입니다. (내가 말하기)`):(k=>L(THING[k][0]+VERB[THING[k][2]][0],`${THING[k][1]}, ${VERB[THING[k][2]][1]} (내가 말하기)`))(c.need.find(k=>!c.said.includes(k)));
+ const oh=async(c,t)=>{c.miss++;g.combo=0;SE.bad();Actor.set('hmm');if(c.miss===1)noteAdd([right(c)]);tip(t);await say2(c.cur,'ん……？','응…?',mode!=='real');if(!live(c))return;g.busy=false;c.res=c.res.map((r,a)=>{if(r===0)c.sel[a]=c.sel[a];return r});paint()};
+ async function go(){const c=g.c;if(!c||c.done||g.busy||c.sel.some(x=>x==null))return;g.busy=true;paint();hush();$('#bub').innerHTML='';const p=c.sel.map((b,a)=>c.s[a][b]);
+  if(!c.tell&&c.step!=='sum'){const k=p[0][2],v=p[1][2],T=THING[k],okT=c.need.includes(k)&&!c.said.includes(k),okV=T[2]===v;c.res=[okT?1:0,okT?(okV?1:0):null];
+   if(!okT||!okV){const b=mebub(p.map(x=>x[0]).join(''));paint();if(c.cur==='emma'&&k==='ice'&&v==='heat'){c.miss++;g.combo=0;SE.bad();Actor.set('shock',false,1);tip('아이스크림을 데우면 녹아 버려요!');await say2('emma','アイス、あたためない！だいじょうぶ！','아이스크림, 안 데워요! 괜찮아요!',true);b.remove();if(live(c)){g.busy=false;paint()}return}
+    await oh(c,okT?`${T[1]}에는 <b class="jp">${furi(VERB[T[2]][0])}</b>라고 물어요.`:T[2]?`${T[1]}${jo(T[1])} 필요한 상품이 없어요.`:k==='chicken'?'가라아게는 갓 튀겨서 이미 따뜻해요. 함께 드릴 물건을 생각해 봐요.':k==='bread'||k==='mikan'||k==='tea'||k==='milk'||k==='cupnoodle'||k==='ice'?`${T[1]}에 대해서는 물어볼 게 없어요. 함께 드릴 물건을 생각해 봐요.`:'다른 상품을 봐요.');b.remove();return}
+   const b=mebub(p.map(x=>x[0]).join(''));paint();SE.put();await speak(p.map(x=>x[0]).join(''),{who:'me',pitch:1.15,rate:1.1});if(!live(c))return;b.remove();c.said.push(k);const y=c.ans[k];Actor.set(y?'bright':'normal');const r=y?YES[c.cur]:k==='bento'&&c.cur==='miyamoto'?['お弁当{べんとう}は、そのままで結構{けっこう}です。','도시락은 그대로 주셔도 돼요.']:NO[c.cur];say2(c.cur,r[0],r[1]);return act(c,k,y,r)}
+  c.res=p.map(x=>x[2]);paint();const all=c.res.every(Boolean),ja=p.map(x=>x[0]).join('')+(c.step==='sum'?'円{えん}です。':''),b=mebub(ja);
+  if(!all){await oh(c,c.tell?'<b>✕ 조각만</b> 바꿔서 다시 말해요.':'계산대에 나온 금액과 달라요. <b>✕ 조각만</b> 바꿔요.');b.remove();return}
+  await speak(ja,{who:'me',pitch:1.15,rate:1.1});if(!live(c))return;b.remove();win(c)}
+ // 대답을 듣고 움직인다: だいじょうぶ, 結構 는 "필요 없어요"
+ function act(c,k,y,r){const v=THING[k][2],A=ACT[v];$('#pan').innerHTML=`<div class="say"><span id="tip">손님 대답을 듣고 골라요.</span></div><div class="act3"><button class="op" data-y="1">${icon(ICON3[k])}<b>${A[0]}</b></button><button class="op" data-y="0"><b>${A[1]}</b></button></div><div class="mini"><button id="re">대답 다시 듣기</button></div>`;g.busy=false;c.wait=y;
+  const again=()=>{hush();say2(c.cur,r[0],r[1])};$('#re').onclick=again;g.retalk=again;
+  $('#pan').querySelectorAll('.op').forEach(b=>b.onclick=async()=>{if(g.busy||c.done)return;g.busy=true;if(+b.dataset.y!==y){c.miss++;g.combo=0;SE.bad();b.classList.add('no');Actor.set('hmm');if(c.miss===1)noteAdd([L(r[0],r[1])]);tip(y?'<b class="jp">おねがいします</b>는 <b>해 달라</b>는 말이에요.':`<b class="jp">${c.cur==='miyamoto'?furi('結構{けっこう}です'):'だいじょうぶです'}</b>는 여기서 <b>필요 없다</b>는 말이에요.`);await wait(500);if(live(c))g.busy=false;return}
+   hush();c.wait=null;if(y){if(v==='heat'){c.hot=k;SE.ding()}else{c.got.push(ICON3[k]);SE.ok()}}else SE.put();goods(c);await wait(420);if(!live(c))return;c.hinted=0;if(c.said.length>=c.need.length){c.step='sum';const e=document.createElement('div');e.className='total3';e.textContent=c.sum+'円';$('#st').append(e);SE.scan()}ui();g.busy=false;paint();if(!o.tut)tip(c.step==='sum'?'계산대에 나온 금액을 말해요.':'하나 더! 다른 상품도 봐요.')})}
+ async function win(c){c.done=true;paint();g.n++;const q=c.miss===0?1:c.miss===1?.6:.3;g.sum+=q;const add=c.miss===0?100+Math.min(g.combo,5)*20+(o.calm||!PAT[mode]?20:Math.round(Math.max(0,c.pat)*50)):c.miss===1?60:30;if(c.miss===0){g.perf++;g.combo++}g.pts+=add;$('#pt').textContent=g.pts.toLocaleString();$('#cb').textContent=g.combo>1?`${g.combo}명 연속 완벽!`:o.label||'관광객 응대';SE.ok();pop(c.miss===0&&g.combo>1?`${g.combo}연속! +${add}`:`잘 전했어요! +${add}`,'y');
+  Actor.set(joy(c.cur,g.combo));const ok=c.tell?c.tell.ok:PAY[c.cur];await Promise.all([say2(c.cur,ok[0],ok[1]),wait(1300)]);if(!live(c))return;if(!c.tell)await mine('ありがとうございます！');if(live(c))out()}
+ async function out(){g.busy=true;hush();$('#st').querySelectorAll('.total3,.mebub').forEach(e=>e.remove());if(!(o.group&&list.length)){$('#cust').classList.add('gone');$('#bub').innerHTML='';$('#goods').innerHTML='';await wait(260)}if(G!==g||!await interlude(g))return;if(!list.length){clearInterval(g.iv);hush();G={story:1};return done(g)}enter()}
+ async function enter(){g.busy=true;const k=list.shift(),T=TELL[k],D=DECK[k],c=g.c=T?{tell:T,cur:k==='line'?'emma':'leo',goods:[],got:[],miss:0,pat:1}:{cur:D[0],goods:D[1],ans:D[2],need:Object.keys(D[2]),said:[],got:[],sum:sumOf(D[1]),step:'ask',miss:0,pat:1};
+  $('#pan').innerHTML='';$('#st').classList.toggle('tell',!!T);const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.cur,'normal');void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await wait(280);if(!live(c))return;goods(c);ui();if(!o.tut)tip(T?'엠마와 레오, 다른 손님까지 <b>모두에게</b> 말해요.':'손님보다 먼저 말을 걸어요.');
+  const h=HEY[c.cur],m=T?(k==='line'?['レジは、どこですか？','계산대가 어디예요?']:['おかいけい、おねがいします！','계산 부탁해요!']):c.goods.length>1&&c.cur!=='miyamoto'?h.slice(2):h;g.busy=false;paint();c.hey=()=>say2(c.cur,m[0],m[1]);g.retalk=()=>{if(g.busy&&!c.done){g.busy=false;$('#st').querySelectorAll('.mebub').forEach(e=>e.remove());paint()}};c.hey();if(o.clock)$('#ck').textContent='18:'+String(g.n*10).padStart(2,'0'),$('#dy').style.width=20+g.n*3+'%'}
+ function tk(dt){const c=g.c,p=$('#pat');if(!c||c.done||!p)return;if(o.calm||!PAT[mode]||g.n<2){p.hidden=true;return}if(!g.busy)c.pat-=dt/(PAT[mode]*1.8);p.hidden=false;p.firstChild.style.transform=`scaleX(${Math.max(0,c.pat)})`;p.className='pat'+(c.pat<.25?' low':c.pat<.55?' mid':'');if(c.pat<=0&&!g.busy){c.done=true;g.n++;g.combo=0;g.busy=true;SE.bad();const r=right(c);noteAdd([r]);Actor.set('hmm');if($('#ges'))paint();tip(`할 말: <b class="jp">${furi(r.ja)}</b>`);say2(c.cur,'また、あとで……。','나중에 다시 올게요…',true);wait(2200).then(()=>G===g&&out())}}
  enter()})}
+const jo=t=>(t.charCodeAt(t.length-1)-44032)%28?'이':'가';
 
 /* ── 3일차 장면 ── */
 async function c1(d){scene('17:00','출근');
  await say(d,'tencho','おはよう！今日{きょう}は観光客{かんこうきゃく}の団体{だんたい}さんが来{く}るよ。','안녕! 오늘은 관광객 단체 손님이 와.','normal',{cap:'3일차. 가게 앞에 관광버스 안내판이 섰어요.'});
  await say(d,'tencho','実{じつ}は、私{わたし}……英語{えいご}が、ぜんぜん……。','실은 나… 영어를 전혀….','hmm');await recall(d,'17:05')}
-async function c2(d){scene('17:30','쉬운 일본어');
- await say(d,'rin','大丈夫{だいじょうぶ}！難{むずか}しい敬語{けいご}より、短{みじか}く、やさしく！','괜찮아! 어려운 존댓말보다 짧고 쉽게!','bright',{cap:'오늘은 듣는 게 아니라 <b>내가 말할</b> 차례예요.'});
+async function c2(d){scene('17:30','먼저 말 걸기');
+ await say(d,'rin','大丈夫{だいじょうぶ}！商品{しょうひん}を見{み}れば、聞{き}くことが分{わ}かるよ！','괜찮아! 상품을 보면 물어볼 말이 보여!','bright',{cap:'오늘은 듣는 게 아니라 <b>내가 먼저 말할</b> 차례예요.'});
  await say(d,'rin','あ、もう来{き}た。言{い}ってみて！','아, 벌써 왔다. 말해 봐!','bright',{next:'첫 손님 맞이하기'});
- await talkShift(d,{topics:[['emma','heat'],['leo','bag']],calm:1,tut:1,ges:3,op:0,ck:'17:30',pct:10,label:'말하기 연습'});alive(d);
- scene('17:55','쉬운 일본어');await say(d,'rin','人{ひと}によって、伝{つた}わる言葉{ことば}が違{ちが}うんだね。','사람마다 통하는 말이 다르네.','gentle',{cap:'엠마에게는 <b>짧고 쉬운 말</b>, 레오에게는 <b>반말</b>이 통해요. 정중한 말을 좋아하는 손님도 와요.',next:'손님 맞이하기'})}
-async function c3(d){const pick=a=>a.splice(R(a.length),1)[0],E=['hot','sold','chop'],Q=['chop','hot','line'],M=['heat','bag','cash','toilet'],a=pick(E),b=pick(Q.filter(k=>k!==a)),c=pick(M),e=pick(E.filter(k=>k!==b)),f=pick(M);d.mids=MID[3]();
- const g=await talkShift(d,{clock:1,topics:[['emma',a],['leo',b],['miyamoto',c],['emma',e],['miyamoto',f]]});d.mids=null;alive(d);d.rush={n:g.n,perf:g.perf,pts:g.pts};d.max+=10;d.got+=g.n?Math.round(g.sum/g.n*10):0;const tb=store.get('talk-best',{});tb[mode]=Math.max(tb[mode]||0,g.pts);store.set('talk-best',tb);
- scene('19:05','잠깐 쉬는 시간','#ff8a3c',.12);const q=g.n?g.perf/g.n:0;await say(d,'rin',q>=.6?'すごい！全部{ぜんぶ}通{つう}じてる！':'LINE、交換{こうかん}しなかった？だいじょうぶ？',q>=.6?'대단해! 다 통하고 있어!':'LINE 교환한 거 아니지? 괜찮아?',q>=.6?'happy':'bright',{cap:`손님 <b>${g.n}명</b> · 한 번에 통한 말 <b>${g.perf}번</b> · ${g.pts.toLocaleString()}점<br>실제 가게에서 일할 때는 반말보다 <b>짧은 です・ます</b>가 안전해요.`})}
+ await talkShift(d,{list:['t1','t2'],calm:1,tut:1,hint:3,op:0,ck:'17:30',pct:10,label:'말하기 연습'});alive(d);
+ scene('17:55','먼저 말 걸기');await say(d,'rin','いい声{こえ}！お客{きゃく}さんより先{さき}に、声{こえ}をかけてね。','목소리 좋다! 손님보다 먼저 말을 걸어 줘.','bright',{cap:'상품을 보고 묻고, 대답을 듣고, 합계를 말해요. <b class="jp">だいじょうぶです</b>는 "필요 없어요"예요.',next:'손님 맞이하기'})}
+async function c3(d){const P=a=>a[R(a.length)];d.mids=MID[3]();
+ const g=await talkShift(d,{clock:1,list:['a','b','c',P(['e','f']),P(['g','h','d'])]});d.mids=null;alive(d);d.rush={n:g.n,perf:g.perf,pts:g.pts};d.max+=10;d.got+=g.n?Math.round(g.sum/g.n*10):0;const tb=store.get('talk-best',{});tb[mode]=Math.max(tb[mode]||0,g.pts);store.set('talk-best',tb);
+ scene('19:05','잠깐 쉬는 시간','#ff8a3c',.12);const q=g.n?g.perf/g.n:0;await say(d,'rin',q>=.6?'すごい！全部{ぜんぶ}通{つう}じてる！':'うん、いい感{かん}じ！最初{さいしょ}はみんなこうだよ。',q>=.6?'대단해! 다 통하고 있어!':'응, 좋아! 처음엔 다들 이래.',q>=.6?'happy':'bright',{cap:`손님 <b>${g.n}명</b> · 완벽하게 <b>${g.perf}명</b> · ${g.pts.toLocaleString()}점`})}
 async function c4(d){scene('19:30','버스가 떠나기 전','#1b2a5a',.14);
  await say(d,'mori','すみません！バスが十分後{じゅっぷんご}に出{で}ます！','죄송해요! 버스가 10분 뒤에 떠나요!','hmm',{cap:'가이드 모리 씨가 손님들을 데리고 뛰어 들어왔어요.'});
- await say(d,'mori','みんなに、一度{いちど}で伝{つた}えられますか？','모두에게 한 번에 전달할 수 있을까요?','normal',{cap:'엠마와 레오, <b>둘 다</b> 알아들어야 해요. 몸짓은 한 번만 쓸 수 있어요.',next:'모두에게 말하기'});
- const g=await talkShift(d,{topics:[['both','line'],['both','cash']],calm:1,group:1,ges:1,ck:'19:30',pct:50,label:'단체 손님',tint:'#1b2a5a',op:.14});alive(d);d.max+=6;d.got+=Math.round(g.sum/2*6);
+ await say(d,'mori','みんなに、一度{いちど}で伝{つた}えられますか？','모두에게 한 번에 전달할 수 있을까요?','normal',{cap:'손님이 한꺼번에 몰렸어요. <b>꼭 전할 말</b>을 정확하게 말해요.',next:'모두에게 말하기'});
+ const g=await talkShift(d,{list:['line','cash'],calm:1,group:1,hint:1,ck:'19:30',pct:50,label:'단체 손님',tint:'#1b2a5a',op:.14});alive(d);d.max+=6;d.got+=Math.round(g.sum/2*6);
  scene('19:40','버스가 떠나기 전','#1b2a5a',.18);await say(d,'mori',g.sum>=2?'完璧{かんぺき}です！通訳{つうやく}、いりませんね！':'間{ま}に合{あ}いました！助{たす}かりました！',g.sum>=2?'완벽해요! 통역이 필요 없네요!':'시간 맞췄어요! 덕분에 살았어요!',g.sum>=2?'happy':'bright');
  await say(d,'leo','ねえ、店員{てんいん}さん！今日{きょう}、最後{さいご}の日{ひ}なんだ。','있지, 점원님! 나 오늘이 마지막 날이야.','hmm');
  await say(d,'leo','モリさんに、かっこいい「ありがとう」、言{い}いたい！','모리 씨한테 멋진 "고마워"를 말하고 싶어!','bright',{next:'한마디 가르쳐 주기'});
@@ -108,7 +104,7 @@ async function c6(d){scene('22:00','퇴근','#101c44',.32);const g=grade(d);SE.o
  await say(d,'rin','ねえ、店長{てんちょう}。一週間{いっしゅうかん}だけじゃなくて、延長{えんちょう}しましょうよ！','있잖아요, 점장님. 일주일만 말고 연장해요!','bright');
  const st=await tell(d,'나도 점장님께 한마디 할까요?',[{ja:'私{わたし}も、もっと働{はたら}きたいです。',ko:'저도 더 일하고 싶어요.'},{ja:'一週間{いっしゅうかん}、全力{ぜんりょく}でがんばります。',ko:'일주일 동안 온 힘을 다할게요.'},{ja:'店長{てんちょう}、何{なに}かありましたか？',ko:'점장님, 무슨 일 있으세요?'}]);store.set('baito2-stay',st);
  await say(d,'tencho',...[['……うん。そう、できたらいいね。','…응. 그럴 수 있으면 좋겠다.','hmm'],['……ありがとう。その気持{きも}ちだけで、十分{じゅうぶん}だよ。','…고마워. 그 마음만으로 충분해.','gentle'],['えっ。……いや、何{なん}でもないよ。ほんとに。','어. …아니, 아무것도 아니야. 정말로.','worry']][st],{cap:'점장님은 웃고 있었지만, 눈은 웃지 않았어요.'})}
-async function c7(d){const ru=d.rush||{n:0,perf:0,pts:0};d.rows=()=>[['한 번에 통한 말',`${ru.perf}/${ru.n}번`],['말하기 점수',ru.pts.toLocaleString()+'점']];const put=lineUI(d,'nakai','ナカイ');
+async function c7(d){const ru=d.rush||{n:0,perf:0,pts:0};d.rows=()=>[['완벽하게 응대',`${ru.perf}/${ru.n}명`],['말하기 점수',ru.pts.toLocaleString()+'점']];const put=lineUI(d,'nakai','ナカイ');
  await put('研修{けんしゅう}卒業{そつぎょう}、おめでとう〜。','연수 졸업 축하해~.');await reply(d,put,[['ありがとうございます！','감사합니다!','敬語{けいご}、上手{じょうず}になったね〜','존댓말 많이 늘었네~'],['ナカイさん、起{お}きてたんですか？','나카이 씨, 깨어 있었어요?','今{いま}起{お}きた。朝{あさ}ごはんは夜{よる}九時{くじ}。','방금 일어났어. 아침밥은 밤 9시.'],['お世話{せわ}になりました！','신세 많이 졌습니다!','え、やめるの？！やめないで〜','어, 그만두는 거야?! 그만두지 마~']]);
  await put('ところで……夜勤{やきん}、来{き}てみない？','그런데… 야간 근무, 해 볼래?');await put('あ、そうだ。本部{ほんぶ}から封筒{ふうとう}が来{き}てた。','아, 맞다. 본부에서 봉투가 왔더라.');await put('店長{てんちょう}、読{よ}んでから、ずっと黙{だま}ってる……。','점장님, 읽고 나서 계속 말이 없어….');await lineEnd(d)}
-DAYS[3]={title:'이번엔 내가 말하기',sub:'통하는 말 만들기',who:'emma',tease:'관광버스가 와요. 문장 조각을 골라 직접 말해요. 어려운 존댓말은 오히려 안 통할지도 몰라요.',ev:[[.88,'もう一人前{いちにんまえ}だね。文句{もんく}なし！','이제 한 사람 몫을 하네. 흠잡을 데 없어!',60],[.72,'みんな、笑顔{えがお}で帰{かえ}ったよ。','모두 웃는 얼굴로 돌아갔어.',40],[.55,'言葉{ことば}が、ちゃんと届{とど}いてたよ。','말이 제대로 전해졌어.',20],[.35,'伝{つた}えようとする気持{きも}ちが一番{いちばん}！','전하려는 마음이 제일 중요해!',10],[-1,'三日間{みっかかん}、よく頑張{がんば}ったね。','사흘 동안 정말 애썼어.',0]],sc:[['출근',c1],['쉬운 일본어',c2],['관광객 응대',c3],['버스가 떠나기 전',c4],['마지막 손님',c5],['퇴근',c6],['퇴근길 LINE',c7]]};
+DAYS[3]={title:'이번엔 내가 말하기',sub:'먼저 말 걸기',who:'emma',tease:'관광버스가 와요. 상품을 보고, 손님에게 먼저 말을 걸어요.',ev:[[.88,'もう一人前{いちにんまえ}だね。文句{もんく}なし！','이제 한 사람 몫을 하네. 흠잡을 데 없어!',60],[.72,'みんな、笑顔{えがお}で帰{かえ}ったよ。','모두 웃는 얼굴로 돌아갔어.',40],[.55,'言葉{ことば}が、ちゃんと届{とど}いてたよ。','말이 제대로 전해졌어.',20],[.35,'伝{つた}えようとする気持{きも}ちが一番{いちばん}！','전하려는 마음이 제일 중요해!',10],[-1,'三日間{みっかかん}、よく頑張{がんば}ったね。','사흘 동안 정말 애썼어.',0]],sc:[['출근',c1],['쉬운 일본어',c2],['관광객 응대',c3],['버스가 떠나기 전',c4],['마지막 손님',c5],['퇴근',c6],['퇴근길 LINE',c7]]};
