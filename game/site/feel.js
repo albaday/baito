@@ -74,4 +74,4 @@ happy ねえ、店長。一週間だけじゃなくて、延長しましょう�
 // 표에 없어도 깜짝 놀라는 말투면 놀란 얼굴로
 const feel=ja=>FEEL[vkey(ja)]||(/！？|？！/.test(ja)?'shock>worry':'');
 let feelT=0;
-function emote(ja,len){clearTimeout(feelT);const f=feel(ja);if(!f)return;const [a,b]=f.split('>'),id=Actor.id;Actor.set(a);if(b)feelT=setTimeout(()=>{if(Actor.id===id&&Actor.mood===a)Actor.set(b)},Math.max(650,Math.min(2200,len*.48)))}
+function emote(ja,len){clearTimeout(feelT);const f=feel(ja);if(!f)return;const [a,b]=f.split('>'),id=Actor.id;Actor.set(a,false,1);if(b)feelT=setTimeout(()=>{if(Actor.id===id&&Actor.mood===a)Actor.set(b)},Math.max(650,Math.min(2200,len*.48)))}

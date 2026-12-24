@@ -15,4 +15,4 @@ async function ready(n,i){await VP.start;const L=VP.ix?vneed(n,i).filter(g=>VP.i
   await Promise.race([both,skip]);await cast;clearInterval(iv);d.remove()}
  all.then(()=>{const g=VG[vneed(n,i).length];if(VP.ix&&VP.ix[g]&&VP.ix[g].size&&(g!=='4'||LAST>3))vpack(g)})}
 // 아직 안 받은 묶음에 있는 말이면 잠깐 기다려 본다
-const vlate=()=>{const L=VP.ix?VG.filter(g=>VP.at[g]&&!VP.ok[g]):[];return L.length?Promise.race([Promise.all(L.map(g=>VP.at[g])),raw(1500)]):null};
+const vlate=()=>{const L=VP.ix?VG.filter(g=>VP.at[g]&&!VP.ok[g]):[];return L.length?Promise.race([Promise.all(L.map(g=>VP.at[g])),raw(6000)]):null};

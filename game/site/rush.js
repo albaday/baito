@@ -22,14 +22,15 @@ addEventListener('pointerup',function un(){if(!VOICE||!AU.paused)return;removeEv
 const vkey=t=>plain(t).replace(/[\s\u3000「」♪]/g,'');
 function clipOf(ja,o){const k=vkey(ja),w=o.who||(o.lip&&Actor.id)||'';if(window.__said)window.__said(w,ja);if(!VOICE)return null;if(VOICE[w]&&VOICE[w][k])return VOICE[w][k];for(const x in VOICE)if(VOICE[x][k])return VOICE[x][k];return null}
 const mute=()=>!voices.length&&!VOICE;
-function hush(){tok++;try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
+function hush(){tok++;if(!AM.paused&&PAUSED)AM.pause();try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
 function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(!d){d=1;if(me===tok&&Actor.el&&o.lip)Actor.hush();res(me===tok)}},open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;emote(ja,est);Actor.talk(kana(ja),o.rate||1)}};
- const device=()=>{try{if(!voices.length)throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voices[0];u.rate=o.rate||1;u.pitch=o.pitch||1;u.onstart=open;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(open,600);let q=0;const iv=setInterval(()=>{if(d)return clearInterval(iv);let on=1;try{on=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}q=on?0:q+1;if(q>3&&op)fin()},150);setTimeout(fin,est*2+2200)}catch(e){open();setTimeout(fin,est)}};
+ const device=()=>{try{if(VOICE||!voices.length)throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voices[0];u.rate=o.rate||1;u.pitch=o.pitch||1;u.onstart=open;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(open,600);let q=0;const iv=setInterval(()=>{if(d)return clearInterval(iv);let on=1;try{on=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}q=on?0:q+1;if(q>3&&op)fin()},150);setTimeout(fin,est*2+2200)}catch(e){open();setTimeout(fin,est)}};
  const play=c=>{
  AU.muted=false;AU.src=c.src;AU.onended=fin;AU.onplaying=()=>{AU.onplaying=null;if(me!==tok)return;if(o.lip&&G)emote(ja,c.len);if(o.lip&&G)Actor.voice({env:c.env,len:c.len,seq:[[0,c.len/1000,kana(ja)]]},AU);if(o.cut){setTimeout(()=>{if(me===tok)AU.muted=true},c.len*o.cut[0]);setTimeout(()=>{AU.muted=false},c.len*o.cut[1])}};
- const p=AU.play();if(p)p.catch(()=>{if(me===tok&&!d)device()});setTimeout(()=>{if(me===tok)fin()},c.len+2500)};
+ const p=AU.play();if(p)p.catch(()=>{if(me===tok&&!d)setTimeout(()=>{if(me!==tok||d)return;const q=AU.play();if(q)q.catch(()=>{if(me===tok&&!d)device()})},120)});setTimeout(()=>{if(me===tok)fin()},c.len+2500)};
  const c=clipOf(ja,o);if(c)return play(c);const l=vlate();if(!l)return device();l.then(()=>{if(me!==tok)return fin();const c=clipOf(ja,o);c?play(c):device()})})}
 
+const AM=new Audio();function mine(ja,rate=1.12){const c=VOICE&&VOICE.me&&VOICE.me[vkey(ja)];if(!c)return Promise.resolve();return new Promise(r=>{AM.src=c.src;AM.playbackRate=rate;AM.onended=()=>r();const p=AM.play();if(p)p.catch(()=>r());setTimeout(r,c.len/rate+400)})}
 /* ── 글자: 난이도마다 다르게 ── */
 const jp=s=>mode==='real'?plain(s):furi(s);                       // 실전은 후리가나도 없음
 const word=k=>`${jp(TOOL[k][0])}${mode==='easy'?`<small>${TOOL[k][1]}</small>`:''}`;
@@ -105,7 +106,7 @@ function drawLine(){const [a,b]=G.line;$('#wait').innerHTML=(a?person(a.id,-14,1
 
 async function enter(){const g=G;G.busy=true;const c=G.c=G.line.shift();if(!G.solo&&G.t<LEN-14)G.line.push(G.next());
  Object.assign(c,{give:{chop:0,spoon:0,straw:0,oshi:0,bag:0},hot:[],scan:[],said:[],left:0,done:false});c.pat=Math.max(.55,c.pat);G.heat=null;G.aim=false;
- const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.id,calmFace(c.id));drawLine();$('#bub').innerHTML='';$('#goods').innerHTML='';void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await wait(300);if(G!==g)return;
+ const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.id,calmFace(c.id));drawLine();$('#bub').innerHTML='';$('#goods').innerHTML='';void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await Promise.all([wait(300),G.n%3===0?mine('いらっしゃいませ！',1.15):0]);if(G!==g)return;
  const xs=c.goods.length>1?[36,56.5]:[43];$('#goods').innerHTML=c.goods.map((k,i)=>`<button class="good" data-i="${i}" aria-label="${GOOD[k][1]} 바코드 찍기" style="left:${xs[i]}%;width:${GOOD[k][2]/4}%;bottom:8.6%;animation-delay:${i*.08}s"><img src="stage/${k}.webp" alt="">${STEAM.replace('class="steam"','class="steam" hidden')}</button>`).join('');
  $('#goods').querySelectorAll('.good').forEach(b=>b.onclick=()=>item(+b.dataset.i,b));
  tray();locks();G.busy=false;coach();talk(c.lines,true)}
@@ -160,7 +161,8 @@ function tool(k,b){const c=G.c;if(G.busy||!c||c.done)return;
 function tray(){const c=G.c,t=$('#tray');if(!t)return;const ks=c?Object.keys(c.give).filter(k=>c.give[k]):[];t.innerHTML=ks.length?ks.map(k=>`<button class="chip" data-k="${k}" aria-label="${TOOL[k][1]} 하나 빼기">${icon(k)}×${c.give[k]}<u>−</u></button>`).join(''):'챙긴 물건이 여기 쌓여요. 누르면 하나 빼요.';
  t.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(c.done)return;c.give[b.dataset.k]--;SE.off();tray();coach()})}
 function again(){const c=G.c;if(G.busy||!c||c.done)return;if(PAT[mode])c.pat=Math.max(.04,c.pat-(c.usual?.2:.1));c.said=[];c.ag=(c.ag||0)+1;if(c.ag===2&&mode!=='easy')tip(mode==='basic'?'두 번 물어봤으니 뜻도 보여 드릴게요.':'두 번 물어봤으니 글자로 보여 드릴게요.');
- if(c.usual&&c.reveal){talk([L('えっ、忘{わす}れた？','어, 잊었어?'),...c.reveal]);return}talk(c.lines,true)}
+ if(c.usual&&c.reveal){talk([L('えっ、忘{わす}れた？','어, 잊었어?'),...c.reveal]);return}
+ if(c.ag===1&&VOICE){const g=G;hush();c.talking=true;mine('もう一度{いちど}お願{ねが}いします',1.2).then(()=>{if(G===g&&g.c===c&&!c.done)talk(c.lines,true)})}else talk(c.lines,true)}
 
 function check(c){const e=[],w=c.want;
  c.hot.filter(k=>k!==w.heat).forEach(k=>e.push({k:'heat',say:oops(c.id,'hot',k),got:`${GOOD[k][1]}${(GOOD[k][1].charCodeAt(GOOD[k][1].length-1)-44032)%28?'을':'를'} 데웠어요`,need:'안 데우기',hot:k}));
@@ -172,7 +174,7 @@ function give(){const c=G.c;if(G.busy||!c||c.done)return;
  if(c.scan.length<c.goods.length){tip('아직 바코드를 안 찍은 상품이 있어요.');$('#goods').querySelectorAll('.good').forEach((b,i)=>{if(!c.scan.includes(i))bump(b)});return}
  if(G.heat){tip('아직 데우는 중이에요. 조금만 기다려요.');return bump($('.tool[data-k=heat]'))}
  if(speaking(c)){tip('손님이 아직 말하고 있어요.');return}
- c.done=true;hush();if(G.aim){G.aim=false;aim()}G.n++;const e=check(c);e.length?wrong(c,e):right(c)}
+ c.done=true;hush();if(G.aim){G.aim=false;aim()}G.n++;const e=check(c),g=G;g.busy=true;Promise.race([mine('お待{ま}たせいたしました！',1.2),wait(1000)]).then(()=>{if(G===g)e.length?wrong(c,e):right(c)})}
 
 async function right(c){const g=G;if(c.id==='yamada'&&!g.solo){const y=store.get('rush-yamada',null)||{h:G0,n:-1};y.n++;store.set('rush-yamada',y);if(y.n>0&&STORY[y.n-1]){c.bye=L(...STORY[y.n-1]);g.story=c.bye}}G.perf++;G.combo++;G.maxc=Math.max(G.maxc,G.combo);const add=100+Math.round((PAT[mode]?Math.max(0,c.pat):.3)*50)+Math.min(G.combo-1,5)*20;G.pts+=add;$('#pt').textContent=G.pts.toLocaleString();$('#cb').textContent=G.combo>1?`${G.combo}명 연속 완벽!`:'저녁 러시';
  SE.ok();Actor.set(joy(c.id,G.combo));pop(G.combo>1?`${G.combo}연속! +${add}`:`완벽! +${add}`,'y');const [ja,ko]=c.bye?[c.bye.ja,c.bye.ko]:WHO[c.id].thx;c.said=[];bubble(L(ja,ko),mode==='easy'||!!c.bye);ear(true);
