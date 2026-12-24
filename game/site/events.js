@@ -33,7 +33,7 @@ async function truck(d){scene('19:00','트럭 도착','#1b2a5a');SE.horn();const
 const RID=[['ice','白{しろ}くて、つめたくて、あまい！','하얗고 차갑고 달아요!'],['mikan','まるくて、オレンジ色{いろ}！ くだもの！','동그랗고 주황색! 과일!'],['coffee','黒{くろ}くて、にがい飲{の}み物{もの}！','검고 쓴 음료!'],['cupnoodle','お湯{ゆ}を入{い}れて、三分{さんぷん}待{ま}つ！','뜨거운 물을 넣고 3분 기다려요!'],['milk','牛{うし}さんの、白{しろ}い飲{の}み物{もの}！','소의 하얀 음료!'],['tea','緑色{みどりいろ}の飲{の}み物{もの}！ 日本{にほん}の味{あじ}！','초록색 음료! 일본의 맛!']];
 const riddle=d=>special(d,'emma',async()=>{await say(d,'emma','名前{なまえ}、わからない……。でも、ほしい！','이름을 몰라요…. 그런데 갖고 싶어요!','hmm',{cap:'엠마가 두 손으로 모양을 그리며 설명하기 시작했어요.',next:'뭔지 맞혀 보기'});
  const q=[...RID].sort(()=>Math.random()-.5),tiles=[...RID].sort(()=>Math.random()-.5).map(([k])=>({tag:k,img:k,name:GOOD[k][1]}));
- await pickOut(d,'emma',tiles,q.slice(0,3).map(([k,ja,ko],i)=>({ja,ko,m:'bright',need:{[k]:1},ok:[`それは、${GOOD[k][0]}です！`,`그건 ${GOOD[k][1]}예요!`],re:i<2?['それ！ それです！','그거! 그거예요!']:['名前{なまえ}、おぼえました！ ありがとう！','이름 외웠어요! 고마워요!']})),{keep:1,tip:'설명을 듣고 물건을 골라요. 이름은 내가 알려 줘요.',time:14})});
+ await pickOut(d,'emma',tiles,q.slice(0,3).map(([k,ja,ko],i)=>({ja,ko,m:'bright',need:{[k]:1},ok:[`それは、${GOOD[k][0]}です！`,`그건 ${YE(GOOD[k][1])}!`],re:i<2?['それ！ それです！','그거! 그거예요!']:['名前{なまえ}、おぼえました！ ありがとう！','이름 외웠어요! 고마워요!']})),{keep:1,tip:'설명을 듣고 물건을 골라요. 이름은 내가 알려 줘요.',time:14})});
 
 /* 4일차: 유통기한 골라내기 */
 async function expiry(d){scene('01:10','유통기한 확인','#0b1540');const it=(k,n)=>({tag:k+n,img:k,label:`${n}日`});
