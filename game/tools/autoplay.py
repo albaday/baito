@@ -1,0 +1,67 @@
+# 사람처럼 하루를 끝까지 해 보는 자동 시험. 예: python3 tools/autoplay.py 2 easy .7 390 760 시험1 light r
+import sys,random,os
+os.makedirs("shots",exist_ok=True)
+from playwright.sync_api import sync_playwright
+day,mode,skill,w,h,tag,theme=int(sys.argv[1]),sys.argv[2],float(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),sys.argv[6],sys.argv[7]
+opt=sys.argv[8] if len(sys.argv)>8 else ''
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    pg=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1.5,color_scheme=theme).new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:200]))
+    pg.goto(sys.argv[9] if len(sys.argv)>9 else 'file://'+os.path.abspath('dist.html'),wait_until='domcontentloaded');pg.wait_for_selector('.seg',timeout=30000);pg.wait_for_timeout(300)
+    pg.evaluate("""store.set('rush-plays',%s);"""%('0' if 'n' in opt else '1')+"""store.set('baito2-day1',{done:1,easy:4});store.set('baito2-day2',{done:1});store.set('baito2-day3',{done:1});store.set('baito2-raise1',30);store.set('baito2-note',[{ja:'お弁当{べんとう}、温{あたた}めてください。',ko:'도시락 데워 주세요.',c:2,t:1},{ja:'袋{ふくろ}は大丈夫{だいじょうぶ}です。',ko:'봉투는 괜찮아요. (필요 없어요)',c:1,t:2}]);home()""")
+    if 'c' in opt: pg.evaluate("store.set('baito2-card',%d)"%int(opt[opt.index('c')+1]))
+    k=[0]
+    def snap(n): k[0]+=1;pg.screenshot(path=f'shots/{tag}_{k[0]:02d}_{n}.png')
+    snap('home');pg.click(f'[data-m={mode}]');pg.evaluate(f"{{runDay({day});0}}")
+    ov=0;tall=0;t=0;last='';early=0;paused=0;snapn=0;stuck=0;prev=''
+    import time;t0=time.time()
+    while t<9000:
+        t+=1;pg.wait_for_timeout(100)
+        if 'r' in opt and random.random()<.012 and pg.query_selector('#pz'): # RND
+            pg.evaluate("$('#pz').click()");pg.wait_for_timeout(random.choice([50,300,900]));pg.evaluate("$('#rs')&&$('#rs').click()")
+        if pg.evaluate('!!window.__day'):break
+        st=pg.evaluate("""()=>({sc:DAY&&DAY.i,par:!!$('.slip2'),spk:!!$('.cards'),grp:!!$('.crowd'),rush:!!(G&&G.line),nx:!!$('#nx'),az:!!$('.aiz'),op:document.querySelectorAll('.op').length,face:!!$('.faces'),crate:!!$('#crate'),duo:!!$('.duo'),bub:($('#bub')||{}).textContent||'',ov:document.documentElement.scrollWidth-innerWidth,h:document.documentElement.scrollHeight-innerHeight})""")
+        if pg.evaluate("!document.querySelector('.imm')&&!!document.querySelector('.tapl')"): print('LAYOUT');er.append('layout')
+        ov=max(ov,st['ov']);tall=max(tall,st['h'] if not st['par'] or 1 else 0)
+        sig=str(st)
+        stuck=stuck+1 if sig==prev else 0;prev=sig
+        if stuck>400: print('STUCK',st);snap('stuck');break
+        key=(st['sc'],st['bub'][:14] if st['duo'] or (not st['par'] and not st['rush']) else '',st['op']>0,st['par'],st['spk'],st['grp'])
+        if key!=last and not (not st['duo'] and (st['spk'] or st['par']) and snapn>=10) and (st['nx'] or st['op'] or st['par'] or st['spk'] or st['grp'] or st['rush']): last=key;pg.wait_for_timeout(500);snap(f"s{st['sc']}")
+        if st['par']:
+            if 'p' in opt and not paused and pg.evaluate('G.n>=2'):
+                paused=1;pg.click('#pz');pg.wait_for_timeout(150);a=pg.evaluate('[G.t,G.c.pat,G.n]');pg.wait_for_timeout(2500);print('frozen',a==pg.evaluate('[G.t,G.c.pat,G.n]'));pg.click('#rs')
+            r=pg.evaluate("""([slip])=>{const c=G.c;if(!c||c.done||G.busy)return 0;const b=$('#give');if(!b.disabled&&c.talking)return 'early';if(c.talking||!c.heard)return 0;
+              if(c.mask&&!c.asked){$('.q[data-f='+c.mask+']').click();return 'ask'}
+              if(c.sl===undefined)c.sl=slip;if(c.sl>0&&!c.sd){c.sd=1;const w=['city'][0],o=Object.keys(CITY).find(k=>k!==c.want.city);$('.pin[data-v='+o+']').click();for(const f of['day','time','seal'])if(c.want[f]!=null&&c.set[f]!==c.want[f])$('.chips[data-f='+f+'] [data-v="'+c.want[f]+'"]').click();b.click();return 'wrong'}
+              if(c.sl===2&&c.err<3){b.click();return 'again'}
+              if(c.set.city!==c.want.city){$('.pin[data-v='+c.want.city+']').click();return 1}for(const f of['day','time','seal'])if((c.set[f]??null)!==(c.want[f]??null)){$('.chips[data-f='+f+'] [data-v="'+(c.want[f]??c.set[f])+'"]').click();return 1}b.click();return 'ok'}""",[0 if random.random()<skill else random.choice([1,1,2])])
+            if r=='early': early+=1
+            if r in('ask','wrong') and snapn<6: snapn+=1;pg.wait_for_timeout(1500);snap(r)
+            if r=='ok' and snapn<8: snapn+=1;pg.wait_for_timeout(1100);snap('sent')
+            continue
+        if st['grp'] or st['spk']:
+            r=pg.evaluate("""([good])=>{const c=G&&G.c;if(!c||c.done||G.busy||!c.s||!$('#give'))return 0;if(c.gd===undefined)c.gd=good;c.s.forEach((s,a)=>{const v=x=>Math.min(...c.ids.map(i=>hearV(x,i)));const o=s.map((x,b)=>[v(x),b]).sort((p,q)=>q[0]-p[0]);const b=(c.gd||c.tries>=(c.lim=c.lim||1+Math.floor(Math.random()*3)))?o[0][1]:o[o.length-1][1];const e=$('.pc[data-a="'+a+'"][data-b="'+b+'"]');if(!e.classList.contains('on'))e.click()});if(Math.random()<.2&&!$('#ges').disabled)$('#ges').click();$('#give').click();return 1}""",[random.random()<skill])
+            if r and snapn<16: snapn+=1;pg.wait_for_timeout(700);snap('spk');pg.wait_for_timeout(2600);snap('res')
+            continue
+        if st['rush']:
+            if pg.query_selector('#nx'): pg.evaluate("$('#nx')&&$('#nx').click()");continue
+            pg.evaluate("""()=>{const c=G&&G.c;if(!c||c.done||G.busy||!$('#give')||$('#give').disabled)return;for(let i=0;i<c.goods.length;i++)if(!c.scan.includes(i)){document.querySelectorAll('.good')[i].click();return}
+              if(G.aim){document.querySelectorAll('.good')[c.goods.indexOf(c.want.heat)].click();return}if(G.heat)return;if(c.want.heat&&!c.hot.includes(c.want.heat)){$('.tool[data-k=heat]').click();return}
+              for(const k in c.give)if(c.give[k]<c.want[k]){$('.tool[data-k='+k+']').click();return}$('#give').click()}""");continue
+        if pg.query_selector('.aiz button:not([disabled])'):
+            if random.random()<.06: pg.wait_for_timeout(7500);continue
+            pg.wait_for_timeout(random.choice([200,900,2600]));pg.evaluate("([g])=>{const a=G&&G.ai;if(!a)return;const o=['hee','ee','sore','taihen','yokatta'].filter(k=>!a.best.includes(k)&&!a.ok.includes(k));$('.aiz [data-k='+(g?a.best[0]:o[0])+']').click()}",[random.random()<skill]);pg.wait_for_timeout(500);snap('aiz');continue
+        if st['op']:
+            i=random.randrange(st['op']);pg.evaluate(f"document.querySelectorAll('.op')[{i}]?.click()");pg.wait_for_timeout(300);continue
+        if st['face']:
+            q='tanaka' if random.random()<skill else 'yamada';pg.evaluate(f"$('.faces [data-k={q}]')?.click()");pg.wait_for_timeout(300);continue
+        if st['crate']:
+            # 시험용: 화면의 한국어 지시를 읽지 않고 내부 정답 대신, 말풍선 글자로 푼다
+            r=pg.evaluate("""()=>{const t=DAY.job.ko.replace(/\\s/g,''),K=Object.keys(GOOD).filter(k=>['tea','bread','milk','beer','cancoffee'].includes(k)),pos=k=>[...document.querySelectorAll('.srow')].findIndex(r=>r.querySelector('.sg[data-k='+k+']')),nm=k=>GOOD[k][1];
+              const has=K.filter(k=>t.includes(nm(k))).sort((a,b)=>t.indexOf(nm(a))-t.indexOf(nm(b)));if(!has.length)return 'none';const rows=document.querySelectorAll('.srow'),mv=(k,r)=>{const e=document.querySelector('.sg[data-k='+k+']');e.click();rows[r].click()};
+              if(t.includes('반대')){const a=pos(has[0]),b=pos(has[1]);mv(has[0],b);mv(has[1],a);return 'swap'}
+              const r=t.includes('윗단')?0:t.includes('가운데')?1:t.includes('아랫단')?2:t.includes('옆')?pos(has[1]):-1;if(r<0)return 'x';mv(has[0],r);return has[0]+r}""");pg.wait_for_timeout(700);continue
+        if st['nx']: pg.evaluate("$('#nx')?.click()");pg.wait_for_timeout(120)
+    pg.wait_for_timeout(500);pg.screenshot(path=f'shots/{tag}_end.png',full_page=True);print('초',round(time.time()-t0),end=' ');print(day,mode,pg.evaluate('window.__day'),'cnt',pg.evaluate("$('.slip dl')?.innerText.replace(/\\n/g,' ')"),'early',early,'ov',ov,'scroll',tall,'err',er[:4])
+    pg.evaluate("$('#hm')?.click()");pg.wait_for_timeout(300);snap('lounge')
