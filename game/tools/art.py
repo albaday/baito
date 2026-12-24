@@ -32,7 +32,7 @@ def noMouth(im,box):   # 입을 지운 피부 조각
     b=im.copy();x,y,w,h=[v/K for v in box];p=4;x0,y0,x1,y1=int(x)+p,int(y)+p,int(x+w)-p,int(y+h)-p
     u=b[...,:3].clip(0,255).astype(np.uint8);m=np.zeros(u.shape[:2],np.uint8);m[y0:y1,x0:x1]=255;q=cv2.inpaint(u[y0-20:y1+20,x0-20:x1+20],m[y0-20:y1+20,x0-20:x1+20],9,cv2.INPAINT_TELEA);b[y0-20:y1+20,x0-20:x1+20,:3]=cv2.GaussianBlur(q,(0,0),1.2)*(m[y0-20:y1+20,x0-20:x1+20,None]>0)+b[y0-20:y1+20,x0-20:x1+20,:3]*(m[y0-20:y1+20,x0-20:x1+20,None]==0);return b
 skin=lambda im,box:part(noMouth(im,box),box,S.get('sf',4))
-PEN={'w':2,'open':.36,'ink':'#38200f','low':'#8d4d3c','inn':'#8a3d38','tng':'#dc857a','lip':5.4,'lipc':'#f6b69d','hi':1,**S.get('pen',{})}
+PEN={'w':2,'open':.36,'ink':'#38200f','low':'#8d4d3c','inn':'#74302d','tng':'#e08d84','lip':5.4,'lipc':'#f6b69d','hi':1,**S.get('pen',{})}
 def mouth(im,L,o):   # puppet.js 의 mouth()와 같은 입을 그림에 직접 그린다
     b=noMouth(im,S['skin']['normal']);Z=6;H0,W0=b.shape[:2];x0,y0,x1,y1,sag=L;W=x1-x0;H=W*PEN['open']*o;up=sag-H*(.02 if sag<0 else .13);dn=sag+H*.92;th=PEN['lip']*(1-.22*o);s=Z/K;t=np.linspace(0,1,80)
     bx,by=int(x0/K)-14,int(y0/K)-16;bw,bh=int(W/K)+28,int(46/K);X=lambda u:((x0+W*u)/K-bx)*Z;Yq=lambda u,d:((y0+(y1-y0)*u+4*u*(1-u)*d)/K-by)*Z;Yf=lambda u,d:((y0+(y1-y0)*u+np.maximum(0,4*u*(1-u))**.62*d)/K-by)*Z
@@ -44,7 +44,7 @@ def mouth(im,L,o):   # puppet.js 의 mouth()와 같은 입을 그림에 직접 �
     u=.11+.78*t;v=(u-.11)/.78
     if PEN['lipc']:cv2.fillPoly(C,P((X(u),Yf(u,dn-.4)),(X(u[::-1]),(Yf(u,dn-.4)+th*4*v*(1-v)*s)[::-1])),bgr(PEN['lipc']).tolist())
     if H>.6:
-        M=np.zeros(C.shape[:2],np.uint8);cv2.fillPoly(M,P((X(t),Yq(t,up)),(X(t[::-1]),Yf(t[::-1],dn))),255);I=C.copy();I[:]=bgr(PEN['inn']);cv2.ellipse(I,(int(X(.5)),int(Yq(.5,0)+(dn+H*.1)*s)),(int(W*.3*s),int(H*.42*s)),0,0,360,bgr(PEN['tng']).tolist(),-1)
+        M=np.zeros(C.shape[:2],np.uint8);cv2.fillPoly(M,P((X(t),Yq(t,up)),(X(t[::-1]),Yf(t[::-1],dn))),255);I=C.copy();I[:]=bgr(PEN['inn']);cv2.ellipse(I,(int(X(.5)),int(Yq(.5,0)+(dn+H*.06)*s)),(int(W*.33*s),int(H*.55*s)),0,0,360,bgr(PEN['tng']).tolist(),-1)
         if o>.7:I[(np.arange(I.shape[0])[:,None]<np.interp(np.arange(I.shape[1]),X(t),Yq(t,up))+H*.2*s)]=(236,243,250)
         C=np.where(M[...,None]>0,I,C);cv2.polylines(C,P((X(t),Yf(t,dn))),False,bgr(PEN['low']).tolist(),max(1,int(PEN['w']*.62*s)))
     g=.055*PEN.get('gap',1)*max(0,1-H/2.5)
@@ -79,9 +79,19 @@ SHEET=D+'/sheet.png';SPR={}
 if os.path.exists(SHEET):   # ChatGPT 가 그린 표정 모음이 있으면 그것을 쓴다
     from sheet import split,lips
     fb=[int(v) for v in(cx+S['face'][0]/K,cy+S['face'][1]/K,cx+(S['face'][0]+S['face'][2])/K,cy+(S['face'][1]+S['face'][3])/K)];R=split(SHEET,cv2.imread(D+'/normal.png',cv2.IMREAD_UNCHANGED),fb)
+    if S.get('iris'):   # 눈동자 색을 평소 그림과 같게 (gray: 채도를 뺀다)
+        x0_,y0_,x1_,y1_=int(cx+S['eye'][0]/K),int(cy+S['eye'][1]/K)-6,int(cx+(S['eye'][0]+S['eye'][2])/K),int(cy+(S['eye'][1]+S['eye'][3])/K)
+        for m in R:
+            e=R[m][y0_:y1_,x0_:x1_,:3];b_,g_,r_=e[...,0],e[...,1],e[...,2];lum=e@np.array([.114,.587,.299],np.float32);w_=np.clip((b_-r_-4)/14,0,1) if S['iris']=='blue' else np.clip((r_-b_-25)/40,0,1)*np.clip((150-lum)/25,0,1)
+            if S['iris']!='blue':
+                M_=np.zeros(w_.shape,np.float32)
+                for q in S['lids']:
+                    c_=np.array(q['poly']).mean(0);cv2.circle(M_,(int(c_[0]-x0_),int(c_[1]-y0_)),20,1,-1)
+                w_*=cv2.GaussianBlur(M_,(0,0),1.5)
+            t_=np.stack([lum*.95+3,lum*.97+2,lum],-1) if S['iris']=='blue' else np.stack([lum*.80+4,lum*.84+4,lum*.93+6],-1);e[...]=e*(1-w_[...,None])+t_*w_[...,None]
     g=lambda x,y:((x-cx)*K,(y-cy)*K);bx=S['skin']['normal'];zone=[int(cx+bx[0]/K)-26,int(cy+bx[1]/K)+S.get('mz',0),int(cx+(bx[0]+bx[2])/K)+26,int(cy+(bx[1]+bx[3])/K)+S.get('mb',26)];ext=[1e9,1e9,0,0]
     for m in('happy','shock','worry','sad','angry'):
-        im=crop(R[m]);src[m]=im;save(f'{ID}-{m}',part(im,S['face'],10),90);B4,Q4=lips(R[m],S['skinc'],zone);ext=[min(ext[0],B4[0]),min(ext[1],B4[1]),max(ext[2],B4[2]),max(ext[3],B4[3])]
+        im=crop(R[m]);src[m]=im;save(f'{ID}-{m}',part(im,S['face'],10),90);Z4=[zone[0]-24,zone[1]-6,zone[2]+24,zone[3]+22] if m=='happy' else zone;B4,Q4=lips(R[m],S['skinc'],Z4);ext=[min(ext[0],B4[0]),min(ext[1],B4[1]),max(ext[2],B4[2]),max(ext[3],B4[3])]
         a0,b0=g(Q4[0]+1.5,Q4[1]);a1,b1=g(Q4[2]-1.5,Q4[3]);L[m]=[round(v,1) for v in(a0,b0,a1,b1,(Q4[4]-(Q4[1]+Q4[3])/2)*K)]
         if m in('happy','shock') and (B4[3]-B4[1])*K>7:q0=g(B4[0]-5,B4[1]-5);q1=g(B4[2]+5,B4[3]+6);SPR[m]=[round(v,1) for v in(*q0,q1[0]-q0[0],q1[1]-q0[1],g(0,min(Q4[1],Q4[3]))[1] if m=='happy' else (q0[1]+q1[1])/2)]
         print(m,'입',B4,L[m])

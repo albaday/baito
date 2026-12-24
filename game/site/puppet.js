@@ -40,7 +40,7 @@ const Puppet=(()=>{
   if(n.sh){const [sw,sy,st,sc]=n.sh,c=(x0+x1)/2,yy=y0+(y1-y0)/2+sy+Math.max(0,dn-sag)*.8;x.fillStyle=sc;x.beginPath();x.moveTo(c-sw,yy);x.quadraticCurveTo(c,yy-.3,c+sw,yy);x.quadraticCurveTo(c,yy+st*2,c-sw,yy);x.fill()} // 아랫입술 밑 그림자
   if(n.ul){x.fillStyle=n.ulc;x.beginPath();line(Y,up,.06,.94);for(let i=24;i>=0;i--){const t=.06+.88*i/24,u=i/24;x.lineTo(X(t),Y(t,up)-n.ul*Math.pow(4*u*(1-u),.6)*(1-.3*Math.exp(-Math.pow((u-.5)/.09,2))))}x.fill()} // 윗입술
   if(n.lipc){const q=.11;x.fillStyle=n.lipc;x.beginPath();line(flat,H>.6?dn-.4:sag,q,1-q);for(let i=24;i>=0;i--){const t=q+(1-2*q)*i/24,u=(t-q)/(1-2*q);x.lineTo(X(t),flat(t,H>.6?dn-.4:sag)+th*4*u*(1-u))}x.fill()}
-  if(H>.6){x.save();x.beginPath();line(Y,up,0,1);back(flat,dn,0,1);x.closePath();x.fillStyle=n.inn;x.fill();x.clip();x.fillStyle=n.tng;x.beginPath();x.ellipse(mx,Y(.5,0)+dn+H*.1,W*.3,H*.42,0,0,7);x.fill();x.restore();
+  if(H>.6){x.save();x.beginPath();line(Y,up,0,1);back(flat,dn,0,1);x.closePath();x.fillStyle=n.inn;x.fill();x.clip();x.fillStyle=n.tng;x.beginPath();x.ellipse(mx,Y(.5,0)+dn+H*.06,W*.33,H*.55,0,0,7);x.fill();x.restore();
    x.strokeStyle=n.low;x.lineWidth=n.w*.62;x.lineCap='round';x.beginPath();line(flat,dn,.03,.97);x.stroke()}
   if(n.lipc&&n.hi){x.fillStyle='#fff';const k=x.globalAlpha;x.globalAlpha=k*.8;x.beginPath();x.ellipse(mx-W*.09,flat(.41,H>.6?dn:sag)+th*.5,1.25,.55,0,0,7);x.fill();x.globalAlpha=k}
   const gap=(n.gap===0?0:.055)*Math.max(0,1-H/2.5),tw=t=>n.w*(.27+.25*Math.pow(Math.abs(2*t-1),1.4)); // 윗선: 입꼬리는 굵고 가운데로 갈수록 가늘다
