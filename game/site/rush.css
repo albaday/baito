@@ -406,3 +406,14 @@ b,h2,h3{font-weight:700}
 .two{gap:12px;margin-top:12px}.card{border-radius:18px;padding:14px 16px;min-height:104px;background:#ffffff0f;border:1px solid var(--line)}.card svg{width:26px;color:var(--sun);display:block;margin-bottom:6px}.card b{font-size:16px}
 @media(max-height:700px){.stage.tall:not(.story):not(.short){aspect-ratio:400/292}.tool{height:60px}.tray{min-height:40px;margin:3px 0 6px}.pan{padding-top:7px}.acts{margin-top:8px}}
 .fin{text-align:center;margin:18px 0 4px!important;font-size:14.5px;color:var(--mute);line-height:1.6}.fin b{display:block;color:var(--sun);font-size:16px}
+/* 깜짝 이벤트 */
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tiles.n6,.tiles.n9{grid-template-columns:repeat(3,1fr)}
+.tiles button{position:relative;border-radius:14px;background:#fffffff2;color:var(--navy);padding:6px 3px 5px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:76px;box-shadow:0 4px 14px #0006;transition:transform .25s,opacity .25s,background .2s}.tiles.n6 button,.tiles.n9 button{min-height:82px}
+.tiles img{height:38px;max-width:86%;object-fit:contain;pointer-events:none}.tiles.n6 img{height:62px}.tiles.n9 img{height:42px}
+.tiles b{font:700 14.5px/1.35 var(--jp);margin-top:3px}.tiles b small{display:block;font:500 10.5px/1.2 var(--ko);color:#51656f}.tiles rt{font-size:.5em}
+.tiles .took{transform:translateY(-34px) scale(.6);opacity:0;pointer-events:none}.tiles .yes{background:#ffe0a0}.tiles .no{animation:shake .28s 2;background:#ffc9c0}
+.coins{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;background:#5b2f3aee;border-radius:26px 26px 40px 40px;padding:16px 12px;margin-bottom:10px;box-shadow:inset 0 6px 18px #0006,0 8px 24px #0006}
+.coins button{width:50px;height:50px;border-radius:50%;font:800 13px/1 var(--ko);display:grid;place-items:center;box-shadow:0 3px 7px #0007,inset 0 0 0 3px #ffffff55;transition:transform .16s;color:#4a3a12}
+.c500{background:radial-gradient(circle at 35% 30%,#fff3c4,#d9b24a);width:56px!important;height:56px!important;font-size:15px!important}.c100{background:radial-gradient(circle at 35% 30%,#fff,#b9c2c8);color:#33424b!important}.c50{background:radial-gradient(circle,#5b2f3a 0 15%,#0000 16%),radial-gradient(circle at 35% 30%,#fff,#bcc5ca);color:#33424b!important;padding-bottom:26px!important;font-size:11.5px!important}.c10{background:radial-gradient(circle at 35% 30%,#f2c09a,#a9673c);color:#3b1e0c!important}
+.coins .on{transform:translateY(-12px);box-shadow:0 0 0 3px #ffd58a,0 10px 16px #0008}
+@media(max-height:680px){.tiles button{min-height:62px}.tiles.n9 button,.tiles.n6 button{min-height:66px}.tiles.n6 img{height:46px}.tiles.n9 img{height:32px}.coins{padding:11px 8px;gap:7px}.coins button{width:44px;height:44px}}

@@ -29,7 +29,7 @@ async function openBook(id){hush();SE.page();const B=BOOK[id],pg=pages(id),met=O
  <button class="keep" id="ky"><span class="play">${PLAY}</span><span><small>기억할 말</small><b class="jh">${furi(say[0])}</b><span class="hw">${say[1]}</span></span></button></div>
  <div class="turn"><button id="pv" aria-label="이전 사람"${at?'':' disabled'}>‹</button><button class="cta" id="cl">수첩 덮기</button><button id="nxp" aria-label="다음 사람"${at<met.length-1?'':' disabled'}>›</button></div></div>`;scrollTo(0,0);
  const nw=app.querySelectorAll('.memo .new');$('.sheet2').onclick=e=>{if(!e.target.closest('button'))nw.forEach(x=>x.classList.remove('new'))};
- $('#ky').onclick=()=>{hush();const w=who(id);speak(say[0],{pitch:w.pitch,rate:Math.min(1,w.rate)})};$('#cl').onclick=()=>{SE.page();people()};$('#pv').onclick=()=>openBook(met[at-1]);$('#nxp').onclick=()=>openBook(met[at+1]);
+ $('#ky').onclick=()=>{hush();const w=who(id);speak(say[0],{who:id,pitch:w.pitch,rate:Math.min(1,w.rate)})};$('#cl').onclick=()=>{SE.page();people()};$('#pv').onclick=()=>openBook(met[at-1]);$('#nxp').onclick=()=>openBook(met[at+1]);
  const src=await sketch(id,B.m3&&dayRec(3).done?B.m3:B.m),p=$('#pic');if(p&&$('.bk'))p.innerHTML=`<img src="${src}" alt="${B.n} 연필 그림">`}
 Object.assign(SE,{page(){try{const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.16,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2*.16;n.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1800;n.connect(f).connect(ac.destination);n.start(t)}catch(e){}}});
 

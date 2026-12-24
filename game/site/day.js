@@ -30,7 +30,7 @@ async function choose(d,q,os,free){alive(d);const a=[...os].sort(()=>Math.random
  $('#re').onclick=()=>d.redo&&d.redo();if($('#mean'))$('#mean').onclick=e=>{e.target.remove();const b=$('#bub small');if(b)b.hidden=false;$('#pan').querySelectorAll('.op').forEach(x=>x.insertAdjacentHTML('beforeend',`<small>${a[x.dataset.i].ko}</small>`))};
  const o=await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(a[b.dataset.i])));alive(d);hush();
  const good=os.find(x=>x.r===2);if(free)SE.ok();else{d.max+=2;d.got+=o.r;if(o.r===2)SE.ok();else SE.bad();if(o.r<2)noteAdd([good])}d.redo=null;
- await speak(o.ja,{pitch:1.15,rate:1.1});alive(d);
+ await speak(o.ja,{pitch:1.15,rate:1.1,who:'me'});alive(d);
  if(o.re){await show(o.re[0],o.re[3]||(o.r===2?'bright':o.r===1?'normal':'hmm'));alive(d);$('#bub').innerHTML=bubHTML(...o.re.slice(0,3),true);speak(o.re[1],{pitch:who(o.re[0]).pitch,rate:who(o.re[0]).rate,lip:1})}
  $('#pan').innerHTML=`<div class="miss"><h3>${o.r===2?'좋아요!':free?'첫날이니까 괜찮아요!':o.r===1?'통하긴 해요':'앗, 실수!'}</h3><ul><li><b>${furi(good.ja)}</b>${good.ko}${o===good?`<br>${furi(o.e)}`:''}</li>${o===good?'':`<li class="mine">내가 고른 말: <span class="jp">${furi(o.ja)}</span><br>${furi(o.e)}</li>`}</ul></div><button class="cta" id="nx">다음</button>`;
  await new Promise(r=>$('#nx').onclick=r);hush();alive(d);return o}
@@ -49,11 +49,12 @@ const WHY=[['日本語{にほんご}で、ちゃんと話{はな}したくて。
 
 /* ── 장면 2. 진열: 듣고 제자리에 놓기 ── */
 const ROW=[['上{うえ}の段{だん}','윗단'],['真{ま}ん中{なか}の段{だん}','가운데 단'],['下{した}の段{だん}','아랫단']];
+const SHELF=[[['tea','bread','milk','cancoffee','beer'],[2,0,1]],[['milk','cancoffee','bread','tea','beer'],[0,2,1]],[['bread','beer','tea','milk','cancoffee'],[1,2,0]]];
 async function s2(d){scene('17:30','상품 진열');await say(d,'rin','まずは品出{しなだ}し！私{わたし}の言{い}う場所{ばしょ}に並{なら}べてね。','먼저 상품 진열! 내가 말하는 자리에 놓아 줘.','bright',{next:'진열 시작'});
- const P=['tea','bread','milk','beer','cancoffee'].sort(()=>Math.random()-.5),R3=[0,1,2].sort(()=>Math.random()-.5),J=k=>GOOD[k][0],K=k=>GOOD[k][1],eun=w=>(w.charCodeAt(w.length-1)-44032)%28?'은':'는',wa=w=>(w.charCodeAt(w.length-1)-44032)%28?'과':'와';
+ const [P,R3]=SHELF[R(SHELF.length)].map(a=>[...a]),J=k=>GOOD[k][0],K=k=>GOOD[k][1],eun=w=>(w.charCodeAt(w.length-1)-44032)%28?'은':'는',wa=w=>(w.charCodeAt(w.length-1)-44032)%28?'과':'와';
  const at={},want={},[a,b,c,e,f]=P,row=(k,r)=>({k,r,ja:`${J(k)}は、${ROW[r][0]}に。`,ko:`${K(k)}${eun(K(k))} ${ROW[r][1]}에.`});
  const jobs=[row(a,R3[0]),row(b,R3[1]),row(c,R3[2]),{k:e,r:R3[0],ja:`${J(e)}は、${J(a)}の隣{となり}に。`,ko:`${K(e)}${eun(K(e))} ${K(a)} 옆에.`},{swap:[b,c],ja:`あっ、ごめん！${J(b)}と${J(c)}、逆{ぎゃく}だった！`,ko:`앗, 미안! ${K(b)}${wa(K(b))} ${K(c)}, 반대였어!`},{k:f,r:R3[1],ja:`最後{さいご}に、${J(f)}を${J(c)}の隣{となり}に。`,ko:`마지막으로 ${K(f)}${(K(f).charCodeAt(K(f).length-1)-44032)%28?'을':'를'} ${K(c)} 옆에.`}];
- let sel=null,j=0,bad=0,lock=false,done,hl=0,wr=0,hints=0,idle=0;const guide=!(store.get('baito2-day1',{})||{}).done;const fin=new Promise(r=>done=r),V=()=>({pitch:CAST.rin.pitch,rate:mode==='real'?1.15:1});
+ let sel=null,j=0,bad=0,lock=false,done,hl=0,wr=0,hints=0,idle=0;const guide=!(store.get('baito2-day1',{})||{}).done;const fin=new Promise(r=>done=r),V=()=>({who:'rin',pitch:CAST.rin.pitch,rate:mode==='real'?1.15:1});
  app.innerHTML=hudHTML('17:30',10,'상품 진열',`<div class="pts" id="sc">0/6</div><small>진열</small>`)+`<div class="shelf"><div class="boss rinsay">${facePic('rin')}<div id="rs1"></div></div><div class="rows">${ROW.map((x,i)=>`<button class="srow" data-r="${i}" aria-label="${x[1]}">${mode==='easy'?`<em>${furi(x[0])}<small>${x[1]}</small></em>`:''}<span></span></button>`).join('')}</div></div><div class="pan"><div class="say"><span id="tip">상품을 누르고, 놓을 단을 누르세요.</span></div><div class="crate" id="crate"></div><div class="mini"><button id="re">다시 듣기</button><button id="hi">힌트 보기</button></div></div>`;bindPause();scrollTo(0,0);G={story:1};
  const pic=k=>`<button class="sg${sel===k?' on':''}" data-k="${k}" aria-label="${K(k)}"><img src="stage/${k}.webp" alt="" style="height:${k==='bread'?74:92}%"></button>`;
  const draw=()=>{app.querySelectorAll('.srow').forEach((e,i)=>{e.querySelector('span').innerHTML=Object.keys(at).filter(k=>at[k]===i).map(k=>pic(k).replace(/button/g,'i')).join('')});$('#crate').innerHTML=P.filter(k=>at[k]==null).map(pic).join('')||'<small>다 꺼냈어요!</small>';$('#sc').textContent=j+'/6';
@@ -84,7 +85,7 @@ async function s3(d){scene('18:30','한가한 시간');SE.door();
 async function s4(d){scene('18:55','곧 저녁 러시','#ff8a3c',.1);
  await say(d,'tencho','そろそろ混{こ}む時間{じかん}だ。レジ、頼{たの}んだよ！','슬슬 붐빌 시간이야. 계산대 부탁해!');
  await say(d,'rin','聞{き}いて、動{うご}く。それだけ！','듣고, 움직인다. 그게 다야!','bright',{next:'러시 시작'});
- noVoice=!voices.length;SE.door();const g=await new Promise(r=>{d.onRush=r;d.mids=MID[1]();start(null)});d.onRush=null;alive(d);const q=g.n?g.perf/g.n:0;d.rush={n:g.n,perf:g.perf,pts:g.pts,maxc:g.maxc};d.max+=10;d.got+=Math.round(q*10);
+ noVoice=mute();SE.door();const g=await new Promise(r=>{d.onRush=r;d.mids=MID[1]();start(null)});d.onRush=null;alive(d);const q=g.n?g.perf/g.n:0;d.rush={n:g.n,perf:g.perf,pts:g.pts,maxc:g.maxc};d.max+=10;d.got+=Math.round(q*10);
  scene('20:05','러시 끝','#1b2a5a',.16);
  $('#bub').innerHTML='';await say(d,'rin',q>=.8?'完璧{かんぺき}！本当{ほんとう}に初日{しょにち}？':q>=.5?'ふう、乗{の}り切{き}ったね！':'お疲{つか}れ！すごい行列{ぎょうれつ}だったね。',q>=.8?'완벽해! 진짜 첫날 맞아?':q>=.5?'휴, 잘 버텼다!':'수고했어! 줄이 엄청났지.',q>=.8?'happy':'bright',{cap:`<b>${g.n}명</b> 중 <b>${g.perf}명</b> 완벽 · 최고 <b>${g.maxc}연속</b> · ${g.pts.toLocaleString()}점`})}
 

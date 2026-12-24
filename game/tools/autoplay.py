@@ -4,6 +4,7 @@ os.makedirs("shots",exist_ok=True)
 from playwright.sync_api import sync_playwright
 day,mode,skill,w,h,tag,theme=int(sys.argv[1]),sys.argv[2],float(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]),sys.argv[6],sys.argv[7]
 opt=sys.argv[8] if len(sys.argv)>8 else ''
+EVT=" if($('.tiles')){const n=G&&G.ev;if(!n)return;const B=[...document.querySelectorAll('.tiles button')],nm=B.map((b,i)=>b);const k=Object.keys(n).find(k=>n[k]>0);if(!k)return;const want=ok?B.filter(b=>!b.disabled&&!b.classList.contains('took')):B;const T=window.__tags;const b=ok?want.find(b=>b.dataset.tag===k):B[Math.random()*B.length|0];b&&b.click();return}\n if($('.coins')){if(!G||!G.coin)return;const B=[...document.querySelectorAll('.coins button')];B.forEach(b=>b.classList.contains('on')&&b.click());let r=ok?G.coin:G.coin+50;for(const b of B){const v=+b.textContent;if(v<=r){b.click();r-=v}}$('#cg').click();return}\n"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1.5,color_scheme=theme).new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:200]))
@@ -13,7 +14,7 @@ with sync_playwright() as p:
     k=[0]
     def snap(n): k[0]+=1;pg.screenshot(path=f'shots/{tag}_{k[0]:02d}_{n}.png')
     snap('home');pg.click(f'[data-m={mode}]');pg.evaluate(f"{{runDay({day});0}}")
-    ov=0;tall=0;t=0;last='';early=0;paused=0;snapn=0;stuck=0;prev=''
+    ov=0;tall=0;tl=0;t=0;last='';early=0;paused=0;snapn=0;stuck=0;prev=''
     import time;t0=time.time()
     while t<9000:
         t+=1;pg.wait_for_timeout(100)
@@ -22,12 +23,16 @@ with sync_playwright() as p:
         if pg.evaluate('!!window.__day'):break
         st=pg.evaluate("""()=>({sc:DAY&&DAY.i,par:!!$('.slip2'),spk:!!$('.cards'),grp:!!$('.crowd'),rush:!!(G&&G.line),nx:!!$('#nx'),az:!!$('.aiz'),op:document.querySelectorAll('.op').length,face:!!$('.faces'),crate:!!$('#crate'),duo:!!$('.duo'),bub:($('#bub')||{}).textContent||'',ov:document.documentElement.scrollWidth-innerWidth,h:document.documentElement.scrollHeight-innerHeight})""")
         if pg.evaluate("!document.querySelector('.imm')&&!!document.querySelector('.tapl')"): print('LAYOUT');er.append('layout')
-        ov=max(ov,st['ov']);tall=max(tall,st['h'] if not st['par'] or 1 else 0)
+        ov=max(ov,st['ov']);tall=max(tall,st['h'])
+        if st['h']>8 and st['sc'] is not None and not tl: tl=1;snap('tall');print('TALL',st)
         sig=str(st)
         stuck=stuck+1 if sig==prev else 0;prev=sig
         if stuck>400: print('STUCK',st);snap('stuck');break
         key=(st['sc'],st['bub'][:14] if st['duo'] or (not st['par'] and not st['rush']) else '',st['op']>0,st['par'],st['spk'],st['grp'])
         if key!=last and not (not st['duo'] and (st['spk'] or st['par']) and snapn>=10) and (st['nx'] or st['op'] or st['par'] or st['spk'] or st['grp'] or st['rush']): last=key;pg.wait_for_timeout(500);snap(f"s{st['sc']}")
+        if pg.query_selector('.tiles') or pg.query_selector('.coins'):
+            if random.random()<.25: snap('evt')
+            pg.evaluate("([ok])=>{"+EVT+"}",[random.random()<skill]);pg.wait_for_timeout(250);continue
         if st['par']:
             if 'p' in opt and not paused and pg.evaluate('G.n>=2'):
                 paused=1;pg.click('#pz');pg.wait_for_timeout(150);a=pg.evaluate('[G.t,G.c.pat,G.n]');pg.wait_for_timeout(2500);print('frozen',a==pg.evaluate('[G.t,G.c.pat,G.n]'));pg.click('#rs')

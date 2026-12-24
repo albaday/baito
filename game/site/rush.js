@@ -4,7 +4,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const furi=s=>s.replace(/([\u3400-\u9fff々]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>'),plain=s=>s.replace(/\{[^}]+\}/g,''),kana=s=>s.replace(/[\u3400-\u9fff々]+\{([^}]+)\}/g,'$1');
 let PAUSED=false;const raw=ms=>new Promise(r=>setTimeout(r,ms));
 const wait=async ms=>{let t=ms;while(t>0||PAUSED){const d=PAUSED?80:Math.min(t,80);await raw(d);if(!PAUSED)t-=d}}; // 일시정지 동안에는 시간이 흐르지 않는다
-const LEN=150,HEAT=2.8,MODES={easy:['입문','한국어 뜻이 함께 나와요. 손님이 기다려 줘요.'],basic:['기본','일본어만 보여요. 손님이 조금씩 지쳐요.'],real:['실전','자막 없이 소리로만 들어요. 손님이 급해요.']};
+let LEN=150,HEAT=2.8,MODES={easy:['입문','한국어 뜻이 함께 나와요. 손님이 기다려 줘요.'],basic:['기본','일본어만 보여요. 손님이 조금씩 지쳐요.'],real:['실전','자막 없이 소리로만 들어요. 손님이 급해요.']};
 const PAT={easy:0,basic:46,real:34};
 let DAY=null,G0=null,mode='basic',G=null,noVoice=false;
 
@@ -14,9 +14,17 @@ function tone(f,t=0,d=.09,v=.06,type='sine'){try{ac=ac||new (window.AudioContext
 const SE={scan(){tone(1960,0,.08,.05,'square')},put(){tone(520,0,.06,.07,'triangle')},off(){tone(300,0,.07,.07,'triangle')},ding(){tone(1318,0,.5,.09);tone(1318,.22,.6,.07)},ok(){[784,988,1318].forEach((f,i)=>tone(f,i*.07,.22,.07))},bad(){tone(196,0,.22,.1,'triangle');tone(155,.16,.34,.1,'triangle')},door(){[659,523,587,392].forEach((f,i)=>tone(f,i*.16,.3,.06))}};
 let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang))}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
 let tok=0;
-function hush(){tok++;try{speechSynthesis.cancel()}catch(e){}if(Actor.el)Actor.hush()}
+// 녹음한 목소리: VOICE[누가][말] = {src, len(ms), env(크기)}. 없는 말은 기기 음성으로 읽는다
+let VOICE=null;const AU=new Audio();AU.preload='auto';
+const vkey=t=>plain(t).replace(/[\s\u3000「」♪]/g,'');
+function clipOf(ja,o){const k=vkey(ja),w=o.who||(o.lip&&Actor.id)||'';if(window.__said)window.__said(w,ja);if(!VOICE)return null;if(VOICE[w]&&VOICE[w][k])return VOICE[w][k];if(!w||o.any)for(const x in VOICE)if(VOICE[x][k])return VOICE[x][k];return null}
+const mute=()=>!voices.length&&!VOICE;
+function hush(){tok++;try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
 function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(!d){d=1;if(me===tok&&Actor.el&&o.lip)Actor.hush();res(me===tok)}},open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;Actor.talk(kana(ja),o.rate||1)}};
- try{if(!voices.length)throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voices[0];u.rate=o.rate||1;u.pitch=o.pitch||1;u.onstart=open;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(open,600);let q=0;const iv=setInterval(()=>{if(d)return clearInterval(iv);let on=1;try{on=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}q=on?0:q+1;if(q>3&&op)fin()},150);setTimeout(fin,est*2+2200)}catch(e){open();setTimeout(fin,est)}})}
+ const device=()=>{try{if(!voices.length)throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voices[0];u.rate=o.rate||1;u.pitch=o.pitch||1;u.onstart=open;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(open,600);let q=0;const iv=setInterval(()=>{if(d)return clearInterval(iv);let on=1;try{on=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}q=on?0:q+1;if(q>3&&op)fin()},150);setTimeout(fin,est*2+2200)}catch(e){open();setTimeout(fin,est)}};
+ const c=clipOf(ja,o);if(!c)return device();
+ AU.muted=false;AU.src=c.src;AU.onended=fin;AU.onplaying=()=>{AU.onplaying=null;if(me!==tok)return;if(o.lip&&G)Actor.voice({env:c.env,len:c.len,seq:[[0,c.len/1000,kana(ja)]]},AU);if(o.cut){setTimeout(()=>{if(me===tok)AU.muted=true},c.len*o.cut[0]);setTimeout(()=>{AU.muted=false},c.len*o.cut[1])}};
+ const p=AU.play();if(p)p.catch(()=>{if(me===tok&&!d)device()});setTimeout(()=>{if(me===tok)fin()},c.len+2500)})}
 
 /* ── 글자: 난이도마다 다르게 ── */
 const jp=s=>mode==='real'?plain(s):furi(s);                       // 실전은 후리가나도 없음
@@ -38,12 +46,12 @@ const person=(id,x,y,w,m)=>{if(!Puppet.ok)return`<image href="char/${id}.webp" x
 const facePic=id=>{const [x,y,w,h]=GEO[id].face,z=w*1.75;return `<svg viewBox="${x+w/2-z/2} ${y+h/2-z*.56} ${z} ${z}" aria-hidden="true"><image href="char/${id}.webp" width="${GEO[id].w}" height="627"/></svg>`};
 
 /* ── 점장님의 오늘 지시 (두 번째 판부터) ── */
-function brief(){const n=store.get('rush-plays',0);noVoice=!voices.length;const rule=n?pick([...RULES,null]):null;
+function brief(){const n=store.get('rush-plays',0);noVoice=mute();const rule=n?pick([...RULES,null]):null;
  const ja=rule?rule.ja:n?'今日{きょう}もよろしくね。':'お客{きゃく}さんの言葉{ことば}を、よく聞{き}いてね。',ko=rule?rule.ko:n?'오늘도 잘 부탁해.':'손님 말을 잘 들어 봐.';
  app.innerHTML=`<div class="sec" style="padding-top:28px"><h2 style="margin-top:0">${rule?'점장님의 오늘 지시':'근무 시작 전'}</h2><div class="boss">${facePic('tencho')}<div>${two(ja,ko)}</div></div>
  ${mode==='real'&&noVoice?'<p>이 기기에는 일본어 음성이 없어서, 실전에서도 일본어 자막을 보여 드려요.</p>':''}
  <button class="cta" id="go">19시, 러시 시작</button><button class="sub" id="bk">휴게실로 돌아가기</button></div>`;
- speak(ja,{pitch:.8,rate:1});$('#go').onclick=()=>{hush();start(rule)};$('#bk').onclick=()=>home();scrollTo(0,0)}
+ speak(ja,{pitch:.8,rate:1,who:'tencho'});$('#go').onclick=()=>{hush();start(rule)};$('#bk').onclick=()=>home();scrollTo(0,0)}
 
 /* ── 손님 순서 ── */
 function maker(rule,first){const x={[rule&&rule.id]:1},yam0=store.get('rush-yamada',null),h=yam0?{...yam0.h,known:1}:WHO.yamada.habit(x);if(!yam0)G0=h;let i=0,visit=0,bag=[],prev=[];const yam=first?(yam0?[3]:[3,7]):yam0?[1+R(4)]:[1,4+R(2)],intro=first?['tanaka','kimura','miyamoto','','suzuki','emma']:[],D1=DAY&&DAY.n===1;if(D1&&first)intro.splice(1,2,'miyamoto','sato');
@@ -66,7 +74,8 @@ function retalk(){if(G&&G.retalk)return G.retalk();if(G&&G.c&&G.c.talking&&!G.c.
 function quit(){hush();if(G)clearInterval(G.iv);G=null;DAY=null;home()}
 
 /* ── 근무 ── */
-function start(rule,solo){const first=!solo&&!store.get('rush-plays',0),next=maker(rule,first);
+function start(rule,solo){LEN=DAY?115:150; // 하루 안에서는 짧게: 같은 손님이 세 번 넘게 오지 않도록
+ const first=!solo&&!store.get('rush-plays',0),next=maker(rule,first);
  G={t:0,pts:0,combo:0,maxc:0,n:0,perf:0,missed:[],shot:null,rule,first,next,solo:!!solo,line:solo||[next(),next(),next()],c:null,busy:true,over:false,heat:null};
  app.innerHTML=hudHTML(solo?'21:00':'19:00',solo?80:40,solo?'마지막 손님':'저녁 러시','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML('eve')+'<div class="pan" id="pan"></div>';bindPause();
  panel();clearInterval(G.iv);let last=performance.now();const g=G;
@@ -188,7 +197,7 @@ function end(){hush();const g=G;clearInterval(g.iv);G=null;if(g.solo){noteAdd(g.
  ${s?`<h2>오늘의 명장면</h2><div class="shot"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">${img('stage/store-eve',0,-60,400,307)}${Puppet.ok?person(s.id,97,40,206,'worry'):`<g transform="translate(97 40) scale(.33)"><image href="char/${s.id}.webp" width="${GEO[s.id].w}" height="627"/><image href="char/${s.id}-worry.webp" x="${GEO[s.id].face[0]}" y="${GEO[s.id].face[1]}" width="${GEO[s.id].face[2]}" height="${GEO[s.id].face[3]}"/></g>`}${s.melt?`<ellipse cx="318" cy="186" rx="46" ry="8" fill="#fff6e2" stroke="#e5cfa4" stroke-width="2"/>`:''}<image href="stage/${s.good}.webp" x="288" y="${s.melt?150:118}" width="60" height="${s.melt?38:72}" preserveAspectRatio="${s.melt?'none':'xMidYMax meet'}"/></svg><p>${furi(s.say[0])}<small>${s.say[1]}</small></p></div>`:''}
  ${g.story?`<h2>단골 야마다와 가까워졌어요</h2><div class="boss">${facePic('yamada')}<div>${furi(g.story.ja)}<small>${g.story.ko}</small></div></div>`:''}
  ${g.missed.length?`<h2>오늘 놓친 말</h2><ul class="note">${g.missed.slice(0,6).map((l,i)=>`<li><button data-i="${i}" aria-label="다시 듣기">${PLAY}</button><span>${furi(l.ja)}<small>${l.ko}</small></span></li>`).join('')}</ul>`:'<p style="margin-top:18px;text-align:center;font-weight:700">놓친 말이 하나도 없어요!</p>'}</div>`;
- speak(r[2],{pitch:r[1]==='rin'?1.3:.8});$('#re').onclick=()=>{SE.door();brief()};$('#hm').onclick=home;app.querySelectorAll('.note button').forEach(x=>x.onclick=()=>{hush();speak(g.missed[+x.dataset.i].ja,{rate:.9})});scrollTo(0,0)}
+ speak(r[2],{pitch:r[1]==='rin'?1.3:.8,who:r[1]});$('#re').onclick=()=>{SE.door();brief()};$('#hm').onclick=home;app.querySelectorAll('.note button').forEach(x=>x.onclick=()=>{hush();speak(g.missed[+x.dataset.i].ja,{rate:.9})});scrollTo(0,0)}
 document.addEventListener('visibilitychange',()=>{if(G)G.pause=document.hidden||PAUSED;if(document.hidden)hush();else if(!PAUSED)retalk()});
 
 // 표정 규칙: 큰 웃음은 연속 성공 때만, 큰 당황은 정말 큰일일 때만

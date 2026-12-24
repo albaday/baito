@@ -21,6 +21,8 @@ async function solo(d,id,ls,q,os,key){alive(d);const st=$('#st'),el=$('#cust'),g
  for(const [ja,ko,m,cap,nx] of ls)await say(d,id,ja,ko,m,{cap,next:nx});
  const i=await tell(d,q,os);if(key)store.set(key,i);await say(d,id,...os[i].re);
  await gone();alive(d);back();g.retalk=re;pan.innerHTML=''}
+// 끝까지 말하게 한다. 일시정지로 끊기면 다시 말한다
+async function sayAll(d,ja,o){for(;;){hush();const ok=await speak(ja,o);alive(d);if(ok)return;await wait(120);alive(d)}}
 // 놀이 도중 정해진 손님 수가 지나면 막간을 튼다. 시계와 손님은 그동안 멈춘다
 async function interlude(g,after){const d=DAY,m=d&&d.mids&&d.mids[0];if(!m||g.solo||g.n<m.at)return true;d.mids.shift();g.mid=1;try{await m.run(d)}catch(e){if(e!==EXIT)throw e;return false}g.mid=0;if(G!==g)return false;if(after)after();return true}
 
@@ -30,7 +32,8 @@ const MID={
    ['tanaka','や、山田{やまだ}先輩{せんぱい}！？','야, 야마다 선배?!','worry'],
    ['yamada','高校{こうこう}の野球部{やきゅうぶ}から、変{か}わらないな。','고등학교 야구부 때랑 똑같네.','happy','둘은 고등학교 야구부 선후배였어요!'],
    ['tanaka','先輩{せんぱい}も、毎日{まいにち}唐揚{からあ}げですよね！','선배도 매일 가라아게잖아요!','bright']])},
-  {at:7,run:d=>duo(d,['miyamoto','rin'],[
+  {at:5,run:coins},
+  {at:8,run:d=>duo(d,['miyamoto','rin'],[
    ['miyamoto','……なるほど。いいお店{みせ}ですね。','…그렇군요. 좋은 가게네요.','gentle','미야모토 씨는 계산이 끝나도 수첩에 무언가를 적고 있어요.'],
    ['rin','あの人{ひと}、いつもメモしてるの。……なんでだろう？','저 사람, 늘 메모해. …왜일까?','hmm','린 선배가 작은 목소리로 속삭였어요.']])}],
  2:()=>[{at:2,run:d=>solo(d,'sato',[
@@ -52,6 +55,7 @@ const MID={
    {ja:'迷子{まいご}も、わるくないね。',ko:'길을 잃는 것도 나쁘지 않네.',re:['でしょ！？ 迷子{まいご}は、旅{たび}のおまけだよ！','그렇지?! 길 잃기는 여행의 덤이야!','happy']},
    {ja:'次{つぎ}は、起{お}きててね。',ko:'다음엔 깨어 있어.',re:['むり！ 日本{にほん}の電車{でんしゃ}、気持{きも}ちよすぎる！','무리야! 일본 전철은 너무 편해!','bright']},
    {ja:'そのラーメン、食{た}べたい！',ko:'그 라멘, 먹고 싶다!',re:['じゃあ、寝{ね}ながら行{い}って！ 着{つ}くから！','그럼 자면서 가! 도착할 거야!','happy']}],'baito2-leo')},
+  {at:3,run:riddle},
   {at:4,run:d=>duo(d,['miyamoto','tencho'],[
    ['tencho','あの……もしかして、本部{ほんぶ}の方{かた}ですか？','저… 혹시 본부에서 오신 분인가요?','hmm','점장님이 용기를 내서 물어봤어요.'],
    ['miyamoto','……ふふ。ただの、お客{きゃく}ですよ。','…후후. 그냥 손님이에요.','bright'],

@@ -1,7 +1,7 @@
 /* ── LINE ── */
 function lineUI(d,id,name,ck='22:30'){hush();G={story:1};app.innerHTML=hudHTML(ck,100,'퇴근길',`<div class="pts">${wage(d.n).toLocaleString()}엔</div><small>시급</small>`)+`<div class="line"><div class="lh">${facePic(id)}<b class="jp">${name}</b></div><div id="lg"></div></div><div class="pan" id="pan"></div>`;bindPause();scrollTo(0,0);
  return async(ja,ko,me)=>{alive(d);const lg=$('#lg');if(!me){lg.insertAdjacentHTML('beforeend','<div class="ty"><i></i><i></i><i></i></div>');await wait(750);alive(d);lg.lastElementChild.remove()}
-  lg.insertAdjacentHTML('beforeend',`<div class="ms${me?' me':''}"><span class="jp">${jp(ja)}</span><small${mode==='easy'?'':' hidden'}>${ko}</small></div>`);SE.put();const e=lg.lastElementChild;e.onclick=()=>e.querySelector('small').hidden=false;e.scrollIntoView({block:'nearest'});await speak(ja,me?{pitch:1.15}:{pitch:who(id).pitch,rate:1.1});alive(d);await wait(250)}}
+  lg.insertAdjacentHTML('beforeend',`<div class="ms${me?' me':''}"><span class="jp">${jp(ja)}</span><small${mode==='easy'?'':' hidden'}>${ko}</small></div>`);SE.put();const e=lg.lastElementChild;e.onclick=()=>e.querySelector('small').hidden=false;e.scrollIntoView({block:'nearest'});await speak(ja,me?{pitch:1.15,who:'me'}:{pitch:who(id).pitch,rate:1.1,who:id});alive(d);await wait(250)}}
 // 답장 고르기: [내 말, 뜻, 상대 답, 뜻]
 async function reply(d,put,os){$('#pan').innerHTML=`<p class="ask">뭐라고 답장할까요?</p><div class="opts">${os.map((o,i)=>`<button class="op" data-i="${i}"><span class="jp">${jp(o[0])}</span>${mode==='easy'?`<small>${o[1]}</small>`:''}</button>`).join('')}</div>`;
  const o=os[await new Promise(r=>app.querySelectorAll('.op').forEach(b=>b.onclick=()=>r(+b.dataset.i)))];$('#pan').innerHTML=mode==='easy'?'':'<p class="cap2">메시지를 누르면 뜻이 나와요.</p>';await put(o[0],o[1],1);await put(o[2],o[3]);return o}
@@ -17,19 +17,19 @@ async function recall(d,ck,w='rin'){const ls=note().sort((a,b)=>b.c-a.c||b.t-a.t
  await say(d,w,'この前{まえ}、聞{き}き取{と}れなかった言葉{ことば}、ちょっと復習{ふくしゅう}しよっか。','지난번에 못 알아들은 말, 잠깐 복습할까?','bright');
  const pool=[...new Set(Object.keys(WHO).flatMap(w=>WHO[w].order?[...Array(6)].flatMap((_,i)=>{const h=WHO.yamada.habit({}),o=WHO[w].order(1+i%3,{},h,i%3);return[...o.lines,...(o.later?[o.later.line]:[])].map(l=>l.ko)}):[]))];
  for(const l of ls){alive(d);await show(w);const os=[l.ko,...pool.filter(k=>k!==l.ko).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
-  $('#bub').innerHTML=`<div class="bub"><p>${mode==='real'&&!noVoice?'<span class="ear on">'+'<i></i>'.repeat(9)+'</span>':furi(l.ja)}</p><div class="who">${who(w).n} · 흉내 내는 중</div></div>`;const rp=()=>{hush();speak(l.ja,{pitch:who(w).pitch,lip:1}).then(()=>ear(false))};d.redo=rp;rp();
+  $('#bub').innerHTML=`<div class="bub"><p>${mode==='real'&&!noVoice?'<span class="ear on">'+'<i></i>'.repeat(9)+'</span>':furi(l.ja)}</p><div class="who">${who(w).n} · 흉내 내는 중</div></div>`;const rp=()=>{hush();speak(l.ja,{pitch:who(w).pitch,lip:1,any:1}).then(()=>ear(false))};d.redo=rp;rp();
   $('#pan').innerHTML=`<p class="ask">무슨 뜻이었을까요?</p><div class="opts">${os.map((k,i)=>`<button class="op" data-i="${i}">${k}</button>`).join('')}</div><div class="mini"><button id="re">다시 듣기</button></div>`;$('#re').onclick=rp;
   const k=os[await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(+b.dataset.i)))];alive(d);const ok=k===l.ko,n=note(),f=n.find(x=>x.ja===l.ja);if(f){f.c+=ok?-1:1;store.set('baito2-note',n.filter(x=>x.c>0))}
   if(ok)SE.ok();else SE.bad();await show(w,ok?'bright':'gentle');$('#pan').innerHTML=`<div class="miss"><h3>${ok?'이제 알아들었어요!':'다음에 또 나와요'}</h3><ul><li><b>${furi(l.ja)}</b>${l.ko}</li></ul></div><button class="cta" id="nx">다음</button>`;await new Promise(r=>$('#nx').onclick=r);hush();alive(d)}}
 // 정답이 없는 고르기: 무엇을 골라도 이야기가 이어진다
 async function tell(d,q,os,note='정답은 없어요.'){alive(d);$('#pan').innerHTML=`<p class="ask">${q} <small>${note}</small></p><div class="opts">${os.map((o,i)=>`<button class="op" data-i="${i}"><span class="jp">${jp(o.ja)}</span>${mode==='easy'?`<small>${o.ko}</small>`:''}</button>`).join('')}</div>${mode==='easy'?'':'<div class="mini"><button id="mean">뜻 보기</button></div>'}`;
  if($('#mean'))$('#mean').onclick=e=>{e.target.remove();$('#pan').querySelectorAll('.op').forEach((x,i)=>x.insertAdjacentHTML('beforeend',`<small>${os[i].ko}</small>`))};
- const i=await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(+b.dataset.i)));alive(d);hush();SE.put();$('#pan').innerHTML='';await speak(os[i].ja,{pitch:1.15});alive(d);return i}
+ const i=await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(+b.dataset.i)));alive(d);hush();SE.put();$('#pan').innerHTML='';await speak(os[i].ja,{pitch:1.15,who:'me'});alive(d);return i}
 
 /* ── 하루 돌리기 ── */
 const DAYS={1:{title:'처음 듣는 손님들',sub:'듣고 챙기기',who:'rin',ev:EVAL,sc:[['출근',s1],['상품 진열',s2],['길 안내',s3],['저녁 러시',s4],['잃어버린 물건',s5],['퇴근',s6],['퇴근길 LINE',s7]]}};
 const dayRec=n=>store.get('baito2-day'+n,{})||{},wage=n=>BASE+Array.from({length:n-1},(_,i)=>store.get('baito2-raise'+(i+1),0)).reduce((a,b)=>a+b,0);
-async function runDay(n,from){if(n>LAST)return home();const sv=from?store.get('baito2-save',null):null,D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{}};if(sv)mode=sv.mode;noVoice=!voices.length;
+async function runDay(n,from){if(n>LAST)return home();const sv=from?store.get('baito2-save',null):null,D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{}};if(sv)mode=sv.mode;noVoice=mute();
  try{for(;d.i<D.sc.length;d.i++){store.set('baito2-save',{n,i:d.i,got:d.got,max:d.max,rush:d.rush,miss:d.miss,x:d.x,mode});await D.sc[d.i][1](d);alive(d)}
   store.set('baito2-save',null);payday(d)}catch(e){if(e!==EXIT)throw e}}
 const day1=from=>runDay(1,from);
