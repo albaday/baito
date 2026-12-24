@@ -128,6 +128,12 @@
 ]
 },
 {
+"tts": "「てんちむよう」は、さかさまにしちゃだめ、って意味だよ。",
+"ja": [
+"「天地無用{てんちむよう}」は、逆{さか}さまにしちゃだめ、って意味{いみ}だよ。"
+]
+},
+{
 "tts": "あ、もう来た。言ってみて！",
 "ja": [
 "あ、もう来{き}た。言{い}ってみて！"
@@ -146,19 +152,19 @@
 ]
 },
 {
-"tts": "あっ、ごめん！パンと牛乳、逆だった！",
+"tts": "あっ、ごめん！パンと牛乳、ぎゃくだった！",
 "ja": [
 "あっ、ごめん！パンと牛乳{ぎゅうにゅう}、逆{ぎゃく}だった！"
 ]
 },
 {
-"tts": "あっ、ごめん！ビールとお茶、逆だった！",
+"tts": "あっ、ごめん！ビールとお茶、ぎゃくだった！",
 "ja": [
 "あっ、ごめん！ビールとお茶{ちゃ}、逆{ぎゃく}だった！"
 ]
 },
 {
-"tts": "あっ、ごめん！缶コーヒーとパン、逆だった！",
+"tts": "あっ、ごめん！缶コーヒーとパン、ぎゃくだった！",
 "ja": [
 "あっ、ごめん！缶{かん}コーヒーとパン、逆{ぎゃく}だった！"
 ]
@@ -288,15 +294,9 @@
 "ja": [
 "すごい、一回{いっかい}で全部{ぜんぶ}！"
 ]
-},
-{
-"tts": "すごい！もういちにんまえだね！",
-"ja": [
-"すごい！もう一人前{いちにんまえ}だね！"
-]
 }
 ],
-"text": "ライン、交換しなかった？だいじょうぶ？\n[long pause]\n「あいかわらず」？\n[long pause]\nわかる。わたしも、そうだったから。\n[long pause]\n今、笑ったよね？木村さん。\n[long pause]\n怒ってたんじゃなくて、緊張してたんだね。\n[long pause]\n来た。あのひとだよ。いつも怒ってるみたいなの。\n[long pause]\nあ、もう来た。言ってみて！\n[long pause]\nあ、あしたは店長お休み。ふたりだけだよ。\n[long pause]\nあ、木村さんだ。きょう、ちょっと違う？\n[long pause]\nあっ、ごめん！パンと牛乳、逆だった！\n[long pause]\nあっ、ごめん！ビールとお茶、逆だった！\n[long pause]\nあっ、ごめん！缶コーヒーとパン、逆だった！\n[long pause]\nあのひと、いつもメモしてるの。なんでだろう？\n[long pause]\nあの子、よく気が変わるんだよね。「やっぱり」に気をつけて！\n[long pause]\nあはは、正直！コンビニは、逃げ場所にもなるよ。\n[long pause]\nあれ？これ、誰の忘れ物かな。\n[long pause]\nいい感じ！この調子！\n[long pause]\nいつでもいいです。\n[long pause]\nうん、いい感じ！最初はみんなこうだよ。\n[long pause]\nうーん、違う気がする。\n[long pause]\nえ、なに食べたの？\n[long pause]\nおはよう！きのうはおつかれー。きょうはふたりだけだね。\n[long pause]\nおめでとう！これで、本当の仲間だね！\n[long pause]\nお休みです。あの、なにか？\n[long pause]\nお疲れ！すごい行列だったね。\n[long pause]\nお茶は、うえの段に。\n[long pause]\nお茶は、下の段に。\n[long pause]\nお茶は、牛乳の隣に。\n[long pause]\nかたっ！タメ口でいいよー\n[long pause]\nこっそり教えるね。\n[long pause]\nこのまえ、聞き取れなかった言葉、ちょっと復習しよっか。\n[long pause]\nじゃあ、ここは最高の教室だよ！\n[long pause]\nすごい、一回で全部！\n[long pause]\nすごい！もういちにんまえだね！",
+"text": "ライン、交換しなかった？だいじょうぶ？\n[long pause]\n「あいかわらず」？\n[long pause]\nわかる。わたしも、そうだったから。\n[long pause]\n今、笑ったよね？木村さん。\n[long pause]\n怒ってたんじゃなくて、緊張してたんだね。\n[long pause]\n来た。あのひとだよ。いつも怒ってるみたいなの。\n[long pause]\n「てんちむよう」は、さかさまにしちゃだめ、って意味だよ。\n[long pause]\nあ、もう来た。言ってみて！\n[long pause]\nあ、あしたは店長お休み。ふたりだけだよ。\n[long pause]\nあ、木村さんだ。きょう、ちょっと違う？\n[long pause]\nあっ、ごめん！パンと牛乳、ぎゃくだった！\n[long pause]\nあっ、ごめん！ビールとお茶、ぎゃくだった！\n[long pause]\nあっ、ごめん！缶コーヒーとパン、ぎゃくだった！\n[long pause]\nあのひと、いつもメモしてるの。なんでだろう？\n[long pause]\nあの子、よく気が変わるんだよね。「やっぱり」に気をつけて！\n[long pause]\nあはは、正直！コンビニは、逃げ場所にもなるよ。\n[long pause]\nあれ？これ、誰の忘れ物かな。\n[long pause]\nいい感じ！この調子！\n[long pause]\nいつでもいいです。\n[long pause]\nうん、いい感じ！最初はみんなこうだよ。\n[long pause]\nうーん、違う気がする。\n[long pause]\nえ、なに食べたの？\n[long pause]\nおはよう！きのうはおつかれー。きょうはふたりだけだね。\n[long pause]\nおめでとう！これで、本当の仲間だね！\n[long pause]\nお休みです。あの、なにか？\n[long pause]\nお疲れ！すごい行列だったね。\n[long pause]\nお茶は、うえの段に。\n[long pause]\nお茶は、下の段に。\n[long pause]\nお茶は、牛乳の隣に。\n[long pause]\nかたっ！タメ口でいいよー\n[long pause]\nこっそり教えるね。\n[long pause]\nこのまえ、聞き取れなかった言葉、ちょっと復習しよっか。\n[long pause]\nじゃあ、ここは最高の教室だよ！\n[long pause]\nすごい、一回で全部！",
 "no": 2
 },
 {
@@ -304,6 +304,12 @@
 "part": 2,
 "of": 3,
 "lines": [
+{
+"tts": "すごい！もういちにんまえだね！",
+"ja": [
+"すごい！もう一人前{いちにんまえ}だね！"
+]
+},
 {
 "tts": "すごい！全部通じてる！",
 "ja": [
@@ -401,6 +407,12 @@
 ]
 },
 {
+"tts": "もっと聞き返していいんだよ！",
+"ja": [
+"もっと聞{き}き返{かえ}していいんだよ！"
+]
+},
+{
 "tts": "わかるー！あしたもよろしくね！",
 "ja": [
 "わかる〜！明日{あした}もよろしくね！"
@@ -473,9 +485,9 @@
 ]
 },
 {
-"tts": "きょうは宅配便の受付！聞いて、伝票にハンコを押すだけ。",
+"tts": "きょうは宅配便の受付！お客さんの話を聞いて、伝票にハンコを押してね。",
 "ja": [
-"今日{きょう}は宅配便{たくはいびん}の受付{うけつけ}！聞{き}いて、伝票{でんぴょう}にハンコを押{お}すだけ。"
+"今日{きょう}は宅配便{たくはいびん}の受付{うけつけ}！お客{きゃく}さんの話{はなし}を聞{き}いて、伝票{でんぴょう}にハンコを押{お}してね。"
 ]
 },
 {
@@ -495,7 +507,16 @@
 "ja": [
 "六日{むいか}、金曜日{きんようび}です。"
 ]
+}
+],
+"text": "すごい！もういちにんまえだね！\n[long pause]\nすごい！全部通じてる！\n[long pause]\nすごく急いでたひとだよ。\n[long pause]\nそういえばさ、なんで一週間だけなの？\n[long pause]\nそうそう、いい感じ！\n[long pause]\nそこじゃないよー！\n[long pause]\nそれだ！あのサラリーマンのひと！\n[long pause]\nそれはお茶だよ！\n[long pause]\nそれはパンだよ！\n[long pause]\nそれはビールだよ！\n[long pause]\nそれは牛乳だよ！\n[long pause]\nそれは缶コーヒーだよ！\n[long pause]\nねえ、店長。一週間だけじゃなくて、延長しましょうよ！\n[long pause]\nねえ、日本には、どうして来たの？\n[long pause]\nはじめまして、リンです！困ったら、こっそり教えるからね。\n[long pause]\nふう、乗り切ったね！\n[long pause]\nまずはしなだし！わたしの言う場所に並べてね。\n[long pause]\nもっと聞き返していいんだよ！\n[long pause]\nわかるー！あしたもよろしくね！\n[long pause]\nトラックが来た！言った箱だけ、渡して！\n[long pause]\nネクタイもしてたかな。\n[long pause]\nパンは、うえの段に。\n[long pause]\nパンは、真ん中の段に。\n[long pause]\nビールは、下の段に。\n[long pause]\nひとつ、違うまちにいっちゃったかも…\n[long pause]\nなのか、土曜日です。\n[long pause]\nしちじにトラックが来るよ。それまでに、できるだけ受け付けよう！\n[long pause]\nふつかめでこれはすごいよ！店長に自慢しとくね。\n[long pause]\nひとによって、伝わる言葉が違うんだね。\n[long pause]\nきょうおつかれー！初日どうだった？\n[long pause]\nきょうは宅配便の受付！お客さんの話を聞いて、伝票にハンコを押してね。\n[long pause]\n先月から、急に来るようになったんだよね。\n[long pause]\n全部ぴったり！プロみたい！\n[long pause]\nむいか、金曜日です。",
+"no": 3
 },
+{
+"who": "rin",
+"part": 3,
+"of": 3,
+"lines": [
 {
 "tts": "出発！間に合ったー！",
 "ja": [
@@ -507,16 +528,7 @@
 "ja": [
 "午前中{ごぜんちゅう}です。"
 ]
-}
-],
-"text": "すごい！全部通じてる！\n[long pause]\nすごく急いでたひとだよ。\n[long pause]\nそういえばさ、なんで一週間だけなの？\n[long pause]\nそうそう、いい感じ！\n[long pause]\nそこじゃないよー！\n[long pause]\nそれだ！あのサラリーマンのひと！\n[long pause]\nそれはお茶だよ！\n[long pause]\nそれはパンだよ！\n[long pause]\nそれはビールだよ！\n[long pause]\nそれは牛乳だよ！\n[long pause]\nそれは缶コーヒーだよ！\n[long pause]\nねえ、店長。一週間だけじゃなくて、延長しましょうよ！\n[long pause]\nねえ、日本には、どうして来たの？\n[long pause]\nはじめまして、リンです！困ったら、こっそり教えるからね。\n[long pause]\nふう、乗り切ったね！\n[long pause]\nまずはしなだし！わたしの言う場所に並べてね。\n[long pause]\nわかるー！あしたもよろしくね！\n[long pause]\nトラックが来た！言った箱だけ、渡して！\n[long pause]\nネクタイもしてたかな。\n[long pause]\nパンは、うえの段に。\n[long pause]\nパンは、真ん中の段に。\n[long pause]\nビールは、下の段に。\n[long pause]\nひとつ、違うまちにいっちゃったかも…\n[long pause]\nなのか、土曜日です。\n[long pause]\nしちじにトラックが来るよ。それまでに、できるだけ受け付けよう！\n[long pause]\nふつかめでこれはすごいよ！店長に自慢しとくね。\n[long pause]\nひとによって、伝わる言葉が違うんだね。\n[long pause]\nきょうおつかれー！初日どうだった？\n[long pause]\nきょうは宅配便の受付！聞いて、伝票にハンコを押すだけ。\n[long pause]\n先月から、急に来るようになったんだよね。\n[long pause]\n全部ぴったり！プロみたい！\n[long pause]\nむいか、金曜日です。\n[long pause]\n出発！間に合ったー！\n[long pause]\n午前中です。",
-"no": 3
 },
-{
-"who": "rin",
-"part": 3,
-"of": 3,
-"lines": [
 {
 "tts": "大丈夫、わたしも最初は聞き取れなかったよ。",
 "ja": [
@@ -602,9 +614,9 @@
 ]
 },
 {
-"tts": "木村さん、いつもおひとりですよね。お箸、にぜん？",
+"tts": "木村さん、きょうはお箸、にぜんなんですね。",
 "ja": [
-"木村{きむら}さん、いつもお一人{ひとり}ですよね。お箸{はし}、二膳{にぜん}？"
+"木村{きむら}さん、今日{きょう}はお箸{はし}、二膳{にぜん}なんですね。"
 ]
 },
 {
@@ -692,12 +704,6 @@
 ]
 },
 {
-"tts": "聞き返すの、もっと使っていいよ！",
-"ja": [
-"聞{き}き返{かえ}すの、もっと使{つか}っていいよ！"
-]
-},
-{
 "tts": "落ちついて聞き返せてたね！",
 "ja": [
 "落{お}ち着{つ}いて聞{き}き返{かえ}せてたね！"
@@ -710,7 +716,7 @@
 ]
 }
 ],
-"text": "大丈夫、わたしも最初は聞き取れなかったよ。\n[long pause]\n大丈夫！難しい敬語より、短く、やさしく！\n[long pause]\n大阪です。\n[long pause]\n大阪まで、お願いします。\n[long pause]\n宅配便の受付、教えるね。ちょっとこわいお客さんが来るかも。\n[long pause]\n完璧！本当に初日？\n[long pause]\n店長なしで、よく頑張ったね。\n[long pause]\n店長に聞いても、笑うだけなんだよね。\n[long pause]\nあさってで！\n[long pause]\nあしたの、午前中に。\n[long pause]\n最後に、ビールをパンの隣に。\n[long pause]\n最後に、ビールを牛乳の隣に。\n[long pause]\n最後に、缶コーヒーをお茶の隣に。\n[long pause]\n最後！東京以外、全部！\n[long pause]\n木村さん、いつもおひとりですよね。お箸、にぜん？\n[long pause]\n本です。\n[long pause]\n札幌です。\n[long pause]\n札幌までお願いします。\n[long pause]\n札幌ゆきを、ふたつ！\n[long pause]\n次、福岡と沖縄を、ひとつずつ！\n[long pause]\n牛乳は、パンの隣に。\n[long pause]\n牛乳は、うえの段に。\n[long pause]\n牛乳は、真ん中の段に。\n[long pause]\nめがねをかけたひとだったと思う。\n[long pause]\nわたしがお客さん役ね。いくよ！\n[long pause]\n缶コーヒーは、お茶の隣に。\n[long pause]\n缶コーヒーは、下の段に。\n[long pause]\n聞いて、動く。それだけ！\n[long pause]\n聞き取れなくても大丈夫。そこだけ聞き返せばいいの。\n[long pause]\n聞き返すの、もっと使っていいよ！\n[long pause]\n落ちついて聞き返せてたね！\n[long pause]\n間に合ったー！おつかれ！",
+"text": "出発！間に合ったー！\n[long pause]\n午前中です。\n[long pause]\n大丈夫、わたしも最初は聞き取れなかったよ。\n[long pause]\n大丈夫！難しい敬語より、短く、やさしく！\n[long pause]\n大阪です。\n[long pause]\n大阪まで、お願いします。\n[long pause]\n宅配便の受付、教えるね。ちょっとこわいお客さんが来るかも。\n[long pause]\n完璧！本当に初日？\n[long pause]\n店長なしで、よく頑張ったね。\n[long pause]\n店長に聞いても、笑うだけなんだよね。\n[long pause]\nあさってで！\n[long pause]\nあしたの、午前中に。\n[long pause]\n最後に、ビールをパンの隣に。\n[long pause]\n最後に、ビールを牛乳の隣に。\n[long pause]\n最後に、缶コーヒーをお茶の隣に。\n[long pause]\n最後！東京以外、全部！\n[long pause]\n木村さん、きょうはお箸、にぜんなんですね。\n[long pause]\n本です。\n[long pause]\n札幌です。\n[long pause]\n札幌までお願いします。\n[long pause]\n札幌ゆきを、ふたつ！\n[long pause]\n次、福岡と沖縄を、ひとつずつ！\n[long pause]\n牛乳は、パンの隣に。\n[long pause]\n牛乳は、うえの段に。\n[long pause]\n牛乳は、真ん中の段に。\n[long pause]\nめがねをかけたひとだったと思う。\n[long pause]\nわたしがお客さん役ね。いくよ！\n[long pause]\n缶コーヒーは、お茶の隣に。\n[long pause]\n缶コーヒーは、下の段に。\n[long pause]\n聞いて、動く。それだけ！\n[long pause]\n聞き取れなくても大丈夫。そこだけ聞き返せばいいの。\n[long pause]\n落ちついて聞き返せてたね！\n[long pause]\n間に合ったー！おつかれ！",
 "no": 4
 },
 {
@@ -902,9 +908,9 @@
 ]
 },
 {
-"tts": "きょうはふたりでありがとう。大丈夫だった？",
+"tts": "きょうはふたりでお店を回してくれて、ありがとう。大丈夫だった？",
 "ja": [
-"今日{きょう}は二人{ふたり}でありがとう。大丈夫{だいじょうぶ}だった？"
+"今日{きょう}は二人{ふたり}でお店{みせ}を回{まわ}してくれて、ありがとう。大丈夫{だいじょうぶ}だった？"
 ]
 },
 {
@@ -986,7 +992,7 @@
 ]
 }
 ],
-"text": "ははは、まだ始まったばかりだよ！\n[long pause]\nみんな、笑顔で帰ったよ。\n[long pause]\nもういちにんまえだね。文句なし！\n[long pause]\nよく頑張ったね。次はもっといけるよ。\n[long pause]\nみっかかん、よく頑張ったね。\n[long pause]\nふたりとも、よく頑張ったね。\n[long pause]\nきょうは、おしぼりを皆さんにひとつずつ付けてね。\n[long pause]\nきょうはふたりでありがとう。大丈夫だった？\n[long pause]\nきょうは電子レンジの調子が悪くてね。時間がかかるよ。\n[long pause]\nきょうもよろしくね。\n[long pause]\n伝えようとする気持ちが一番！\n[long pause]\n初日とは思えないね！\n[long pause]\n初日にしては上出来。\n[long pause]\n大丈夫、最初はみんなこうだよ。\n[long pause]\n大丈夫、最初はみんなそうだよ。\n[long pause]\n実は、わたし、英語が、ぜんぜん…\n[long pause]\n日本語が通じないかも…よろしくね！\n[long pause]\nあしたも一緒に頑張ろう。\n[long pause]\n言葉が、ちゃんと届いてたよ。\n[long pause]\n面接でも言ったけど、一週間だけ、頼むね。\n[long pause]\n頼もしいね！",
+"text": "ははは、まだ始まったばかりだよ！\n[long pause]\nみんな、笑顔で帰ったよ。\n[long pause]\nもういちにんまえだね。文句なし！\n[long pause]\nよく頑張ったね。次はもっといけるよ。\n[long pause]\nみっかかん、よく頑張ったね。\n[long pause]\nふたりとも、よく頑張ったね。\n[long pause]\nきょうは、おしぼりを皆さんにひとつずつ付けてね。\n[long pause]\nきょうはふたりでお店を回してくれて、ありがとう。大丈夫だった？\n[long pause]\nきょうは電子レンジの調子が悪くてね。時間がかかるよ。\n[long pause]\nきょうもよろしくね。\n[long pause]\n伝えようとする気持ちが一番！\n[long pause]\n初日とは思えないね！\n[long pause]\n初日にしては上出来。\n[long pause]\n大丈夫、最初はみんなこうだよ。\n[long pause]\n大丈夫、最初はみんなそうだよ。\n[long pause]\n実は、わたし、英語が、ぜんぜん…\n[long pause]\n日本語が通じないかも…よろしくね！\n[long pause]\nあしたも一緒に頑張ろう。\n[long pause]\n言葉が、ちゃんと届いてたよ。\n[long pause]\n面接でも言ったけど、一週間だけ、頼むね。\n[long pause]\n頼もしいね！",
 "no": 6
 },
 {
@@ -1103,9 +1109,9 @@
 ]
 },
 {
-"tts": "お届けびはいつですか？",
+"tts": "お届けびは、いつがよろしいですか？",
 "ja": [
-"お届{とど}け日{び}はいつですか？"
+"お届{とど}け日{び}は、いつがよろしいですか？"
 ]
 },
 {
@@ -1229,7 +1235,7 @@
 ]
 }
 ],
-"text": "じゅういっこです。\n[long pause]\nじゅうにこです。\n[long pause]\nじゅうさんこです。\n[long pause]\nじゅうよんこです。\n[long pause]\nじゅうごこです。\n[long pause]\nじゅうろっこです。\n[long pause]\nあっちです。\n[long pause]\nありがとうございます！\n[long pause]\nいつでも、代わりに書きますよ。\n[long pause]\nうん、おいしかった！\n[long pause]\nおはようございます。\n[long pause]\nお世話になりました。\n[long pause]\nお世話になりました！\n[long pause]\nお先にどうぞ。\n[long pause]\nお先に失礼します。\n[long pause]\nお品物、チンする？\n[long pause]\nお品物、温かくしますか？\n[long pause]\nお品物、温めますか？\n[long pause]\nお届けびはいつですか？\n[long pause]\nお弁当、チンする？\n[long pause]\nお弁当、温かくしますか？\n[long pause]\nお弁当、温めますか？\n[long pause]\nお手洗いは、まっすぐいって、左です。\n[long pause]\nお手洗いは、まっすぐいって、ひだりてでございます。\n[long pause]\nお手洗いは、突き当たりを、左です。\n[long pause]\nお手洗いは、突き当たりを、ひだりてでございます。\n[long pause]\nお時間はどうなさいますか？\n[long pause]\nお熱くなっております。お気をつけくださいませ。\n[long pause]\nお熱くなっております。気をつけて！\n[long pause]\nお疲れ様でした。\n[long pause]\nお疲れ様です。\n[long pause]\nお知り合いですか？\n[long pause]\nお箸、いくつ、いりますか？\n[long pause]\nお箸、いくつ、いる？\n[long pause]\nお箸、なんにんぶん、いりますか？\n[long pause]\nお箸、なんにんぶん、いる？\n[long pause]\nお箸、なんぜん、いりますか？\n[long pause]\nお箸、なんぜん、いる？\n[long pause]\nお誕生日おめでとう。お待たせいたしました。",
+"text": "じゅういっこです。\n[long pause]\nじゅうにこです。\n[long pause]\nじゅうさんこです。\n[long pause]\nじゅうよんこです。\n[long pause]\nじゅうごこです。\n[long pause]\nじゅうろっこです。\n[long pause]\nあっちです。\n[long pause]\nありがとうございます！\n[long pause]\nいつでも、代わりに書きますよ。\n[long pause]\nうん、おいしかった！\n[long pause]\nおはようございます。\n[long pause]\nお世話になりました。\n[long pause]\nお世話になりました！\n[long pause]\nお先にどうぞ。\n[long pause]\nお先に失礼します。\n[long pause]\nお品物、チンする？\n[long pause]\nお品物、温かくしますか？\n[long pause]\nお品物、温めますか？\n[long pause]\nお届けびは、いつがよろしいですか？\n[long pause]\nお弁当、チンする？\n[long pause]\nお弁当、温かくしますか？\n[long pause]\nお弁当、温めますか？\n[long pause]\nお手洗いは、まっすぐいって、左です。\n[long pause]\nお手洗いは、まっすぐいって、ひだりてでございます。\n[long pause]\nお手洗いは、突き当たりを、左です。\n[long pause]\nお手洗いは、突き当たりを、ひだりてでございます。\n[long pause]\nお時間はどうなさいますか？\n[long pause]\nお熱くなっております。お気をつけくださいませ。\n[long pause]\nお熱くなっております。気をつけて！\n[long pause]\nお疲れ様でした。\n[long pause]\nお疲れ様です。\n[long pause]\nお知り合いですか？\n[long pause]\nお箸、いくつ、いりますか？\n[long pause]\nお箸、いくつ、いる？\n[long pause]\nお箸、なんにんぶん、いりますか？\n[long pause]\nお箸、なんにんぶん、いる？\n[long pause]\nお箸、なんぜん、いりますか？\n[long pause]\nお箸、なんぜん、いる？\n[long pause]\nお誕生日おめでとう。お待たせいたしました。",
 "no": 7
 },
 {
@@ -2081,12 +2087,6 @@
 ]
 },
 {
-"tts": "えっと、お刺身です。",
-"ja": [
-"えっと、お刺身{さしみ}です。"
-]
-},
-{
 "tts": "えっと、お皿です。",
 "ja": [
 "えっと、お皿{さら}です。"
@@ -2099,15 +2099,15 @@
 ]
 },
 {
-"tts": "えっと、靴です。",
+"tts": "えっと、植木です。さかさまは、だめです。",
 "ja": [
-"えっと、靴{くつ}です。"
+"えっと、植木{うえき}です。逆{さか}さまは、だめです。"
 ]
 },
 {
-"tts": "お刺身です。冷やしてください。",
+"tts": "えっと、靴です。",
 "ja": [
-"お刺身{さしみ}です。冷{ひ}やしてください。"
+"えっと、靴{くつ}です。"
 ]
 },
 {
@@ -2165,13 +2165,19 @@
 ]
 },
 {
-"tts": "もういいです。",
+"tts": "もういいです…",
 "ja": [
-"もういいです。"
+"もういいです……。"
+]
+},
+{
+"tts": "ガラスの花瓶です。割れやすいんです。",
+"ja": [
+"ガラスの花瓶{かびん}です。割{わ}れやすいんです。"
 ]
 }
 ],
-"text": "え？そっちに送っちゃったの？\n[long pause]\nあ、あっち、ですか。\n[long pause]\nあ、ありがとうございます！\n[long pause]\nあ、やっぱり…\n[long pause]\nあ、やっぱり、電球でした。\n[long pause]\nあ、やっぱりお箸、いらないです。\n[long pause]\nあ、やっぱりストロー、いらないです。\n[long pause]\nあ、やっぱりいっぽんで！\n[long pause]\nあ、やっぱりいちぜんで！\n[long pause]\nあ、やっぱりにほんで！\n[long pause]\nあ、やっぱりにぜんで！\n[long pause]\nあ、やっぱりようかで！\n[long pause]\nあ、やっぱりむいかで！\n[long pause]\nあ、やっぱり土曜日で！\n[long pause]\nあ、やっぱり袋もください！\n[long pause]\nあ、やっぱり金曜日で！\n[long pause]\nありがとうございます！あ、やっぱりピンクも好きかも。\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nあれ、温めなくてよかったのに…\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nえ、そこに見えてますけど…\n[long pause]\nえっ、同じですね！なんか、安心しました。\n[long pause]\nえっと、お刺身です。\n[long pause]\nえっと、お皿です。\n[long pause]\nえっと、ガラスの花瓶です。\n[long pause]\nえっと、靴です。\n[long pause]\nお刺身です。冷やしてください。\n[long pause]\nお皿です。割れやすいんです。\n[long pause]\nお箸、いちぜんください。\n[long pause]\nお箸、にぜんください。\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nこれ、温めてもらえますか？\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nすみません、電池ってどこにありますか？\n[long pause]\nそ、そうですか？じゃあ、このままにします！\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nもういいです。",
+"text": "え？そっちに送っちゃったの？\n[long pause]\nあ、あっち、ですか。\n[long pause]\nあ、ありがとうございます！\n[long pause]\nあ、やっぱり…\n[long pause]\nあ、やっぱり、電球でした。\n[long pause]\nあ、やっぱりお箸、いらないです。\n[long pause]\nあ、やっぱりストロー、いらないです。\n[long pause]\nあ、やっぱりいっぽんで！\n[long pause]\nあ、やっぱりいちぜんで！\n[long pause]\nあ、やっぱりにほんで！\n[long pause]\nあ、やっぱりにぜんで！\n[long pause]\nあ、やっぱりようかで！\n[long pause]\nあ、やっぱりむいかで！\n[long pause]\nあ、やっぱり土曜日で！\n[long pause]\nあ、やっぱり袋もください！\n[long pause]\nあ、やっぱり金曜日で！\n[long pause]\nありがとうございます！あ、やっぱりピンクも好きかも。\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nあれ、温めなくてよかったのに…\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nえ、そこに見えてますけど…\n[long pause]\nえっ、同じですね！なんか、安心しました。\n[long pause]\nえっと、お皿です。\n[long pause]\nえっと、ガラスの花瓶です。\n[long pause]\nえっと、植木です。さかさまは、だめです。\n[long pause]\nえっと、靴です。\n[long pause]\nお皿です。割れやすいんです。\n[long pause]\nお箸、いちぜんください。\n[long pause]\nお箸、にぜんください。\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nこれ、温めてもらえますか？\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nすみません、電池ってどこにありますか？\n[long pause]\nそ、そうですか？じゃあ、このままにします！\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nもういいです…\n[long pause]\nガラスの花瓶です。割れやすいんです。",
 "no": 11
 },
 {
@@ -2179,12 +2185,6 @@
 "part": 2,
 "of": 2,
 "lines": [
-{
-"tts": "ガラスの花瓶です。割れやすいんです。",
-"ja": [
-"ガラスの花瓶{かびん}です。割{わ}れやすいんです。"
-]
-},
 {
 "tts": "ストロー、つなげて遊ぶの？",
 "ja": [
@@ -2300,9 +2300,9 @@
 ]
 },
 {
-"tts": "あしたにつけば…",
+"tts": "あしたつけば…",
 "ja": [
-"明日{あした}に着{つ}けば……"
+"明日{あした}着{つ}けば……"
 ]
 },
 {
@@ -2336,15 +2336,15 @@
 ]
 },
 {
-"tts": "普通の荷物です。",
-"ja": [
-"普通{ふつう}の荷物{にもつ}です。"
-]
-},
-{
 "tts": "月曜日につけば…",
 "ja": [
 "月曜日{げつようび}に着{つ}けば……"
+]
+},
+{
+"tts": "服です。",
+"ja": [
+"服{ふく}です。"
 ]
 },
 {
@@ -2357,6 +2357,12 @@
 "tts": "東京までお願いします。",
 "ja": [
 "東京{とうきょう}までお願{ねが}いします。"
+]
+},
+{
+"tts": "植木です。さかさまにしないでください。",
+"ja": [
+"植木{うえき}です。逆{さか}さまにしないでください。"
 ]
 },
 {
@@ -2402,7 +2408,7 @@
 ]
 }
 ],
-"text": "ガラスの花瓶です。割れやすいんです。\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nストロー、いっぽんください。\n[long pause]\nストロー、にほんください。\n[long pause]\nストローが足りないみたい…\n[long pause]\nパンは、そのままでよかったのに…\n[long pause]\nピンクだったんです。部屋が、ずっと夕焼けで。\n[long pause]\nひとりぐらし、まだみっかめなんです。\n[long pause]\nなのか、土曜日です。\n[long pause]\nここのかにつけば…\n[long pause]\nようか、日曜日です。\n[long pause]\nむいか、金曜日です。\n[long pause]\nむいかでお願いします。\n[long pause]\nむいかにつけば…\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名古屋です。\n[long pause]\n名古屋までお願いします。\n[long pause]\n大阪です。\n[long pause]\n大阪までお願いします。\n[long pause]\nあしたにつけば…\n[long pause]\nきのうの電球、買いまちがえました…\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間は午前中で。\n[long pause]\n時間は午後にじからよじで。\n[long pause]\n時間は朝のうちで。\n[long pause]\n普通の荷物です。\n[long pause]\n月曜日につけば…\n[long pause]\n東京です。\n[long pause]\n東京までお願いします。\n[long pause]\n牛乳がホットミルクに…\n[long pause]\n福岡です。\n[long pause]\n福岡までお願いします。\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は、両手でかかえて帰るのか…\n[long pause]\n金曜日につけば…\n[long pause]\n靴です。",
+"text": "ストロー、つなげて遊ぶの？\n[long pause]\nストロー、いっぽんください。\n[long pause]\nストロー、にほんください。\n[long pause]\nストローが足りないみたい…\n[long pause]\nパンは、そのままでよかったのに…\n[long pause]\nピンクだったんです。部屋が、ずっと夕焼けで。\n[long pause]\nひとりぐらし、まだみっかめなんです。\n[long pause]\nなのか、土曜日です。\n[long pause]\nここのかにつけば…\n[long pause]\nようか、日曜日です。\n[long pause]\nむいか、金曜日です。\n[long pause]\nむいかでお願いします。\n[long pause]\nむいかにつけば…\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名古屋です。\n[long pause]\n名古屋までお願いします。\n[long pause]\n大阪です。\n[long pause]\n大阪までお願いします。\n[long pause]\nあしたつけば…\n[long pause]\nきのうの電球、買いまちがえました…\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間は午前中で。\n[long pause]\n時間は午後にじからよじで。\n[long pause]\n時間は朝のうちで。\n[long pause]\n月曜日につけば…\n[long pause]\n服です。\n[long pause]\n東京です。\n[long pause]\n東京までお願いします。\n[long pause]\n植木です。さかさまにしないでください。\n[long pause]\n牛乳がホットミルクに…\n[long pause]\n福岡です。\n[long pause]\n福岡までお願いします。\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は、両手でかかえて帰るのか…\n[long pause]\n金曜日につけば…\n[long pause]\n靴です。",
 "no": 12
 },
 {
@@ -2549,9 +2555,9 @@
 ]
 },
 {
-"tts": "もういいです。",
+"tts": "もういいです…",
 "ja": [
-"もういいです。"
+"もういいです……。"
 ]
 },
 {
@@ -2567,12 +2573,6 @@
 ]
 },
 {
-"tts": "チーズケーキです。冷やしてください。",
-"ja": [
-"チーズケーキです。冷{ひ}やしてください。"
-]
-},
-{
 "tts": "ワイングラスです。割れやすいんです。",
 "ja": [
 "ワイングラスです。割{わ}れやすいんです。"
@@ -2583,9 +2583,15 @@
 "ja": [
 "七日{なのか}、土曜日{どようび}です。"
 ]
+},
+{
+"tts": "なかみはお皿です。",
+"ja": [
+"中身{なかみ}はお皿{さら}です。"
+]
 }
 ],
-"text": "え？そっちに送っちゃったの？\n[long pause]\nあ、これです！ありがとうございます！\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nあれ、温めなくてよかったのに…\n[long pause]\nいつも急がせて、すみません。きょうが初日？そうは見えませんでしたよ。\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nおしぼり、足りないんだけど…\n[long pause]\nおしぼりもひとつ。\n[long pause]\nおしぼりもふたつ。\n[long pause]\nお弁当、温めてください。\n[long pause]\nお皿です。割れやすいんです。\n[long pause]\nお箸、いちぜんお願いします。\n[long pause]\nお箸、さんぜんお願いします。\n[long pause]\nお箸、にぜんお願いします。\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nお茶、熱っ！\n[long pause]\nがんばって。\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nす、すみません！手紙、ありませんでしたか？\n[long pause]\nすみません、急いでて。\n[long pause]\nそれです！ああ、よかった…！\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nて、手紙は温めないでください…！\n[long pause]\nもういいです。\n[long pause]\nや、山田先輩？\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nチーズケーキです。冷やしてください。\n[long pause]\nワイングラスです。割れやすいんです。\n[long pause]\nなのか、土曜日です。",
+"text": "え？そっちに送っちゃったの？\n[long pause]\nあ、これです！ありがとうございます！\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nあれ、温めなくてよかったのに…\n[long pause]\nいつも急がせて、すみません。きょうが初日？そうは見えませんでしたよ。\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nおしぼり、足りないんだけど…\n[long pause]\nおしぼりもひとつ。\n[long pause]\nおしぼりもふたつ。\n[long pause]\nお弁当、温めてください。\n[long pause]\nお皿です。割れやすいんです。\n[long pause]\nお箸、いちぜんお願いします。\n[long pause]\nお箸、さんぜんお願いします。\n[long pause]\nお箸、にぜんお願いします。\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nお茶、熱っ！\n[long pause]\nがんばって。\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nす、すみません！手紙、ありませんでしたか？\n[long pause]\nすみません、急いでて。\n[long pause]\nそれです！ああ、よかった…！\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nて、手紙は温めないでください…！\n[long pause]\nもういいです…\n[long pause]\nや、山田先輩？\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nワイングラスです。割れやすいんです。\n[long pause]\nなのか、土曜日です。\n[long pause]\nなかみはお皿です。",
 "no": 13
 },
 {
@@ -2594,21 +2600,15 @@
 "of": 2,
 "lines": [
 {
-"tts": "なかみはお皿です。",
-"ja": [
-"中身{なかみ}はお皿{さら}です。"
-]
-},
-{
-"tts": "なかみはチーズケーキです。",
-"ja": [
-"中身{なかみ}はチーズケーキです。"
-]
-},
-{
 "tts": "なかみはワイングラスです。",
 "ja": [
 "中身{なかみ}はワイングラスです。"
+]
+},
+{
+"tts": "なかみは梅干しです。さかさまにしないでください！",
+"ja": [
+"中身{なかみ}は梅干{うめぼ}しです。逆{さか}さまにしないでください！"
 ]
 },
 {
@@ -2684,9 +2684,9 @@
 ]
 },
 {
-"tts": "息子が書いてくれたんです。毎日、お弁当と一緒に読んでて。",
+"tts": "息子が書いてくれたんです。毎日、お弁当を食べながら読んでて。",
 "ja": [
-"息子{むすこ}が書{か}いてくれたんです。毎日{まいにち}、お弁当{べんとう}と一緒{いっしょ}に読{よ}んでて。"
+"息子{むすこ}が書{か}いてくれたんです。毎日{まいにち}、お弁当{べんとう}を食{た}べながら読{よ}んでて。"
 ]
 },
 {
@@ -2714,9 +2714,9 @@
 ]
 },
 {
-"tts": "普通の荷物です。",
+"tts": "服です。",
 "ja": [
-"普通{ふつう}の荷物{にもつ}です。"
+"服{ふく}です。"
 ]
 },
 {
@@ -2729,6 +2729,12 @@
 "tts": "東京まで、ここのかに！",
 "ja": [
 "東京{とうきょう}まで、九日{ここのか}に！"
+]
+},
+{
+"tts": "梅干しです。さかさまにしないでください。",
+"ja": [
+"梅干{うめぼ}しです。逆{さか}さまにしないでください。"
 ]
 },
 {
@@ -2762,7 +2768,7 @@
 ]
 }
 ],
-"text": "なかみはお皿です。\n[long pause]\nなかみはチーズケーキです。\n[long pause]\nなかみはワイングラスです。\n[long pause]\nここのか、月曜日です。\n[long pause]\nせんだいです。\n[long pause]\nせんだいまで、むいかに！\n[long pause]\n先輩も、毎日唐揚げですよね！\n[long pause]\nようか、日曜日です。\n[long pause]\nむいか、金曜日です。\n[long pause]\n助かります！\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名古屋です。\n[long pause]\n名古屋まで、ようかに！\n[long pause]\n名古屋まで、あさってに！\n[long pause]\n息子が書いてくれたんです。毎日、お弁当と一緒に読んでて。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間は、午前中で！\n[long pause]\n時間は、午後にじからよじで！\n[long pause]\n時間は、朝のうちで！\n[long pause]\n普通の荷物です。\n[long pause]\n東京です。\n[long pause]\n東京まで、ここのかに！\n[long pause]\n福岡です。\n[long pause]\n福岡まで、なのかに！\n[long pause]\n福岡まで、ここのかに！\n[long pause]\n缶、熱っ！\n[long pause]\n袋、頼んでないけど…",
+"text": "なかみはワイングラスです。\n[long pause]\nなかみは梅干しです。さかさまにしないでください！\n[long pause]\nここのか、月曜日です。\n[long pause]\nせんだいです。\n[long pause]\nせんだいまで、むいかに！\n[long pause]\n先輩も、毎日唐揚げですよね！\n[long pause]\nようか、日曜日です。\n[long pause]\nむいか、金曜日です。\n[long pause]\n助かります！\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名古屋です。\n[long pause]\n名古屋まで、ようかに！\n[long pause]\n名古屋まで、あさってに！\n[long pause]\n息子が書いてくれたんです。毎日、お弁当を食べながら読んでて。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間は、午前中で！\n[long pause]\n時間は、午後にじからよじで！\n[long pause]\n時間は、朝のうちで！\n[long pause]\n服です。\n[long pause]\n東京です。\n[long pause]\n東京まで、ここのかに！\n[long pause]\n梅干しです。さかさまにしないでください。\n[long pause]\n福岡です。\n[long pause]\n福岡まで、なのかに！\n[long pause]\n福岡まで、ここのかに！\n[long pause]\n缶、熱っ！\n[long pause]\n袋、頼んでないけど…",
 "no": 14
 },
 {
@@ -2774,12 +2780,6 @@
 "tts": "え？そっちに送っちゃったの？",
 "ja": [
 "……え？そっちに送{おく}っちゃったの？"
-]
-},
-{
-"tts": "だいじょうぶ！ありがとう！",
-"ja": [
-"……だいじょうぶ！ ありがとう！"
 ]
 },
 {
@@ -2801,15 +2801,21 @@
 ]
 },
 {
-"tts": "ありがとうございます。",
+"tts": "あら、冷たいままですね。",
 "ja": [
-"ありがとうございます。"
+"あら……冷{つめ}たいままですね。"
 ]
 },
 {
-"tts": "あれ、冷たいままだ…",
+"tts": "あら、だいかぞくに見えますか？",
 "ja": [
-"あれ、冷{つめ}たいままだ……"
+"あら、大家族{だいかぞく}に見{み}えますか？"
+]
+},
+{
+"tts": "ありがとうございます。",
+"ja": [
+"ありがとうございます。"
 ]
 },
 {
@@ -2831,21 +2837,9 @@
 ]
 },
 {
-"tts": "うち、そんなにだいかぞくに見える？",
-"ja": [
-"うち、そんなに大家族{だいかぞく}に見{み}える？"
-]
-},
-{
 "tts": "お会計を、お願いします。",
 "ja": [
 "お会計{かいけい}を、お願{ねが}いします。"
-]
-},
-{
-"tts": "お刺身です。冷やしてください。",
-"ja": [
-"お刺身{さしみ}です。冷{ひ}やしてください。"
 ]
 },
 {
@@ -2897,9 +2891,9 @@
 ]
 },
 {
-"tts": "お箸が足りない、手で食べるの？",
+"tts": "お箸が、手でいただくのでしょうか？",
 "ja": [
-"お箸{はし}が足{た}りない……手{て}で食{た}べるの？"
+"お箸{はし}が……手{て}でいただくのでしょうか？"
 ]
 },
 {
@@ -2912,12 +2906,6 @@
 "tts": "お箸をにぜんお願いします。",
 "ja": [
 "お箸{はし}を二膳{にぜん}お願{ねが}いします。"
-]
-},
-{
-"tts": "お茶、熱っ！",
-"ja": [
-"お茶{ちゃ}、熱{あつ}っ！"
 ]
 },
 {
@@ -2957,15 +2945,9 @@
 ]
 },
 {
-"tts": "こんなにスプーン、曲げる練習でもするの？",
+"tts": "こんなに、スプーン曲げでもしましょうか？",
 "ja": [
-"こんなにスプーン、曲{ま}げる練習{れんしゅう}でもするの？"
-]
-},
-{
-"tts": "そんなに手、よごれてるかな…",
-"ja": [
-"そんなに手{て}、汚{よご}れてるかな……"
+"こんなに……スプーン曲{ま}げでもしましょうか？"
 ]
 },
 {
@@ -2975,15 +2957,21 @@
 ]
 },
 {
+"tts": "まあ、熱い…！",
+"ja": [
+"まあ、熱{あつ}い……！"
+]
+},
+{
 "tts": "また、あとで…",
 "ja": [
 "また、あとで……。"
 ]
 },
 {
-"tts": "もういいです。",
+"tts": "もういいです…",
 "ja": [
-"もういいです。"
+"もういいです……。"
 ]
 },
 {
@@ -2999,13 +2987,31 @@
 ]
 },
 {
-"tts": "アイスです。冷やしてください。",
+"tts": "カードで、お願いします。",
 "ja": [
-"アイスです。冷{ひ}やしてください。"
+"カードで、お願{ねが}いします。"
+]
+},
+{
+"tts": "コーヒーが、沸いていますね…",
+"ja": [
+"コーヒーが、沸{わ}いていますね……。"
+]
+},
+{
+"tts": "ジャムです。さかさまにしないでください。",
+"ja": [
+"ジャムです。逆{さか}さまにしないでください。"
+]
+},
+{
+"tts": "ジャムなので、さかさまにしないでいただけますか？",
+"ja": [
+"ジャムなので、逆{さか}さまにしないでいただけますか？"
 ]
 }
 ],
-"text": "え？そっちに送っちゃったの？\n[long pause]\nだいじょうぶ！ありがとう！\n[long pause]\nなるほど。いいお店ですね。\n[long pause]\nふふ。ただの、お客ですよ。\n[long pause]\nあら、お友だちみたいですね。\n[long pause]\nありがとうございます。\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nあれ、温めなくてよかったのに…\n[long pause]\nいいお店ですね。\n[long pause]\nいえ。あいかわらず、お忙しいんですね。\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nお会計を、お願いします。\n[long pause]\nお刺身です。冷やしてください。\n[long pause]\nお届けは、ここのかで。\n[long pause]\nお届けは、土曜日で。\n[long pause]\nお届けは、日曜日で。\n[long pause]\nお届けは、月曜日で。\n[long pause]\nお届けは、金曜日で。\n[long pause]\nお弁当、温めていただけますか？\n[long pause]\nお弁当は、そのままで結構です。\n[long pause]\nお手洗いは、どちらでしょうか？\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nお箸をいちぜんお願いします。\n[long pause]\nお箸をにぜんお願いします。\n[long pause]\nお茶、熱っ！\n[long pause]\nこちらを、お願いします。\n[long pause]\nこちらを、名古屋までお願いします。\n[long pause]\nこちらを、札幌までお願いします。\n[long pause]\nこちらを、東京までお願いします。\n[long pause]\nこちらを、沖縄までお願いします。\n[long pause]\nこちらを、福岡までお願いします。\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nはい。とても、いいですね。\n[long pause]\nまた、あとで…\n[long pause]\nもういいです。\n[long pause]\nもう少し、丁寧だと嬉しいです。\n[long pause]\nん…？\n[long pause]\nアイスです。冷やしてください。",
+"text": "え？そっちに送っちゃったの？\n[long pause]\nなるほど。いいお店ですね。\n[long pause]\nふふ。ただの、お客ですよ。\n[long pause]\nあら、お友だちみたいですね。\n[long pause]\nあら、冷たいままですね。\n[long pause]\nあら、だいかぞくに見えますか？\n[long pause]\nありがとうございます。\n[long pause]\nあれ、温めなくてよかったのに…\n[long pause]\nいいお店ですね。\n[long pause]\nいえ。あいかわらず、お忙しいんですね。\n[long pause]\nお会計を、お願いします。\n[long pause]\nお届けは、ここのかで。\n[long pause]\nお届けは、土曜日で。\n[long pause]\nお届けは、日曜日で。\n[long pause]\nお届けは、月曜日で。\n[long pause]\nお届けは、金曜日で。\n[long pause]\nお弁当、温めていただけますか？\n[long pause]\nお弁当は、そのままで結構です。\n[long pause]\nお手洗いは、どちらでしょうか？\n[long pause]\nお箸が、手でいただくのでしょうか？\n[long pause]\nお箸をいちぜんお願いします。\n[long pause]\nお箸をにぜんお願いします。\n[long pause]\nこちらを、お願いします。\n[long pause]\nこちらを、名古屋までお願いします。\n[long pause]\nこちらを、札幌までお願いします。\n[long pause]\nこちらを、東京までお願いします。\n[long pause]\nこちらを、沖縄までお願いします。\n[long pause]\nこちらを、福岡までお願いします。\n[long pause]\nこんなに、スプーン曲げでもしましょうか？\n[long pause]\nはい。とても、いいですね。\n[long pause]\nまあ、熱い…！\n[long pause]\nまた、あとで…\n[long pause]\nもういいです…\n[long pause]\nもう少し、丁寧だと嬉しいです。\n[long pause]\nん…？\n[long pause]\nカードで、お願いします。\n[long pause]\nコーヒーが、沸いていますね…\n[long pause]\nジャムです。さかさまにしないでください。\n[long pause]\nジャムなので、さかさまにしないでいただけますか？",
 "no": 15
 },
 {
@@ -3014,27 +3020,15 @@
 "of": 2,
 "lines": [
 {
-"tts": "カードで、お願いします。",
+"tts": "ストローが、足りないようです。",
 "ja": [
-"カードで、お願{ねが}いします。"
+"ストローが、足{た}りないようです。"
 ]
 },
 {
-"tts": "コーヒーが沸いてる…",
+"tts": "ストローをつなげて、遊びましょうか？",
 "ja": [
-"コーヒーが沸{わ}いてる……"
-]
-},
-{
-"tts": "ストロー、つなげて遊ぶの？",
-"ja": [
-"ストロー、つなげて遊{あそ}ぶの？"
-]
-},
-{
-"tts": "ストローが足りないみたい…",
-"ja": [
-"ストローが足{た}りないみたい……"
+"ストローをつなげて、遊{あそ}びましょうか？"
 ]
 },
 {
@@ -3056,9 +3050,9 @@
 ]
 },
 {
-"tts": "パンは、そのままでよかったのに…",
+"tts": "パンは、そのままでよかったのですが…",
 "ja": [
-"パンは、そのままでよかったのに……"
+"パンは、そのままでよかったのですが……。"
 ]
 },
 {
@@ -3071,18 +3065,6 @@
 "tts": "なのか、土曜日です。",
 "ja": [
 "七日{なのか}、土曜日{どようび}です。"
-]
-},
-{
-"tts": "なかみは、お刺身です。",
-"ja": [
-"中身{なかみ}は、お刺身{さしみ}です。"
-]
-},
-{
-"tts": "なかみは、アイスです。",
-"ja": [
-"中身{なかみ}は、アイスです。"
 ]
 },
 {
@@ -3152,6 +3134,18 @@
 ]
 },
 {
+"tts": "大丈夫です。ありがとうございます。",
+"ja": [
+"大丈夫{だいじょうぶ}です。ありがとうございます。"
+]
+},
+{
+"tts": "時間の指定は、ありません。",
+"ja": [
+"時間{じかん}の指定{してい}は、ありません。"
+]
+},
+{
 "tts": "時間は、いつでもいいです。",
 "ja": [
 "時間{じかん}は、いつでもいいです。"
@@ -3182,18 +3176,6 @@
 ]
 },
 {
-"tts": "時間は、特に大丈夫です。",
-"ja": [
-"時間{じかん}は、特{とく}に大丈夫{だいじょうぶ}です。"
-]
-},
-{
-"tts": "普通の荷物です。",
-"ja": [
-"普通{ふつう}の荷物{にもつ}です。"
-]
-},
-{
 "tts": "服です。",
 "ja": [
 "服{ふく}です。"
@@ -3212,6 +3194,18 @@
 ]
 },
 {
+"tts": "植木です。さかさまにしないでください。",
+"ja": [
+"植木{うえき}です。逆{さか}さまにしないでください。"
+]
+},
+{
+"tts": "植木なので、さかさまにしないでいただけますか？",
+"ja": [
+"植木{うえき}なので、逆{さか}さまにしないでいただけますか？"
+]
+},
+{
 "tts": "沖縄です。",
 "ja": [
 "沖縄{おきなわ}です。"
@@ -3224,9 +3218,15 @@
 ]
 },
 {
-"tts": "袋、頼んでないけど…",
+"tts": "わたしの手、そんなによごれていますか？",
 "ja": [
-"袋{ふくろ}、頼{たの}んでないけど……"
+"私{わたし}の手{て}、そんなに汚{よご}れていますか？"
+]
+},
+{
+"tts": "袋は、お願いしていませんが…",
+"ja": [
+"袋{ふくろ}は、お願{ねが}いしていませんが……。"
 ]
 },
 {
@@ -3248,7 +3248,7 @@
 ]
 }
 ],
-"text": "カードで、お願いします。\n[long pause]\nコーヒーが沸いてる…\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nストローが足りないみたい…\n[long pause]\nストローをいっぽんお願いします。\n[long pause]\nストローをにほんお願いします。\n[long pause]\nパン、温めていただけますか？\n[long pause]\nパンは、そのままでよかったのに…\n[long pause]\nパンは、そのままで結構です。\n[long pause]\nなのか、土曜日です。\n[long pause]\nなかみは、お刺身です。\n[long pause]\nなかみは、アイスです。\n[long pause]\nなかみは、服です。\n[long pause]\nなかみは、靴です。\n[long pause]\nここのか、月曜日です。\n[long pause]\nきょう、店長さんは？\n[long pause]\nようか、日曜日です。\n[long pause]\nむいか、金曜日です。\n[long pause]\nろくじからはちじです。\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名古屋です。\n[long pause]\nよじからろくじです。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間は、ろくじからはちじだと助かります。\n[long pause]\n時間は、午後にじからよじだと助かります。\n[long pause]\n時間は、夕方よじからだと助かります。\n[long pause]\n時間は、朝のうちだと助かります。\n[long pause]\n時間は、特に大丈夫です。\n[long pause]\n普通の荷物です。\n[long pause]\n服です。\n[long pause]\n札幌です。\n[long pause]\n東京です。\n[long pause]\n沖縄です。\n[long pause]\n福岡です。\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は大丈夫です。\n[long pause]\n靴です。\n[long pause]\n鮭のおにぎりは、ありますか？",
+"text": "ストローが、足りないようです。\n[long pause]\nストローをつなげて、遊びましょうか？\n[long pause]\nストローをいっぽんお願いします。\n[long pause]\nストローをにほんお願いします。\n[long pause]\nパン、温めていただけますか？\n[long pause]\nパンは、そのままでよかったのですが…\n[long pause]\nパンは、そのままで結構です。\n[long pause]\nなのか、土曜日です。\n[long pause]\nなかみは、服です。\n[long pause]\nなかみは、靴です。\n[long pause]\nここのか、月曜日です。\n[long pause]\nきょう、店長さんは？\n[long pause]\nようか、日曜日です。\n[long pause]\nむいか、金曜日です。\n[long pause]\nろくじからはちじです。\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名古屋です。\n[long pause]\nよじからろくじです。\n[long pause]\n大丈夫です。ありがとうございます。\n[long pause]\n時間の指定は、ありません。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間は、ろくじからはちじだと助かります。\n[long pause]\n時間は、午後にじからよじだと助かります。\n[long pause]\n時間は、夕方よじからだと助かります。\n[long pause]\n時間は、朝のうちだと助かります。\n[long pause]\n服です。\n[long pause]\n札幌です。\n[long pause]\n東京です。\n[long pause]\n植木です。さかさまにしないでください。\n[long pause]\n植木なので、さかさまにしないでいただけますか？\n[long pause]\n沖縄です。\n[long pause]\n福岡です。\n[long pause]\nわたしの手、そんなによごれていますか？\n[long pause]\n袋は、お願いしていませんが…\n[long pause]\n袋は大丈夫です。\n[long pause]\n靴です。\n[long pause]\n鮭のおにぎりは、ありますか？",
 "no": 16
 },
 {
@@ -3353,15 +3353,15 @@
 ]
 },
 {
-"tts": "もういいです。",
+"tts": "もういいよ…",
 "ja": [
-"もういいです。"
+"もういいよ……。"
 ]
 },
 {
-"tts": "アイスです。冷やしてください。",
+"tts": "ジャムです。さかさまにしないでください。",
 "ja": [
-"アイスです。冷{ひ}やしてください。"
+"ジャムです。逆{さか}さまにしないでください。"
 ]
 },
 {
@@ -3383,9 +3383,9 @@
 ]
 },
 {
-"tts": "なかみ？アイスだ。",
+"tts": "なかみ？ジャムだ。さかさにするなよ。",
 "ja": [
-"中身{なかみ}？アイスだ。"
+"中身{なかみ}？ジャムだ。逆{さか}さにするなよ。"
 ]
 },
 {
@@ -3429,15 +3429,9 @@
 "ja": [
 "俺{おれ}も、一曲{いっきょく}おぼえたぞ。……サビだけな。"
 ]
-},
-{
-"tts": "ようか、日曜日です。",
-"ja": [
-"八日{ようか}、日曜日{にちようび}です。"
-]
 }
 ],
-"text": "え？そっちに送っちゃったの？\n[long pause]\nあ、箸だけさんぜんで。\n[long pause]\nあ、箸だけにぜんで。\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nいつもの。\n[long pause]\nいつもの！\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nおう、ありがとな。\n[long pause]\nおう、いつもの、頼む！\n[long pause]\nおう、田中！まだ走ってるのか。\n[long pause]\nおしぼり、足りないんだけど…\n[long pause]\nおしぼりもひとつ。\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nでもな、次のひ、カラオケに誘われた。へへ。\n[long pause]\nもういいです。\n[long pause]\nアイスです。冷やしてください。\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nなのか、土曜日です。\n[long pause]\nなのかで頼む。\n[long pause]\nなかみ？アイスだ。\n[long pause]\nなかみ？服だ。\n[long pause]\nここのか、月曜日です。\n[long pause]\nここのかで頼む。\n[long pause]\nせんだいです。\n[long pause]\nせんだいな。\n[long pause]\n俺、毎日これなんだ。次は「いつもの」で頼むよ。\n[long pause]\n俺も、いっきょくおぼえたぞ。サビだけな。\n[long pause]\nようか、日曜日です。",
+"text": "え？そっちに送っちゃったの？\n[long pause]\nあ、箸だけさんぜんで。\n[long pause]\nあ、箸だけにぜんで。\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nいつもの。\n[long pause]\nいつもの！\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nおう、ありがとな。\n[long pause]\nおう、いつもの、頼む！\n[long pause]\nおう、田中！まだ走ってるのか。\n[long pause]\nおしぼり、足りないんだけど…\n[long pause]\nおしぼりもひとつ。\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nでもな、次のひ、カラオケに誘われた。へへ。\n[long pause]\nもういいよ…\n[long pause]\nジャムです。さかさまにしないでください。\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nなのか、土曜日です。\n[long pause]\nなのかで頼む。\n[long pause]\nなかみ？ジャムだ。さかさにするなよ。\n[long pause]\nなかみ？服だ。\n[long pause]\nここのか、月曜日です。\n[long pause]\nここのかで頼む。\n[long pause]\nせんだいです。\n[long pause]\nせんだいな。\n[long pause]\n俺、毎日これなんだ。次は「いつもの」で頼むよ。\n[long pause]\n俺も、いっきょくおぼえたぞ。サビだけな。",
 "no": 17
 },
 {
@@ -3445,6 +3439,12 @@
 "part": 2,
 "of": 2,
 "lines": [
+{
+"tts": "ようか、日曜日です。",
+"ja": [
+"八日{ようか}、日曜日{にちようび}です。"
+]
+},
 {
 "tts": "ようかの、ろくじからはちじ。",
 "ja": [
@@ -3530,12 +3530,6 @@
 ]
 },
 {
-"tts": "普通の荷物です。",
-"ja": [
-"普通{ふつう}の荷物{にもつ}です。"
-]
-},
-{
 "tts": "月曜日で頼む。",
 "ja": [
 "月曜日{げつようび}で頼{たの}む。"
@@ -3614,13 +3608,13 @@
 ]
 },
 {
-"tts": "高校の野球部から、変わらないな。",
+"tts": "高校の野球部の頃から、変わらないな。",
 "ja": [
-"高校{こうこう}の野球部{やきゅうぶ}から、変{か}わらないな。"
+"高校{こうこう}の野球部{やきゅうぶ}の頃{ころ}から、変{か}わらないな。"
 ]
 }
 ],
-"text": "ようかの、ろくじからはちじ。\n[long pause]\nむいか、金曜日です。\n[long pause]\nむいかで頼む。\n[long pause]\nろくじからはちじです。\n[long pause]\n午前中です。\n[long pause]\n唐揚げ、温めて。\n[long pause]\n土曜日で頼む。\n[long pause]\n夜勤のまえは、ここの唐揚げって決めてるんだ。\n[long pause]\n大阪です。\n[long pause]\n大阪な。\n[long pause]\n娘がな、韓国の歌ばかり聞いてるんだ。\n[long pause]\n娘のまえで歌ったら、逃げられた。\n[long pause]\nあしたの、午前中。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n普通の荷物です。\n[long pause]\n月曜日で頼む。\n[long pause]\n服です。\n[long pause]\n札幌です。\n[long pause]\n札幌な。\n[long pause]\n福岡です。\n[long pause]\n福岡な。\n[long pause]\n箸はいちぜんな。\n[long pause]\n箸はにぜんな。\n[long pause]\n缶、熱っ！\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は、両手でかかえて帰るのか…\n[long pause]\n袋もくれ。\n[long pause]\n覚えててくれたのか。うれしいな。\n[long pause]\n高校の野球部から、変わらないな。",
+"text": "ようか、日曜日です。\n[long pause]\nようかの、ろくじからはちじ。\n[long pause]\nむいか、金曜日です。\n[long pause]\nむいかで頼む。\n[long pause]\nろくじからはちじです。\n[long pause]\n午前中です。\n[long pause]\n唐揚げ、温めて。\n[long pause]\n土曜日で頼む。\n[long pause]\n夜勤のまえは、ここの唐揚げって決めてるんだ。\n[long pause]\n大阪です。\n[long pause]\n大阪な。\n[long pause]\n娘がな、韓国の歌ばかり聞いてるんだ。\n[long pause]\n娘のまえで歌ったら、逃げられた。\n[long pause]\nあしたの、午前中。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n月曜日で頼む。\n[long pause]\n服です。\n[long pause]\n札幌です。\n[long pause]\n札幌な。\n[long pause]\n福岡です。\n[long pause]\n福岡な。\n[long pause]\n箸はいちぜんな。\n[long pause]\n箸はにぜんな。\n[long pause]\n缶、熱っ！\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は、両手でかかえて帰るのか…\n[long pause]\n袋もくれ。\n[long pause]\n覚えててくれたのか。うれしいな。\n[long pause]\n高校の野球部の頃から、変わらないな。",
 "no": 18
 },
 {
@@ -3662,18 +3656,6 @@
 "tts": "うち、そんなにだいかぞくに見える？",
 "ja": [
 "うち、そんなに大家族{だいかぞく}に見{み}える？"
-]
-},
-{
-"tts": "お刺身がはいってるのよ。",
-"ja": [
-"お刺身{さしみ}が入{はい}ってるのよ。"
-]
-},
-{
-"tts": "お刺身です。冷やしてください。",
-"ja": [
-"お刺身{さしみ}です。冷{ひ}やしてください。"
 ]
 },
 {
@@ -3755,9 +3737,9 @@
 ]
 },
 {
-"tts": "まあ、助かったわ。お釣りの飴、どうぞ。",
+"tts": "まあ、助かったわ。お礼に、飴をどうぞ。",
 "ja": [
-"まあ、助{たす}かったわ。……お釣{つ}りの飴{あめ}、どうぞ。"
+"まあ、助{たす}かったわ。……お礼{れい}に、飴{あめ}をどうぞ。"
 ]
 },
 {
@@ -3779,9 +3761,9 @@
 ]
 },
 {
-"tts": "もういいです。",
+"tts": "もういいです…",
 "ja": [
-"もういいです。"
+"もういいです……。"
 ]
 },
 {
@@ -3839,27 +3821,6 @@
 ]
 },
 {
-"tts": "チーズケーキがはいってるのよ。",
-"ja": [
-"チーズケーキが入{はい}ってるのよ。"
-]
-},
-{
-"tts": "チーズケーキです。冷やしてください。",
-"ja": [
-"チーズケーキです。冷{ひ}やしてください。"
-]
-}
-],
-"text": "え？そっちに送っちゃったの？\n[long pause]\nまさかね。もうごじゅうねんもまえだもの。\n[long pause]\nあなた、新しいひと？がんばってるわねえ。\n[long pause]\nあら、ちょっと違うみたい。\n[long pause]\nいいの、いいの。走るとしじゃないもの。\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nお刺身がはいってるのよ。\n[long pause]\nお刺身です。冷やしてください。\n[long pause]\nお箸はね、うちにあるの。\n[long pause]\nこれはせんだいの孫に送りたいの。\n[long pause]\nこれは名古屋の孫に送りたいの。\n[long pause]\nこれは大阪の孫に送りたいの。\n[long pause]\nこれは沖縄の孫に送りたいの。\n[long pause]\nこれは福岡の孫に送りたいの。\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nごめんなさいね。こぜにが、よく見えないの。\n[long pause]\nそうよね、ごめんなさい。まさかね、もうごじゅうねんもまえだもの。\n[long pause]\nそれから、袋もお願いね。\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nふふ、頼もしいわ。約束よ。\n[long pause]\nまあ、ご丁寧に。\n[long pause]\nまあ、助かったわ。お釣りの飴、どうぞ。\n[long pause]\nまあ、日曜日…美容院、いかなくちゃ。\n[long pause]\nまた、間に合わなかった。\n[long pause]\nみかんが、焼きみかんに…\n[long pause]\nもういいです。\n[long pause]\nやっぱり…！あ、でも、内緒にしておくわね。\n[long pause]\nアイスが、スープになってる…\n[long pause]\nガラスの花瓶がはいってるのよ。\n[long pause]\nガラスの花瓶です。割れやすいんです。\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nスプーンが足りない、飲むしかないか…\n[long pause]\nスプーンをひとつ、いただけるかしら。\n[long pause]\nスプーンをみっつ、いただけるかしら。\n[long pause]\nスプーンをふたつ、いただけるかしら。\n[long pause]\nチーズケーキがはいってるのよ。\n[long pause]\nチーズケーキです。冷やしてください。",
-"no": 19
-},
-{
-"who": "suzuki",
-"part": 2,
-"of": 2,
-"lines": [
-{
 "tts": "ワイングラスがはいってるのよ。",
 "ja": [
 "ワイングラスが入{はい}ってるのよ。"
@@ -3882,7 +3843,16 @@
 "ja": [
 "三百八十円{さんびゃくはちじゅうえん}、取{と}ってくださる？"
 ]
+}
+],
+"text": "え？そっちに送っちゃったの？\n[long pause]\nまさかね。もうごじゅうねんもまえだもの。\n[long pause]\nあなた、新しいひと？がんばってるわねえ。\n[long pause]\nあら、ちょっと違うみたい。\n[long pause]\nいいの、いいの。走るとしじゃないもの。\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nお箸はね、うちにあるの。\n[long pause]\nこれはせんだいの孫に送りたいの。\n[long pause]\nこれは名古屋の孫に送りたいの。\n[long pause]\nこれは大阪の孫に送りたいの。\n[long pause]\nこれは沖縄の孫に送りたいの。\n[long pause]\nこれは福岡の孫に送りたいの。\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nごめんなさいね。こぜにが、よく見えないの。\n[long pause]\nそうよね、ごめんなさい。まさかね、もうごじゅうねんもまえだもの。\n[long pause]\nそれから、袋もお願いね。\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nふふ、頼もしいわ。約束よ。\n[long pause]\nまあ、ご丁寧に。\n[long pause]\nまあ、助かったわ。お礼に、飴をどうぞ。\n[long pause]\nまあ、日曜日…美容院、いかなくちゃ。\n[long pause]\nまた、間に合わなかった。\n[long pause]\nみかんが、焼きみかんに…\n[long pause]\nもういいです…\n[long pause]\nやっぱり…！あ、でも、内緒にしておくわね。\n[long pause]\nアイスが、スープになってる…\n[long pause]\nガラスの花瓶がはいってるのよ。\n[long pause]\nガラスの花瓶です。割れやすいんです。\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nスプーンが足りない、飲むしかないか…\n[long pause]\nスプーンをひとつ、いただけるかしら。\n[long pause]\nスプーンをみっつ、いただけるかしら。\n[long pause]\nスプーンをふたつ、いただけるかしら。\n[long pause]\nワイングラスがはいってるのよ。\n[long pause]\nワイングラスです。割れやすいんです。\n[long pause]\nなのか、土曜日です。\n[long pause]\nさんびゃくはちじゅうえん、取ってくださる？",
+"no": 19
 },
+{
+"who": "suzuki",
+"part": 2,
+"of": 2,
+"lines": [
 {
 "tts": "ここのか、月曜日です。",
 "ja": [
@@ -4016,9 +3986,9 @@
 ]
 },
 {
-"tts": "あさってにつくと、うれしいわねえ。",
+"tts": "あさってつくと、うれしいわねえ。",
 "ja": [
-"明後日{あさって}に着{つ}くと、うれしいわねえ。"
+"明後日{あさって}着{つ}くと、うれしいわねえ。"
 ]
 },
 {
@@ -4046,15 +4016,39 @@
 ]
 },
 {
-"tts": "普通の荷物です。",
-"ja": [
-"普通{ふつう}の荷物{にもつ}です。"
-]
-},
-{
 "tts": "月曜日につくと、うれしいわねえ。",
 "ja": [
 "月曜日{げつようび}に着{つ}くと、うれしいわねえ。"
+]
+},
+{
+"tts": "服です。",
+"ja": [
+"服{ふく}です。"
+]
+},
+{
+"tts": "梅干しがはいってるのよ。さかさまにしないでね。",
+"ja": [
+"梅干{うめぼ}しが入{はい}ってるのよ。逆{さか}さまにしないでね。"
+]
+},
+{
+"tts": "梅干しです。さかさまにしないでください。",
+"ja": [
+"梅干{うめぼ}しです。逆{さか}さまにしないでください。"
+]
+},
+{
+"tts": "植木がはいってるのよ。さかさまにしないでね。",
+"ja": [
+"植木{うえき}が入{はい}ってるのよ。逆{さか}さまにしないでね。"
+]
+},
+{
+"tts": "植木です。さかさまにしないでください。",
+"ja": [
+"植木{うえき}です。逆{さか}さまにしないでください。"
 ]
 },
 {
@@ -4082,7 +4076,7 @@
 ]
 }
 ],
-"text": "ワイングラスがはいってるのよ。\n[long pause]\nワイングラスです。割れやすいんです。\n[long pause]\nなのか、土曜日です。\n[long pause]\nさんびゃくはちじゅうえん、取ってくださる？\n[long pause]\nここのか、月曜日です。\n[long pause]\nここのかにつくと、うれしいわねえ。\n[long pause]\n今、木村くんの声がしたの。\n[long pause]\n今でていったひと、木村くん？\n[long pause]\nきょうはね、孫が来るのよ。\n[long pause]\nせんだいです。\n[long pause]\nようか、日曜日です。\n[long pause]\nようかにつくと、うれしいわねえ。\n[long pause]\nはっぴゃくななじゅうえん、取ってくださる？\n[long pause]\nむいか、金曜日です。\n[long pause]\nむいかにつくと、うれしいわねえ。\n[long pause]\nろくじからはちじです。\n[long pause]\nろっぴゃくよんじゅうえん、取ってくださる？\n[long pause]\n午前中です。\n[long pause]\n名古屋です。\n[long pause]\nよじからろくじです。\n[long pause]\nそとはすっかり寒くなったわねえ。\n[long pause]\n大阪です。\n[long pause]\n娘はせんだいにいるんだけどね。\n[long pause]\n娘は大阪にいるんだけどね。\n[long pause]\n娘は東京にいるんだけどね。\n[long pause]\n日曜日につくと、うれしいわねえ。\n[long pause]\nあさってにつくと、うれしいわねえ。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間はね、ろくじからはちじ。\n[long pause]\n時間はね、夕方よじから。\n[long pause]\n時間はね、朝のうち。\n[long pause]\n普通の荷物です。\n[long pause]\n月曜日につくと、うれしいわねえ。\n[long pause]\n沖縄です。\n[long pause]\n福岡です。\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は、両手でかかえて帰るのか…",
+"text": "ここのか、月曜日です。\n[long pause]\nここのかにつくと、うれしいわねえ。\n[long pause]\n今、木村くんの声がしたの。\n[long pause]\n今でていったひと、木村くん？\n[long pause]\nきょうはね、孫が来るのよ。\n[long pause]\nせんだいです。\n[long pause]\nようか、日曜日です。\n[long pause]\nようかにつくと、うれしいわねえ。\n[long pause]\nはっぴゃくななじゅうえん、取ってくださる？\n[long pause]\nむいか、金曜日です。\n[long pause]\nむいかにつくと、うれしいわねえ。\n[long pause]\nろくじからはちじです。\n[long pause]\nろっぴゃくよんじゅうえん、取ってくださる？\n[long pause]\n午前中です。\n[long pause]\n名古屋です。\n[long pause]\nよじからろくじです。\n[long pause]\nそとはすっかり寒くなったわねえ。\n[long pause]\n大阪です。\n[long pause]\n娘はせんだいにいるんだけどね。\n[long pause]\n娘は大阪にいるんだけどね。\n[long pause]\n娘は東京にいるんだけどね。\n[long pause]\n日曜日につくと、うれしいわねえ。\n[long pause]\nあさってつくと、うれしいわねえ。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n時間はね、ろくじからはちじ。\n[long pause]\n時間はね、夕方よじから。\n[long pause]\n時間はね、朝のうち。\n[long pause]\n月曜日につくと、うれしいわねえ。\n[long pause]\n服です。\n[long pause]\n梅干しがはいってるのよ。さかさまにしないでね。\n[long pause]\n梅干しです。さかさまにしないでください。\n[long pause]\n植木がはいってるのよ。さかさまにしないでね。\n[long pause]\n植木です。さかさまにしないでください。\n[long pause]\n沖縄です。\n[long pause]\n福岡です。\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は、両手でかかえて帰るのか…",
 "no": 20
 },
 {
@@ -4223,12 +4217,6 @@
 ]
 },
 {
-"tts": "お刺身です。冷やしてください。",
-"ja": [
-"お刺身{さしみ}です。冷{ひ}やしてください。"
-]
-},
-{
 "tts": "おゆ、はいってないけど…",
 "ja": [
 "お湯{ゆ}、入{はい}ってないけど……"
@@ -4299,9 +4287,15 @@
 "ja": [
 "これ、福岡{ふくおか}！ホテルに、おねがいします！"
 ]
+},
+{
+"tts": "こんなにスプーン、曲げる練習でもするの？",
+"ja": [
+"こんなにスプーン、曲{ま}げる練習{れんしゅう}でもするの？"
+]
 }
 ],
-"text": "ライン？はい、友だちになりましょう！\n[long pause]\nえ？そっちに送っちゃったの？\n[long pause]\nだいじょうぶ！ありがとう！\n[long pause]\nあ、あそこ！ありがとう！\n[long pause]\nあ、ちがう！スプーン！ひとつ！\n[long pause]\nあ、ちがう！スプーン！ふたつ！\n[long pause]\nあついよ…？きょうは、さむいです。\n[long pause]\nいっしょに、たべます！\n[long pause]\nいりま、すか？うーん。\n[long pause]\nいる？だれが、いる？\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nえ、わたし？わたしは、さむくないです！\n[long pause]\nえっと、はし、ください！\n[long pause]\nえっと、みっかご！\n[long pause]\nえっと、あさって！\n[long pause]\nえっと、月曜日！\n[long pause]\nおあつく、お肉、あつい？\n[long pause]\nおいしそう！たべます！\n[long pause]\nおかいけい、おねがいします！\n[long pause]\nおき、おきなわ？いきたい！\n[long pause]\nおにぎり、どこですか？\n[long pause]\nおねがいします！\n[long pause]\nお刺身です。冷やしてください。\n[long pause]\nおゆ、はいってないけど…\n[long pause]\nおゆをいれて、さんぷん待つ！\n[long pause]\nお皿です。割れやすいんです。\n[long pause]\nきれい？ありがとう！\n[long pause]\nけしき？ふじさん？\n[long pause]\nげんき？はい、げんきです！\n[long pause]\nこちら？どちら？\n[long pause]\nこれ、たべたいです！\n[long pause]\nこれ、せんだい！ホテルに、おねがいします！\n[long pause]\nこれ、名古屋！ホテルに、おねがいします！\n[long pause]\nこれ、東京！ホテルに、おねがいします！\n[long pause]\nこれ、福岡！ホテルに、おねがいします！",
+"text": "ライン？はい、友だちになりましょう！\n[long pause]\nえ？そっちに送っちゃったの？\n[long pause]\nだいじょうぶ！ありがとう！\n[long pause]\nあ、あそこ！ありがとう！\n[long pause]\nあ、ちがう！スプーン！ひとつ！\n[long pause]\nあ、ちがう！スプーン！ふたつ！\n[long pause]\nあついよ…？きょうは、さむいです。\n[long pause]\nいっしょに、たべます！\n[long pause]\nいりま、すか？うーん。\n[long pause]\nいる？だれが、いる？\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nえ、わたし？わたしは、さむくないです！\n[long pause]\nえっと、はし、ください！\n[long pause]\nえっと、みっかご！\n[long pause]\nえっと、あさって！\n[long pause]\nえっと、月曜日！\n[long pause]\nおあつく、お肉、あつい？\n[long pause]\nおいしそう！たべます！\n[long pause]\nおかいけい、おねがいします！\n[long pause]\nおき、おきなわ？いきたい！\n[long pause]\nおにぎり、どこですか？\n[long pause]\nおねがいします！\n[long pause]\nおゆ、はいってないけど…\n[long pause]\nおゆをいれて、さんぷん待つ！\n[long pause]\nお皿です。割れやすいんです。\n[long pause]\nきれい？ありがとう！\n[long pause]\nけしき？ふじさん？\n[long pause]\nげんき？はい、げんきです！\n[long pause]\nこちら？どちら？\n[long pause]\nこれ、たべたいです！\n[long pause]\nこれ、せんだい！ホテルに、おねがいします！\n[long pause]\nこれ、名古屋！ホテルに、おねがいします！\n[long pause]\nこれ、東京！ホテルに、おねがいします！\n[long pause]\nこれ、福岡！ホテルに、おねがいします！\n[long pause]\nこんなにスプーン、曲げる練習でもするの？",
 "no": 21
 },
 {
@@ -4309,12 +4303,6 @@
 "part": 2,
 "of": 3,
 "lines": [
-{
-"tts": "こんなにスプーン、曲げる練習でもするの？",
-"ja": [
-"こんなにスプーン、曲{ま}げる練習{れんしゅう}でもするの？"
-]
-},
 {
 "tts": "ざんねん！あした、来ます！",
 "ja": [
@@ -4400,21 +4388,21 @@
 ]
 },
 {
-"tts": "なか、お刺身！",
-"ja": [
-"なか、お刺身{さしみ}！"
-]
-},
-{
 "tts": "なか、お皿！",
 "ja": [
 "なか、お皿{さら}！"
 ]
 },
 {
-"tts": "なか、アイス！",
+"tts": "なか、ジャム！さかさま、だめ！",
 "ja": [
-"なか、アイス！"
+"なか、ジャム！さかさま、だめ！"
+]
+},
+{
+"tts": "なか、植木！さかさま、だめ！",
+"ja": [
+"なか、植木{うえき}！さかさま、だめ！"
 ]
 },
 {
@@ -4432,7 +4420,6 @@
 {
 "tts": "ならんで？らんらんらん。",
 "ja": [
-"ならんで？ らんらんらん",
 "ならんで？ らんらんらん♪"
 ]
 },
@@ -4503,9 +4490,9 @@
 ]
 },
 {
-"tts": "もういいです。",
+"tts": "もういいです…",
 "ja": [
-"もういいです。"
+"もういいです……。"
 ]
 },
 {
@@ -4519,9 +4506,15 @@
 "ja": [
 "よろしく！ こちらこそ！"
 ]
+},
+{
+"tts": "わあ、ありがとう！",
+"ja": [
+"わあ、ありがとう！"
+]
 }
 ],
-"text": "こんなにスプーン、曲げる練習でもするの？\n[long pause]\nざんねん！あした、来ます！\n[long pause]\nしなもの、くだもの？りんご、ほしいです！\n[long pause]\nじかん、午後にじからよじ！\n[long pause]\nじかん、夕方よじから！\n[long pause]\nじかん、朝のうち！\n[long pause]\nすみません、トイレ…！\n[long pause]\nせん？せんぼんも、いりません！\n[long pause]\nそれ！それです！\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nだめ…？わたし、だめ？\n[long pause]\nちゃった？お茶？\n[long pause]\nちゅうか？ラーメン、すきです！\n[long pause]\nつき？おつきさま？\n[long pause]\nて？わたしの手、きれいです！\n[long pause]\nなか、お刺身！\n[long pause]\nなか、お皿！\n[long pause]\nなか、アイス！\n[long pause]\nながーい。もっと、みじかく！\n[long pause]\nならび、ナビ？スマホ、あります！\n[long pause]\nならんで？らんらんらん。\n[long pause]\nなんにん？にんじん？\n[long pause]\nはい！あつあつ、おねがいします！\n[long pause]\nはーい、ならびます！\n[long pause]\nひだりて？この手？\n[long pause]\nひとつ、ください！\n[long pause]\nふくろ、いらない！\n[long pause]\nふたつ、おねがい！\n[long pause]\nふーふー、します！\n[long pause]\nまた、あとで…\n[long pause]\nまるくて、オレンジ色！くだもの！\n[long pause]\nむりょう？やったー！\n[long pause]\nもういいです。\n[long pause]\nもうしわ、け？まほうの言葉？\n[long pause]\nよろしく！こちらこそ！",
+"text": "ざんねん！あした、来ます！\n[long pause]\nしなもの、くだもの？りんご、ほしいです！\n[long pause]\nじかん、午後にじからよじ！\n[long pause]\nじかん、夕方よじから！\n[long pause]\nじかん、朝のうち！\n[long pause]\nすみません、トイレ…！\n[long pause]\nせん？せんぼんも、いりません！\n[long pause]\nそれ！それです！\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nだめ…？わたし、だめ？\n[long pause]\nちゃった？お茶？\n[long pause]\nちゅうか？ラーメン、すきです！\n[long pause]\nつき？おつきさま？\n[long pause]\nて？わたしの手、きれいです！\n[long pause]\nなか、お皿！\n[long pause]\nなか、ジャム！さかさま、だめ！\n[long pause]\nなか、植木！さかさま、だめ！\n[long pause]\nながーい。もっと、みじかく！\n[long pause]\nならび、ナビ？スマホ、あります！\n[long pause]\nならんで？らんらんらん。\n[long pause]\nなんにん？にんじん？\n[long pause]\nはい！あつあつ、おねがいします！\n[long pause]\nはーい、ならびます！\n[long pause]\nひだりて？この手？\n[long pause]\nひとつ、ください！\n[long pause]\nふくろ、いらない！\n[long pause]\nふたつ、おねがい！\n[long pause]\nふーふー、します！\n[long pause]\nまた、あとで…\n[long pause]\nまるくて、オレンジ色！くだもの！\n[long pause]\nむりょう？やったー！\n[long pause]\nもういいです…\n[long pause]\nもうしわ、け？まほうの言葉？\n[long pause]\nよろしく！こちらこそ！\n[long pause]\nわあ、ありがとう！",
 "no": 22
 },
 {
@@ -4529,12 +4522,6 @@
 "part": 3,
 "of": 3,
 "lines": [
-{
-"tts": "わあ、ありがとう！",
-"ja": [
-"わあ、ありがとう！"
-]
-},
 {
 "tts": "わり、さんすう？",
 "ja": [
@@ -4560,12 +4547,6 @@
 ]
 },
 {
-"tts": "アイスです。冷やしてください。",
-"ja": [
-"アイスです。冷{ひ}やしてください。"
-]
-},
-{
 "tts": "オッケー！お金、あります！",
 "ja": [
 "オッケー！ お金{かね}、あります！"
@@ -4575,6 +4556,12 @@
 "tts": "カード！はい、どうぞ！",
 "ja": [
 "カード！ はい、どうぞ！"
+]
+},
+{
+"tts": "ジャムです。さかさまにしないでください。",
+"ja": [
+"ジャムです。逆{さか}さまにしないでください。"
 ]
 },
 {
@@ -4680,15 +4667,21 @@
 ]
 },
 {
-"tts": "普通の荷物です。",
+"tts": "服です。",
 "ja": [
-"普通{ふつう}の荷物{にもつ}です。"
+"服{ふく}です。"
 ]
 },
 {
 "tts": "東京です。",
 "ja": [
 "東京{とうきょう}です。"
+]
+},
+{
+"tts": "植木です。さかさまにしないでください。",
+"ja": [
+"植木{うえき}です。逆{さか}さまにしないでください。"
 ]
 },
 {
@@ -4728,7 +4721,7 @@
 ]
 }
 ],
-"text": "わあ、ありがとう！\n[long pause]\nわり、さんすう？\n[long pause]\nん…？\n[long pause]\nアイス、あたためない！だいじょうぶ！\n[long pause]\nアイスが、スープになってる…\n[long pause]\nアイスです。冷やしてください。\n[long pause]\nオッケー！お金、あります！\n[long pause]\nカード！はい、どうぞ！\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nスプーンが足りない、飲むしかないか…\n[long pause]\nチン…？だれですか？\n[long pause]\nビニール？レコードは、かいません！\n[long pause]\nレジ…？レシート？\n[long pause]\nレジは、どこですか？\n[long pause]\nなのか、土曜日です。\n[long pause]\nここのか、月曜日です。\n[long pause]\nせんだいです。\n[long pause]\nようか、日曜日です。\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名前、おぼえました！ありがとう！\n[long pause]\n名前、わからない…でも、ほしい！\n[long pause]\n名古屋です。\n[long pause]\nよじからろくじです。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n普通の荷物です。\n[long pause]\n東京です。\n[long pause]\n牛さんの、白い飲み物！\n[long pause]\n白くて、つめたくて、あまい！\n[long pause]\n福岡です。\n[long pause]\n緑色の飲み物！日本の味！\n[long pause]\n袋、頼んでないけど…\n[long pause]\n黒くて、にがい飲み物！",
+"text": "わり、さんすう？\n[long pause]\nん…？\n[long pause]\nアイス、あたためない！だいじょうぶ！\n[long pause]\nアイスが、スープになってる…\n[long pause]\nオッケー！お金、あります！\n[long pause]\nカード！はい、どうぞ！\n[long pause]\nジャムです。さかさまにしないでください。\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\nスプーンが足りない、飲むしかないか…\n[long pause]\nチン…？だれですか？\n[long pause]\nビニール？レコードは、かいません！\n[long pause]\nレジ…？レシート？\n[long pause]\nレジは、どこですか？\n[long pause]\nなのか、土曜日です。\n[long pause]\nここのか、月曜日です。\n[long pause]\nせんだいです。\n[long pause]\nようか、日曜日です。\n[long pause]\n午前中です。\n[long pause]\n午後にじからよじです。\n[long pause]\n名前、おぼえました！ありがとう！\n[long pause]\n名前、わからない…でも、ほしい！\n[long pause]\n名古屋です。\n[long pause]\nよじからろくじです。\n[long pause]\n時間は、いつでもいいです。\n[long pause]\n服です。\n[long pause]\n東京です。\n[long pause]\n植木です。さかさまにしないでください。\n[long pause]\n牛さんの、白い飲み物！\n[long pause]\n白くて、つめたくて、あまい！\n[long pause]\n福岡です。\n[long pause]\n緑色の飲み物！日本の味！\n[long pause]\n袋、頼んでないけど…\n[long pause]\n黒くて、にがい飲み物！",
 "no": 23
 },
 {
@@ -4773,15 +4766,33 @@
 ]
 },
 {
+"tts": "こんなに、食えん。",
+"ja": [
+"……こんなに、食{く}えん。"
+]
+},
+{
 "tts": "そうか。",
 "ja": [
 "……そうか。"
 ]
 },
 {
+"tts": "つなげろってか。",
+"ja": [
+"……つなげろってか。"
+]
+},
+{
 "tts": "ふん。",
 "ja": [
 "……ふん。"
+]
+},
+{
+"tts": "もういい。",
+"ja": [
+"……もういい。"
 ]
 },
 {
@@ -4809,6 +4820,18 @@
 ]
 },
 {
+"tts": "俺の手、きたないか。",
+"ja": [
+"……俺{おれ}の手{て}、汚{きたな}いか。"
+]
+},
+{
+"tts": "冷たい。",
+"ja": [
+"……冷{つめ}たい。"
+]
+},
+{
 "tts": "割れ物。",
 "ja": [
 "……割{わ}れ物{もの}。"
@@ -4818,6 +4841,12 @@
 "tts": "午前中。",
 "ja": [
 "……午前中{ごぜんちゅう}。"
+]
+},
+{
+"tts": "かかえて帰れってか。",
+"ja": [
+"……抱{かか}えて帰{かえ}れってか。"
 ]
 },
 {
@@ -4839,6 +4868,12 @@
 ]
 },
 {
+"tts": "曲げろってか。",
+"ja": [
+"……曲{ま}げろってか。"
+]
+},
+{
 "tts": "温め。",
 "ja": [
 "……温{あたた}め。"
@@ -4848,6 +4883,12 @@
 "tts": "ゆのみだ。割れる。",
 "ja": [
 "……湯{ゆ}のみだ。割{わ}れる。"
+]
+},
+{
+"tts": "熱い。",
+"ja": [
+"……熱{あつ}い。"
 ]
 },
 {
@@ -4881,9 +4922,21 @@
 ]
 },
 {
+"tts": "箸が、足りん。",
+"ja": [
+"……箸{はし}が、足{た}りん。"
+]
+},
+{
 "tts": "袋。",
 "ja": [
 "……袋{ふくろ}。"
+]
+},
+{
+"tts": "袋は、いらん。",
+"ja": [
+"……袋{ふくろ}は、いらん。"
 ]
 },
 {
@@ -4909,69 +4962,9 @@
 "ja": [
 "「俺{おれ}も会{あ}いたい」って。……来{き}たんだ。孫{まご}が。"
 ]
-},
-{
-"tts": "あれ、冷たいままだ…",
-"ja": [
-"あれ、冷{つめ}たいままだ……"
-]
-},
-{
-"tts": "うち、そんなにだいかぞくに見える？",
-"ja": [
-"うち、そんなに大家族{だいかぞく}に見{み}える？"
-]
-},
-{
-"tts": "お箸が足りない、手で食べるの？",
-"ja": [
-"お箸{はし}が足{た}りない……手{て}で食{た}べるの？"
-]
-},
-{
-"tts": "こんなにスプーン、曲げる練習でもするの？",
-"ja": [
-"こんなにスプーン、曲{ま}げる練習{れんしゅう}でもするの？"
-]
-},
-{
-"tts": "そんなに手、よごれてるかな…",
-"ja": [
-"そんなに手{て}、汚{よご}れてるかな……"
-]
-},
-{
-"tts": "もういいです。",
-"ja": [
-"もういいです。"
-]
-},
-{
-"tts": "ストロー、つなげて遊ぶの？",
-"ja": [
-"ストロー、つなげて遊{あそ}ぶの？"
-]
-},
-{
-"tts": "缶、熱っ！",
-"ja": [
-"缶{かん}、熱{あつ}っ！"
-]
-},
-{
-"tts": "袋、頼んでないけど…",
-"ja": [
-"袋{ふくろ}、頼{たの}んでないけど……"
-]
-},
-{
-"tts": "袋は、両手でかかえて帰るのか…",
-"ja": [
-"袋{ふくろ}は……両手{りょうて}で抱{かか}えて帰{かえ}るのか……"
-]
 }
 ],
-"text": "あいつ、もうはたちだ。まあ、いい。\n[long pause]\nありがとう。\n[long pause]\nあんたの、おかげだ。\n[long pause]\nいい店だな。ここは。\n[long pause]\nうん。\n[long pause]\nこれ。送りたい。\n[long pause]\nそうか。\n[long pause]\nふん。\n[long pause]\nカードも、頼む。なんて書けばいい？\n[long pause]\nごねんも、待たせたからな。それがいい。\n[long pause]\n仕事ばかり、してきた。会いにいけなかった。\n[long pause]\n会いたい、か。そうだな。\n[long pause]\n割れ物。\n[long pause]\n午前中。\n[long pause]\n日曜、また来る。仕事で。\n[long pause]\n日曜の朝。孫の、誕生日だ。\n[long pause]\n日曜日。ようかだ。\n[long pause]\n温め。\n[long pause]\nゆのみだ。割れる。\n[long pause]\nめがね、忘れた。書いてくれ。\n[long pause]\nめがね、本当はある。字が、へたでな。\n[long pause]\n福岡。\n[long pause]\n箸、いちぜん。\n[long pause]\n箸、にぜん。\n[long pause]\n袋。\n[long pause]\n頼む。\n[long pause]\n「ずっと待ってたよ」って。来たんだ。孫が。\n[long pause]\n「もうはたちだよ」って、笑われた。今、そとにいる。\n[long pause]\n「俺も会いたい」って。来たんだ。孫が。\n[long pause]\nあれ、冷たいままだ…\n[long pause]\nうち、そんなにだいかぞくに見える？\n[long pause]\nお箸が足りない、手で食べるの？\n[long pause]\nこんなにスプーン、曲げる練習でもするの？\n[long pause]\nそんなに手、よごれてるかな…\n[long pause]\nもういいです。\n[long pause]\nストロー、つなげて遊ぶの？\n[long pause]\n缶、熱っ！\n[long pause]\n袋、頼んでないけど…\n[long pause]\n袋は、両手でかかえて帰るのか…",
+"text": "あいつ、もうはたちだ。まあ、いい。\n[long pause]\nありがとう。\n[long pause]\nあんたの、おかげだ。\n[long pause]\nいい店だな。ここは。\n[long pause]\nうん。\n[long pause]\nこれ。送りたい。\n[long pause]\nこんなに、食えん。\n[long pause]\nそうか。\n[long pause]\nつなげろってか。\n[long pause]\nふん。\n[long pause]\nもういい。\n[long pause]\nカードも、頼む。なんて書けばいい？\n[long pause]\nごねんも、待たせたからな。それがいい。\n[long pause]\n仕事ばかり、してきた。会いにいけなかった。\n[long pause]\n会いたい、か。そうだな。\n[long pause]\n俺の手、きたないか。\n[long pause]\n冷たい。\n[long pause]\n割れ物。\n[long pause]\n午前中。\n[long pause]\nかかえて帰れってか。\n[long pause]\n日曜、また来る。仕事で。\n[long pause]\n日曜の朝。孫の、誕生日だ。\n[long pause]\n日曜日。ようかだ。\n[long pause]\n曲げろってか。\n[long pause]\n温め。\n[long pause]\nゆのみだ。割れる。\n[long pause]\n熱い。\n[long pause]\nめがね、忘れた。書いてくれ。\n[long pause]\nめがね、本当はある。字が、へたでな。\n[long pause]\n福岡。\n[long pause]\n箸、いちぜん。\n[long pause]\n箸、にぜん。\n[long pause]\n箸が、足りん。\n[long pause]\n袋。\n[long pause]\n袋は、いらん。\n[long pause]\n頼む。\n[long pause]\n「ずっと待ってたよ」って。来たんだ。孫が。\n[long pause]\n「もうはたちだよ」って、笑われた。今、そとにいる。\n[long pause]\n「俺も会いたい」って。来たんだ。孫が。",
 "no": 24
 },
 {

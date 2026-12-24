@@ -21,7 +21,7 @@ const coins=d=>special(d,'suzuki',async()=>{const [pj,pk,sum]=pick(PRICE);let mi
  $('#pan').innerHTML=`<p class="cap2" id="et">동전을 눌러 <b>말한 만큼</b> 꺼내요.${mode==='easy'?' 지금 <b id="cs">0엔</b>':''}</p><div class="coins">${COIN.map((c,i)=>`<button data-i="${i}" class="c${c}" aria-label="${c}엔">${c}</button>`).join('')}</div><button class="cta" id="cg">${two('こちらでよろしいですか？','이만큼 맞는지 확인하기')}</button><div class="mini"><button id="re">다시 듣기</button>${mode==='easy'?'':'<button id="mean">뜻 보기</button>'}</div>`;
  const on=()=>[...document.querySelectorAll('.coins .on')].reduce((a,b)=>a+COIN[+b.dataset.i],0);document.querySelectorAll('.coins button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');tone(1700,0,.12,.05);if($('#cs'))$('#cs').textContent=on()+'엔'});$('#re').onclick=talkIt;if($('#mean'))$('#mean').onclick=()=>{$('#bub small').hidden=false};if(G)G.coin=sum;
  for(;;){await new Promise(r=>$('#cg').onclick=r);alive(d);if(on()===sum)break;miss++;SE.bad();noteAdd([L(...ask)]);await show('suzuki','hmm');$('#bub').innerHTML=bubHTML('suzuki','あら、ちょっと違{ちが}うみたい。','어머, 조금 다른 것 같아요.',true);await sayAll(d,'あら、ちょっと違{ちが}うみたい。',V);await wait(250);$('#bub').innerHTML=bubHTML('suzuki',...ask);talkIt()}
- if(G)G.coin=0;SE.ok();d.max+=2;d.got+=miss>1?0:miss?1:2;await say(d,'suzuki','まあ、助{たす}かったわ。……お釣{つ}りの飴{あめ}、どうぞ。','어머, 덕분에 살았네. …거스름돈 대신 사탕 받아요.','happy',{cap:miss?'':'한 번에 딱 맞게 꺼냈어요!'})});
+ if(G)G.coin=0;SE.ok();d.max+=2;d.got+=miss>1?0:miss?1:2;await say(d,'suzuki','まあ、助{たす}かったわ。……お礼{れい}に、飴{あめ}をどうぞ。','어머, 덕분에 살았네. …고마우니까 사탕 하나 받아요.','happy',{cap:miss?'':'한 번에 딱 맞게 꺼냈어요!'})});
 
 /* 2일차: 트럭 싣기 */
 async function truck(d){scene('19:00','트럭 도착','#1b2a5a');SE.horn();const c=(k,n)=>Array(n).fill(0).map(()=>({tag:k,img:'box',label:CITY[k][0],ko:CITY[k][1]}));

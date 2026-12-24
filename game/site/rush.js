@@ -162,9 +162,9 @@ function again(){const c=G.c;if(G.busy||!c||c.done)return;if(PAT[mode])c.pat=Mat
  if(c.usual&&c.reveal){talk([L('えっ、忘{わす}れた？','어, 잊었어?'),...c.reveal]);return}talk(c.lines,true)}
 
 function check(c){const e=[],w=c.want;
- c.hot.filter(k=>k!==w.heat).forEach(k=>e.push({k:'heat',say:OOPS.hot[k],got:`${GOOD[k][1]}${(GOOD[k][1].charCodeAt(GOOD[k][1].length-1)-44032)%28?'을':'를'} 데웠어요`,need:'안 데우기',hot:k}));
- if(w.heat&&!c.hot.includes(w.heat))e.push({k:'heat',say:OOPS.cold,got:'안 데웠어요',need:`${GOOD[w.heat][1]} 데우기`});
- for(const k of['chop','spoon','straw','oshi','bag'])if(c.give[k]!==w[k]){const f=c.give[k]<w[k];e.push({k,say:OOPS[k][f?'few':'many'],got:c.give[k]?`${KN[c.give[k]]||c.give[k]+'개'} 드렸어요`:'안 드렸어요',need:w[k]?`${TOOL[k][1]} ${KN[w[k]]}`:`${TOOL[k][1]} 필요 없음`,rule:k==='oshi'&&G.rule&&G.rule.id==='oshi'})}
+ c.hot.filter(k=>k!==w.heat).forEach(k=>e.push({k:'heat',say:oops(c.id,'hot',k),got:`${GOOD[k][1]}${(GOOD[k][1].charCodeAt(GOOD[k][1].length-1)-44032)%28?'을':'를'} 데웠어요`,need:'안 데우기',hot:k}));
+ if(w.heat&&!c.hot.includes(w.heat))e.push({k:'heat',say:oops(c.id,'cold'),got:'안 데웠어요',need:`${GOOD[w.heat][1]} 데우기`});
+ for(const k of['chop','spoon','straw','oshi','bag'])if(c.give[k]!==w[k]){const f=c.give[k]<w[k];e.push({k,say:oops(c.id,k,f?'few':'many'),got:c.give[k]?`${KN[c.give[k]]||c.give[k]+'개'} 드렸어요`:'안 드렸어요',need:w[k]?`${TOOL[k][1]} ${KN[w[k]]}`:`${TOOL[k][1]} 필요 없음`,rule:k==='oshi'&&G.rule&&G.rule.id==='oshi'})}
  return e}
 
 function give(){const c=G.c;if(G.busy||!c||c.done)return;
@@ -183,7 +183,7 @@ async function wrong(c,e){if(c.id==='yamada'&&!store.get('rush-yamada',null))sto
  if(c.bye)rows.push(`<li><b>${furi(c.bye.ja)}</b>${c.bye.ko}</li>`);
  $('#pan').innerHTML=`<div class="miss"><h3>${e.length===1?'아깝다! 하나만 달랐어요 (+30)':'앗, 다르게 들었어요'}</h3><ul>${rows.join('')}</ul></div><button class="cta" id="nx">${G.solo?'다음':G.last||G.t>=LEN?'근무 마치기':'다음 손님'}</button>`;
  $('#nx').onclick=()=>{hush();panel();out()}}
-async function leave(){const c=G.c;c.done=true;hush();G.n++;G.combo=0;$('#cb').textContent='저녁 러시';SE.bad();if(G.aim){G.aim=false;aim()}Actor.set(upset(c.id));c.said=[];const g=G;bubble(L('もういいです……。','됐어요, 그냥 갈게요…'),true);speak('もういいです。',{pitch:WHO[c.id].pitch,rate:WHO[c.id].rate,lip:1});
+async function leave(){const c=G.c;c.done=true;hush();G.n++;G.combo=0;$('#cb').textContent='저녁 러시';SE.bad();if(G.aim){G.aim=false;aim()}Actor.set(upset(c.id));c.said=[];const g=G;bubble(leaveL(c.id),true);speak(leaveL(c.id).ja,{pitch:WHO[c.id].pitch,rate:WHO[c.id].rate,lip:1});
  const src=c.usual&&c.reveal?c.reveal:c.lines;src.filter(l=>l.k&&l.k!=='*').forEach(l=>{if(!G.missed.some(m=>m.ja===l.ja))G.missed.push(l)});G.left=(G.left||0)+1;await wait(1900);if(G===g)out()}
 async function out(){const g=G;G.busy=true;G.heat=null;$('#cust').classList.add('gone');$('#goods').innerHTML='';$('#bub').innerHTML='';const r=$('.tool .run');if(r)r.style.transform='scaleX(0)';await wait(260);if(G!==g||!await interlude(g,()=>{panel();drawLine()}))return;
  if(G.t>=LEN||!G.line.length)return end();enter()}
