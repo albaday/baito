@@ -85,7 +85,8 @@ async function s3(d){scene('18:30','한가한 시간');SE.door();
 async function s4(d){scene('18:55','곧 저녁 러시','#ff8a3c',.1);
  await say(d,'tencho','そろそろ混{こ}む時間{じかん}だ。レジ、頼{たの}んだよ！','슬슬 붐빌 시간이야. 계산대 부탁해!');
  await say(d,'rin','聞{き}いて、動{うご}く。それだけ！','듣고, 움직인다. 그게 다야!','bright',{next:'러시 시작'});
- noVoice=mute();SE.door();const g=await new Promise(r=>{d.onRush=r;d.mids=MID[1]();start(null)});d.onRush=null;alive(d);const q=g.n?g.perf/g.n:0;d.rush={n:g.n,perf:g.perf,pts:g.pts,maxc:g.maxc};d.max+=10;d.got+=Math.round(q*10);
+ noVoice=mute();SE.door();const g=await new Promise(r=>{d.onRush=r;d.mids=MID[1]();start(null)});d.onRush=null;alive(d);const q=g.n?(g.perf+(g.near||0)*.5)/g.n:0; // 하나만 틀린 손님은 절반
+ d.rush={n:g.n,perf:g.perf,pts:g.pts,maxc:g.maxc};d.max+=10;d.got+=Math.round(q*10);
  scene('20:05','러시 끝','#1b2a5a',.16);
  $('#bub').innerHTML='';await say(d,'rin',q>=.8?'完璧{かんぺき}！本当{ほんとう}に初日{しょにち}？':q>=.5?'ふう、乗{の}り切{き}ったね！':'お疲{つか}れ！すごい行列{ぎょうれつ}だったね。',q>=.8?'완벽해! 진짜 첫날 맞아?':q>=.5?'휴, 잘 버텼다!':'수고했어! 줄이 엄청났지.',q>=.8?'happy':'bright',{cap:`<b>${g.n}명</b> 중 <b>${g.perf}명</b> 완벽 · 최고 <b>${g.maxc}연속</b> · ${g.pts.toLocaleString()}점`})}
 
