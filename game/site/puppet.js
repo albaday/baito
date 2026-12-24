@@ -26,7 +26,7 @@ const Puppet=(()=>{
 
  const FACES=['happy','angry','worry','hmm','stern','gentle','bright'];
  const parts=id=>['','-happy','-angry','-worry','-blink','-skin-normal','-skin-happy','-skin-angry','-skin-worry'].map(s=>id+s);
- async function load(ids){if(!ok)return;await Promise.all(ids.flatMap(parts).map(k=>new Promise(r=>{const i=new Image;i.onload=()=>r(IMGS[k]=i);i.onerror=()=>{ok=false;r()};i.src=SRC(k)})));if(ok)ids.forEach(mix)}
+ async function load(ids,soft){if(!ok)return;await Promise.all(ids.flatMap(parts).map(k=>new Promise(r=>{const i=new Image;i.onload=()=>r(IMGS[k]=i);let q=0;i.onerror=()=>{if(++q<4)return setTimeout(()=>i.src=SRC(k),700*q);if(soft)IMGS[k]=document.createElement('canvas');else ok=false;r()};i.src=SRC(k)})));if(ok)ids.forEach(mix)}
  // 기존 표정의 일부만 잘라 약한 표정을 만든다: 눈썹만 / 입만 / 눈만
  function mix(id){const g=GEO[id],[a,b,w,h]=g.face,e=g.eye,s=g.skin.happy,cut=(k,from,paint)=>{const c=document.createElement('canvas');c.width=Math.round(w*Q);c.height=Math.round(h*Q);const q=c.getContext('2d');q.scale(c.width/w,c.height/h);q.drawImage(IMGS[id+'-'+from],0,0,w,h);q.globalCompositeOperation='destination-in';paint(q);IMGS[id+'-'+k]=c},
    down=(y,f)=>q=>{const r=q.createLinearGradient(0,y-f/2,0,y+f/2);r.addColorStop(0,'#000');r.addColorStop(1,'#0000');q.fillStyle=r;q.fillRect(0,0,w,h)};

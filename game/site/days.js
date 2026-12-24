@@ -29,17 +29,19 @@ async function tell(d,q,os,note='정답은 없어요.'){alive(d);$('#pan').inner
 /* ── 하루 돌리기 ── */
 const DAYS={1:{title:'처음 듣는 손님들',sub:'듣고 챙기기',who:'rin',ev:EVAL,sc:[['출근',s1],['상품 진열',s2],['길 안내',s3],['저녁 러시',s4],['잃어버린 물건',s5],['퇴근',s6],['퇴근길 LINE',s7]]}};
 const dayRec=n=>store.get('baito2-day'+n,{})||{},wage=n=>BASE+Array.from({length:n-1},(_,i)=>store.get('baito2-raise'+(i+1),0)).reduce((a,b)=>a+b,0);
-async function runDay(n,from){if(n>LAST)return home();await voiceFor(n);const sv=from?store.get('baito2-save',null):null,D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{}};if(sv)mode=sv.mode;noVoice=mute();
- try{for(;d.i<D.sc.length;d.i++){store.set('baito2-save',{n,i:d.i,got:d.got,max:d.max,rush:d.rush,miss:d.miss,x:d.x,mode});await D.sc[d.i][1](d);alive(d)}
+async function runDay(n,from){if(n>LAST)return home();const sv=from?store.get('baito2-save',null):null;await ready(n,sv?sv.i:0);const D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{}};if(sv)mode=sv.mode;noVoice=mute();
+ try{for(;d.i<D.sc.length;d.i++){store.set('baito2-save',{n,i:d.i,got:d.got,max:d.max,rush:d.rush,miss:d.miss,x:d.x,mode});await ready(n,d.i);alive(d);await D.sc[d.i][1](d);alive(d)}
   store.set('baito2-save',null);payday(d)}catch(e){if(e!==EXIT)throw e}}
 const day1=from=>runDay(1,from);
 // 체험판은 3일차까지. 4일차를 열려면 4로 바꾼다
 const LAST=3;
+// 의견을 받을 설문 주소. 비어 있으면 단추가 나오지 않는다
+const SURVEY='';
 function payday(d){const g=grade(d),b=dayRec(d.n);b[mode]=Math.max(b[mode]||0,g.star);const first=!b.done;b.done=1;store.set('baito2-day'+d.n,b);store.set('baito2-raise'+d.n,Math.max(store.get('baito2-raise'+d.n,0),g.raise));DAY=null;G=null;const nt=DAYS[d.n].night,w=wage(d.n),mt=[...d.miss].sort((a,b)=>b.c-a.c||b.q-a.q).slice(0,3),nx=DAYS[d.n+1],go=nx&&d.n<LAST;window.__day={n:d.n,star:g.star,got:d.got,max:d.max};
  app.innerHTML=`<div class="sec"><div class="slip"><h2 class="jp">ミナトマート</h2><p>${d.n}일차 급여 명세서</p><p class="stars">${'★'.repeat(g.star)}<span>${'★'.repeat(5-g.star)}</span></p><dl><dt>${nt?'22:00~03:00 (심야 25% 더)':'17:00~22:00 (5시간)'}</dt><dd>${Math.round(w*5*(nt?1.25:1)).toLocaleString()}엔</dd>${(d.rows?d.rows():[]).map(([a,c])=>`<dt>${a}</dt><dd>${c}</dd>`).join('')}<dt>다음 근무 시급</dt><dd><b>${(w+store.get('baito2-raise'+d.n,0)).toLocaleString()}엔</b></dd></dl></div>
  <h2>${mt.length?`오늘 놓친 말${d.miss.length>3?' 3개':''}`:'놓친 말이 하나도 없어요!'}</h2>${mt.length?`<ul class="note">${mt.map((l,i)=>`<li><button data-i="${i}" aria-label="듣기">${PLAY}</button><span>${furi(l.ja)}<small>${l.ko}</small></span></li>`).join('')}</ul>${d.miss.length>3?`<p class="more">나머지 ${d.miss.length-3}개는 알바 노트에 있어요.</p>`:''}`:''}
  <div class="tmr">${facePic(nx?nx.who:'rin')}<div>${nx?`<b>${d.n+1}일차: ${nx.title}</b>${nx.tease}${go?'':'<br><strong>준비 중이에요.</strong>'}`:'<b>5일차: 린 선배의 비밀</b>비 오는 밤, 가게의 불이 모두 꺼져요.<br><strong>아직 만들지 않았어요.</strong>'}</div></div>
- ${go?'':`<p class="fin"><b>${nx?'체험판은 여기까지예요. 끝까지 함께해 줘서 고마워요!':'끝까지 함께해 줘서 고마워요!'}</b>손님 수첩에 새 메모가 적혔어요. 휴게실에서 펼쳐 보세요.</p>`}${go?`<button class="cta" id="nd">${d.n+1}일차 출근하기</button><button class="sub" id="hm">${first&&d.n===1?'휴게실이 열렸어요! 들어가기':'휴게실로 가기'}</button>`:`<button class="cta" id="hm">휴게실로 가기</button>`}</div>`;
+ ${go?'':`<p class="fin"><b>${nx?'체험판은 여기까지예요. 끝까지 함께해 줘서 고마워요!':'끝까지 함께해 줘서 고마워요!'}</b>손님 수첩에 새 메모가 적혔어요. 휴게실에서 펼쳐 보세요.</p>${SURVEY?`<a class="cta" href="${SURVEY}" target="_blank" rel="noopener">1분 설문으로 의견 남기기</a>`:''}`}${go?`<button class="cta" id="nd">${d.n+1}일차 출근하기</button><button class="sub" id="hm">${first&&d.n===1?'휴게실이 열렸어요! 들어가기':'휴게실로 가기'}</button>`:`<button class="cta" id="hm">휴게실로 가기</button>`}</div>`;
  SE.ok();app.querySelectorAll('.note button').forEach(b=>b.onclick=()=>{hush();speak(mt[+b.dataset.i].ja,{rate:.9})});$('#hm').onclick=()=>home();if($('#nd'))$('#nd').onclick=()=>{SE.door();runDay(d.n+1)};scrollTo(0,0)}
 
 /* ── 휴게실(처음 화면) ── */

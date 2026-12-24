@@ -7,4 +7,9 @@ d=open('site/day4.js').read();m=re.search(r"DAYS\[4\]=\{title:'[^']*',sub:'[^']*
 open('demo/day4.js','w').write('// 4일차는 준비 중\n'+m+',ev:[],sc:[]};\n')
 b=open('demo/book.js').read();b=re.sub(r",4:\[('[^']*'),'[^']*'\]",'',b);b=re.sub(r",4:'[^']*'",'',b);open('demo/book.js','w').write(b)
 v=__import__('hashlib').md5(b''.join(open(f'demo/{n}','rb').read() for n in sorted(__import__('os').listdir('demo')) if n.endswith(('.js','.css')))).hexdigest()[:6]
-h=open('demo/index.html').read();h=re.sub(r'(src|href)="([\w]+\.(?:js|css))"',rf'\1="\2?{v}"',h);open('demo/index.html','w').write(h);print('demo',v)
+h=open('demo/index.html').read();h=re.sub(r'(src|href)="([\w]+\.(?:js|css))"',rf'\1="\2?{v}"',h);
+# 링크 미리보기: 그림 주소는 절대 주소여야 해서 공개 주소를 여기 적는다
+U='https://sungjun05.github.io/baito/new/';T='알바 첫날: 일본 편의점에서 일하며 배우는 일본어';D='손님 말을 듣고, 챙기고, 직접 말해 보는 게임이에요. 1~3일차를 무료로 해 볼 수 있어요.'
+h=h.replace('</title>',f'''</title>
+<meta name="description" content="{D}"><meta property="og:type" content="website"><meta property="og:url" content="{U}"><meta property="og:title" content="{T}"><meta property="og:description" content="{D}"><meta property="og:image" content="{U}og.jpg?{v}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">''',1)
+open('demo/index.html','w').write(h);print('demo',v)
