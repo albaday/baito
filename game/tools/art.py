@@ -1,10 +1,11 @@
 # 새 그림(1254px, 투명 배경)을 게임 부품으로 자른다.  python3 tools/art.py <폴더> <id>
 # 폴더: normal.png [happy.png worry.png angry.png] spec.json. 없는 표정은 평소 얼굴로 채운다
 import sys,json,os,numpy as np,cv2
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from eyes import Eye
 D,ID=sys.argv[1:3];S=json.load(open(D+'/spec.json'));cx,cy,cs=S['crop'];K=627/cs;OUT=round(cs)   # crop: 왼쪽 위 x,y,한 변(원본 px)
 def load(f):
     im=cv2.imread(f,cv2.IMREAD_UNCHANGED);im=im if im.shape[2]==4 else cv2.cvtColor(im,cv2.COLOR_BGR2BGRA)
-    a=im[...,3:]/255.;im=im.astype(np.float32);im[...,:3]*=a;return im            # 곱해 둔 색으로 다뤄야 가장자리가 깨끗하다
+    n,lb,st,_=cv2.connectedComponentsWithStats((im[...,3]>70).astype(np.uint8));k=1+st[1:,4].argmax();im[...,3][cv2.dilate((lb==k).astype(np.uint8),np.ones((9,9)))==0]=0;a=im[...,3:]/255.;im=im.astype(np.float32);im[...,:3]*=a;return im            # 곱해 둔 색으로 다뤄야 가장자리가 깨끗하다
 def crop(im):
     H,W=im.shape[:2];o=np.zeros((OUT,OUT,4),np.float32);x0,y0=round(cx),round(cy);xs,ys=max(0,x0),max(0,y0);xe,ye=min(W,x0+OUT),min(H,y0+OUT);o[ys-y0:ye-y0,xs-x0:xe-x0]=im[ys:ye,xs:xe];return o
 def save(n,im,q=92):
@@ -20,37 +21,33 @@ def aligned(f):   # 표정 그림을 평소 그림에 맞춘다 (머리카락·�
     im=load(f);im=cv2.resize(im,(N.shape[1],N.shape[0]),interpolation=cv2.INTER_AREA) if im.shape!=N.shape else im;g=cv2.cvtColor(im[...,:3].astype(np.uint8),cv2.COLOR_BGR2GRAY)
     m=np.zeros_like(ref);x,y,w,h=S['face'];m[int(max(0,cy+(y-90)/K)):int(cy+(y+h+120)/K),int(cx+(x-90)/K):int(cx+(x+w+90)/K)]=255;m[int(cy+(y+25)/K):int(cy+(y+h-6)/K),int(cx+(x+14)/K):int(cx+(x+w-14)/K)]=0
     M=np.eye(2,3,dtype=np.float32);c,M=cv2.findTransformECC(ref,g,M,cv2.MOTION_AFFINE,(3,300,1e-6),m,5);print(os.path.basename(f),'맞춤',round(c,4),M.round(3).tolist());return cv2.warpAffine(im,M,(N.shape[1],N.shape[0]),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP)
-base=crop(N);save(ID,base)
+base=crop(N);save(ID,base,88)
 src={'normal':base}
-for m in('happy','worry','angry'):
-    f=f'{D}/{m}.png';src[m]=crop(aligned(f)) if os.path.exists(f) else (src['worry'] if m=='angry' and 'worry' in src and S.get('angry')=='worry' else base)
-def lids(im,key='line'):   # 뜬 눈을 피부색으로 덮고 감은 눈꺼풀 선을 같은 필체로 그린다 (spec 의 lids: 원본 px)
-    Z=4;H,W=im.shape[:2];f=lambda P:np.array([((x-cx)*Z,(y-cy)*Z) for x,y in P],np.float32);sk=np.array(S['skinc'][::-1],np.float32);ink=np.array([0x18,0x26,0x42],np.float32);o=im.copy()
-    fill=np.zeros((H*Z,W*Z),np.uint8);pen=fill.copy()
-    for e in S['lids']:
-        cv2.fillPoly(fill,[f(e['poly']).astype(np.int32)],255);p0,p1,p2=f(e[key]);T=np.linspace(0,1,60)
-        q=np.array([(1-u)**2*p0+2*u*(1-u)*p1+u*u*p2 for u in T])
-        for u,(X,Y) in zip(T,q):cv2.circle(pen,(int(X),int(Y)),int(Z*(2.7*(1-u)**.8+1.0)),255,-1)
-        d=np.sign(p0[0]-p2[0])
-        for u,ln,dy in(((.03,7,-1.5),(.12,8,3.5),(.24,6.5,5.5)) if key=='line' else ((.02,7,3),(.09,8,-.5),(.2,6.5,-4))):   # 바깥쪽 속눈썹 세 가닥
-            X,Y=q[int(u*59)];tip=np.array([X+d*ln*Z*.8,Y+dy*Z]);n=np.array([-(tip-[X,Y])[1],(tip-[X,Y])[0]]);n=n/np.linalg.norm(n)*Z*1.3;cv2.fillPoly(pen,[np.array([[X,Y]+n,tip,[X,Y]-n]).astype(np.int32)],255)
-    fill=cv2.resize(cv2.GaussianBlur(fill,(0,0),2.5),(W,H),interpolation=cv2.INTER_AREA)[...,None]/255.;pen=cv2.resize(pen,(W,H),interpolation=cv2.INTER_AREA)[...,None]/255.
-    o[...,:3]=o[...,:3]*(1-fill)+sk*fill;o[...,:3]=o[...,:3]*(1-pen)+ink*pen;return o
+def over(o):   # 안경테처럼 눈 위에 얹힌 것은 원래 그림을 다시 덮는다
+    for x0,y0,x1,y1 in S.get('keep',[]):
+        a,b,c,d=[round(v) for v in(x0-cx,y0-cy,x1-cx,y1-cy)];o[b:d,a:c]=base[b:d,a:c]
+    return o
+bgr=lambda h:np.array([int(h[i:i+2],16) for i in(5,3,1)],np.float32)
 def noMouth(im,box):   # 입을 지운 피부 조각
     b=im.copy();x,y,w,h=[v/K for v in box];p=4;x0,y0,x1,y1=int(x)+p,int(y)+p,int(x+w)-p,int(y+h)-p
     u=b[...,:3].clip(0,255).astype(np.uint8);m=np.zeros(u.shape[:2],np.uint8);m[y0:y1,x0:x1]=255;q=cv2.inpaint(u[y0-20:y1+20,x0-20:x1+20],m[y0-20:y1+20,x0-20:x1+20],9,cv2.INPAINT_TELEA);b[y0-20:y1+20,x0-20:x1+20,:3]=cv2.GaussianBlur(q,(0,0),1.2)*(m[y0-20:y1+20,x0-20:x1+20,None]>0)+b[y0-20:y1+20,x0-20:x1+20,:3]*(m[y0-20:y1+20,x0-20:x1+20,None]==0);return b
-skin=lambda im,box:part(noMouth(im,box),box,4)
-PEN={'w':2,'open':.36,'ink':'#38200f','low':'#8d4d3c','inn':'#8a3d38','tng':'#dc857a','lip':5.4,'lipc':'#f6b69d','hi':1,**S.get('pen',{})};bgr=lambda h:np.array([int(h[i:i+2],16) for i in(5,3,1)],np.float32)
+skin=lambda im,box:part(noMouth(im,box),box,S.get('sf',4))
+PEN={'w':2,'open':.36,'ink':'#38200f','low':'#8d4d3c','inn':'#8a3d38','tng':'#dc857a','lip':5.4,'lipc':'#f6b69d','hi':1,**S.get('pen',{})}
 def mouth(im,L,o):   # puppet.js 의 mouth()와 같은 입을 그림에 직접 그린다
-    b=noMouth(im,S['skin']['normal']);Z=6;H0,W0=b.shape[:2];x0,y0,x1,y1,sag=L;W=x1-x0;H=W*PEN['open']*o;up=sag-H*.13;dn=sag+H*.92;th=PEN['lip']*(1-.22*o);s=Z/K;t=np.linspace(0,1,80)
-    bx,by=int(x0/K)-14,int(y0/K)-14;bw,bh=int(W/K)+28,int(40/K);X=lambda u:((x0+W*u)/K-bx)*Z;Yq=lambda u,d:((y0+(y1-y0)*u+4*u*(1-u)*d)/K-by)*Z;Yf=lambda u,d:((y0+(y1-y0)*u+np.maximum(0,4*u*(1-u))**.62*d)/K-by)*Z
+    b=noMouth(im,S['skin']['normal']);Z=6;H0,W0=b.shape[:2];x0,y0,x1,y1,sag=L;W=x1-x0;H=W*PEN['open']*o;up=sag-H*(.02 if sag<0 else .13);dn=sag+H*.92;th=PEN['lip']*(1-.22*o);s=Z/K;t=np.linspace(0,1,80)
+    bx,by=int(x0/K)-14,int(y0/K)-16;bw,bh=int(W/K)+28,int(46/K);X=lambda u:((x0+W*u)/K-bx)*Z;Yq=lambda u,d:((y0+(y1-y0)*u+4*u*(1-u)*d)/K-by)*Z;Yf=lambda u,d:((y0+(y1-y0)*u+np.maximum(0,4*u*(1-u))**.62*d)/K-by)*Z
     C=cv2.resize(b[by:by+bh,bx:bx+bw,:3],(bw*Z,bh*Z),interpolation=cv2.INTER_CUBIC);P=lambda *a:[np.stack([np.concatenate([q[0] for q in a]),np.concatenate([q[1] for q in a])],1).round().astype(np.int32)]
-    u=.11+.78*t;v=(u-.11)/.78;cv2.fillPoly(C,P((X(u),Yf(u,dn-.4)),(X(u[::-1]),(Yf(u,dn-.4)+th*4*v*(1-v)*s)[::-1])),bgr(PEN['lipc']).tolist())
+    if PEN.get('sh'):
+        sw,sy,st,sc=PEN['sh'];c=(x0+x1)/2;yy=y0+(y1-y0)/2+sy+max(0,dn-sag)*.8;px=lambda x:(x/K-bx)*Z;py=lambda y:(y/K-by)*Z;q=2*t-1;e=(1-q*q);cv2.fillPoly(C,P((px(c+sw*q),py(yy-.15*e)),(px(c+sw*q[::-1]),py(yy+st*e[::-1]))),bgr(sc).tolist())
+    if PEN.get('ul'):
+        uu=.06+.88*t;h=PEN['ul']*np.maximum(0,4*t*(1-t))**.6*(1-.3*np.exp(-((t-.5)/.09)**2));cv2.fillPoly(C,P((X(uu),Yq(uu,up)),(X(uu[::-1]),(Yq(uu,up)-h*s)[::-1])),bgr(PEN['ulc']).tolist())
+    u=.11+.78*t;v=(u-.11)/.78
+    if PEN['lipc']:cv2.fillPoly(C,P((X(u),Yf(u,dn-.4)),(X(u[::-1]),(Yf(u,dn-.4)+th*4*v*(1-v)*s)[::-1])),bgr(PEN['lipc']).tolist())
     if H>.6:
         M=np.zeros(C.shape[:2],np.uint8);cv2.fillPoly(M,P((X(t),Yq(t,up)),(X(t[::-1]),Yf(t[::-1],dn))),255);I=C.copy();I[:]=bgr(PEN['inn']);cv2.ellipse(I,(int(X(.5)),int(Yq(.5,0)+(dn+H*.1)*s)),(int(W*.3*s),int(H*.42*s)),0,0,360,bgr(PEN['tng']).tolist(),-1)
         if o>.7:I[(np.arange(I.shape[0])[:,None]<np.interp(np.arange(I.shape[1]),X(t),Yq(t,up))+H*.2*s)]=(236,243,250)
         C=np.where(M[...,None]>0,I,C);cv2.polylines(C,P((X(t),Yf(t,dn))),False,bgr(PEN['low']).tolist(),max(1,int(PEN['w']*.62*s)))
-    g=.055*max(0,1-H/2.5)
+    g=.055*PEN.get('gap',1)*max(0,1-H/2.5)
     for a,e in((0,.5-g),(.5+g,1)):
         for q in np.linspace(a,e,160):cv2.circle(C,(int(X(q)),int(Yq(q,up))),max(1,int(PEN['w']*(.27+.25*abs(2*q-1)**1.4)*s)),bgr(PEN['ink']).tolist(),-1)
     b[by:by+bh,bx:bx+bw,:3]=cv2.resize(C,(bw,bh),interpolation=cv2.INTER_AREA);return b
@@ -58,15 +55,32 @@ def brows(im,inn,out):   # 눈썹의 안쪽 끝과 바깥 끝을 위아래로 �
     H,W=im.shape[:2];X,Y=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32));D=np.zeros((H,W),np.float32)
     for (ix,iy),(ox,oy) in S['brows']:
         ix,iy,ox,oy=ix-cx,iy-cy,ox-cx,oy-cy;u=np.clip((X-ix)/(ox-ix),-.35,1.35);cyy=iy+(oy-iy)*u-3;fx=np.clip(1-np.maximum(0,np.maximum(-u,u-1))/.35,0,1);D+=(inn+(out-inn)*u.clip(0,1))*np.exp(-((Y-cyy)/13)**2/2)*fx
+    if 'browlim' in S:D*=np.clip((S['browlim']-cy-Y)/6,0,1)
     return cv2.remap(im,X,Y-D,cv2.INTER_CUBIC)
-auto=[m for m in('happy','worry','angry') if src[m] is base and 'brows' in S]
-for m in auto:src[m]={'happy':lambda:mouth(brows(lids(base,'smile'),-3,-2),S['lip']['happy'],1),'worry':lambda:mouth(brows(base,-6,4),S['lip']['worry'],.3),'angry':lambda:mouth(brows(base,7,-3),S['lip']['angry'],0)}[m]()
-if auto:print('자동 표정',auto)
-for m in('happy','worry','angry'):save(f'{ID}-{m}',part(src[m],S['face'],10))
-for m in('normal','happy','angry','worry'):save(f'{ID}-skin-{m}',skin(src[m],S['skin'][m]),95)
-# 눈 깜빡임: 웃는 그림의 감은 눈이 있으면 그것을, 없으면 눈을 뜬 그대로
-save(f'{ID}-blink',part(lids(base) if 'lids' in S else src['happy'],S['eye'],6))
-g=json.dumps({k:S[k] for k in('face','eye','skin','lip')});print('GEO',g)
+# 표정: happy worry angry shock sad 를 평소 그림에서 만든다. 폴더에 같은 이름의 그림이 있으면 그것을 쓴다
+EY=[]
+for e,o in zip(S['lids'],(-1,1)):
+    q=np.array(e['poly'],float)-[round(cx),round(cy)];EY.append(Eye(base,S['skinc'],[q[:,0].min()+2,q[:,1].min()+3,q[:,0].max()-2,q[:,1].max()-3],q,o,'keep' not in S))
+def eyes(im,f,*a):
+    for e in EY:im=getattr(e,f)(im,*a)
+    return over(im)
+L=S['lip'];x0,y0,x1,y1,sag=L['normal'];c=(x0+x1)/2;w=(x1-x0)*.27;ym=(y0+y1)/2;L['shock']=[round(v,1) for v in(c-w,ym+.5,c+w,ym+.5,1.2)];L['sad']=[round(v,1) for v in(x0+4,y0+2.6,x1-4,y1+2.6,-2.4)]
+op=PEN['open'];box=S['skin']['normal'];bot=max(L['happy'][1],L['happy'][3])+L['happy'][4]+(L['happy'][2]-L['happy'][0])*op*.95+PEN['lip']+9
+S['skin']['normal']=box;clean=noMouth(base,box);big=[box[0]-3,box[1],box[2]+6,max(box[3],round(bot-box[1]))]
+def ooh(im,L):   # 놀라서 동그랗게 벌어진 입
+    b=noMouth(im,box);Q=6;w=(x1-x0)/K;c=((x0+x1)/2/K,ym/K+w*.17);rx,ry=w*.235,w*.27;X0,Y0=int(c[0]-w*.6),int(c[1]-w*.55);n=int(w*1.2);C=cv2.resize(b[Y0:Y0+n,X0:X0+n,:3],None,fx=Q,fy=Q,interpolation=cv2.INTER_CUBIC);t=np.linspace(0,2*np.pi,160);pt=lambda k,dy=0:np.stack([(c[0]-X0+rx*k*np.sign(np.cos(t))*np.abs(np.cos(t))**.9)*Q,(c[1]-Y0+dy+ry*k*np.sin(t)*np.where(np.sin(t)<0,.86,1.05))*Q],1).round().astype(np.int32)
+    if PEN['lipc']:cv2.fillPoly(C,[pt(1.0,PEN['lip']*.45)],bgr(PEN['lipc']).tolist())
+    if PEN.get('sh'):sw,sy,st,sc=PEN['sh'];cv2.ellipse(C,(int((c[0]-X0)*Q),int((c[1]-Y0+ry*1.05+7)*Q)),(int(sw/K*.7*Q),int(st*Q)),0,0,180,bgr(sc).tolist(),-1,cv2.LINE_AA)
+    M=np.zeros(C.shape[:2],np.uint8);cv2.fillPoly(M,[pt(1)],255);I=C.copy();I[:]=bgr(PEN['inn']);cv2.ellipse(I,(int((c[0]-X0)*Q),int((c[1]-Y0+ry*1.12)*Q)),(int(rx*.8*Q),int(ry*.62*Q)),0,0,360,bgr(PEN['tng']).tolist(),-1);C=np.where(M[...,None]>0,I,C);p=pt(1)
+    for k in range(160):
+        u=(1-np.sin(t[k]))/2;cv2.circle(C,tuple(int(v) for v in p[k]),max(1,int(Q*(.55+.75*u**2))),bgr(PEN['ink']).tolist() if u>.35 else bgr(PEN['low']).tolist(),-1,cv2.LINE_AA)
+    b[Y0:Y0+n,X0:X0+n,:3]=cv2.resize(C,(n,n),interpolation=cv2.INTER_AREA);return b
+AUTO={'happy':lambda:mouth(brows(eyes(base,'soft',S.get('soft',1.0)),-3,-2),L['happy'],1),'worry':lambda:mouth(brows(eyes(base,'droop',.0,.16),-8,5),L['worry'],.3),'angry':lambda:mouth(brows(eyes(base,'droop',.26,.04),9,-3),L['angry'],0),
+ 'shock':lambda:ooh(brows(eyes(base,'open',1),*S.get('shb',(-12,-8))),L['shock']),'sad':lambda:mouth(brows(eyes(base,'droop',.04,.30),-10,6),L['sad'],0)}
+for m,f in AUTO.items():
+    g=f'{D}/{m}.png';src[m]=crop(aligned(g)) if os.path.exists(g) else f();save(f'{ID}-{m}',part(src[m],S['face'],10),86)
+save(f'{ID}-skin',part(clean,big,S.get('sf',4)),92);save(f'{ID}-blink',part(eyes(base,'blink'),S['eye'],6),88)
+S['skin']={k:big for k in('normal','happy','angry','worry','shock','sad')}
 import re
 t=open('site/actor.js').read();i=t.index('const GEO=')+10;j=t.index('\n',i);G=json.loads(t[i:j].rstrip(';'));G[ID]={'w':627,**{k:S[k] for k in('face','eye','skin','lip')},'pen':PEN}; # pen: 선 굵기, 색, 벌림
 open('site/actor.js','w').write(t[:i]+json.dumps(G)+';'+t[j:])

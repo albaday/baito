@@ -24,8 +24,8 @@ const Puppet=(()=>{
   gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const [k,q] of [['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE'],['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR']])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl[q]);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);ok=true}catch(e){ok=false}
 
- const FACES=['happy','angry','worry','hmm','stern','gentle','bright'];
- const parts=id=>['','-happy','-angry','-worry','-blink','-skin-normal','-skin-happy','-skin-angry','-skin-worry'].map(s=>id+s);
+ const FACES=['happy','angry','worry','shock','sad','hmm','stern','gentle','bright'];
+ const parts=id=>['','-happy','-angry','-worry','-shock','-sad','-blink','-skin'].map(s=>id+s);
  async function load(ids,soft){if(!ok)return;await Promise.all(ids.flatMap(parts).map(k=>new Promise(r=>{const i=new Image;i.onload=()=>r(IMGS[k]=i);let q=0;i.onerror=()=>{if(++q<4)return setTimeout(()=>i.src=SRC(k),700*q);if(soft)IMGS[k]=document.createElement('canvas');else ok=false;r()};i.src=SRC(k)})));if(ok)ids.forEach(mix)}
  // 기존 표정의 일부만 잘라 약한 표정을 만든다: 눈썹만 / 입만 / 눈만
  function mix(id){const g=GEO[id],[a,b,w,h]=g.face,e=g.eye,s=g.skin.happy,cut=(k,from,paint)=>{const c=document.createElement('canvas');c.width=Math.round(w*Q);c.height=Math.round(h*Q);const q=c.getContext('2d');q.scale(c.width/w,c.height/h);q.drawImage(IMGS[id+'-'+from],0,0,w,h);q.globalCompositeOperation='destination-in';paint(q);IMGS[id+'-'+k]=c},
@@ -34,20 +34,22 @@ const Puppet=(()=>{
   cut('bright','happy',q=>{const x0=s[0]-a,y0=s[1]-b,X=q.createLinearGradient(x0-16,0,x0+s[2]+16,0),t=16/(s[2]+32);X.addColorStop(0,'#0000');X.addColorStop(t,'#000');X.addColorStop(1-t,'#000');X.addColorStop(1,'#0000');q.fillStyle=X;q.fillRect(0,0,w,h);
    const Y=q.createLinearGradient(0,y0-12,0,y0+s[3]+12),u=12/(s[3]+24);Y.addColorStop(0,'#0000');Y.addColorStop(u,'#000');Y.addColorStop(1-u,'#000');Y.addColorStop(1,'#0000');q.fillStyle=Y;q.fillRect(0,0,w,h)})}
  // 새 그림의 입: 원래 입과 같은 구조(가운데가 끊긴 윗선 두 개 + 분홍 아랫입술)를 그대로 그리고, 말할 때 아랫입술이 내려가며 벌어진다
- function mouth(g,L,o,wd){const [x0,y0,x1,y1,sag]=L,n=g.pen,mx=(x0+x1)/2,W=(x1-x0)*(.42+.58*Math.min(1,wd))*(1-.06*o),a=mx-W/2,b=mx+W/2,H=W*n.open*o,up=sag-H*.13,dn=sag+H*.92,th=n.lip*(1-.22*o);
+ function mouth(g,L,o,wd){const [x0,y0,x1,y1,sag]=L,n=g.pen,mx=(x0+x1)/2,W=(x1-x0)*(.42+.58*Math.min(1,wd))*(1-.06*o),a=mx-W/2,b=mx+W/2,H=W*n.open*o,up=sag-H*(sag<0?.02:.13),dn=sag+H*.92,th=n.lip*(1-.22*o);
   const Y=(t,d)=>y0+(y1-y0)*t+4*t*(1-t)*d,X=t=>a+W*t,flat=(t,d)=>y0+(y1-y0)*t+Math.pow(4*t*(1-t),.62)*d; // flat: 아래쪽은 둥글고 도톰하게
   const line=(f,d,t0,t1)=>{for(let i=0;i<=24;i++){const t=t0+(t1-t0)*i/24;x[i?'lineTo':'moveTo'](X(t),f(t,d))}},back=(f,d,t0,t1)=>{for(let i=24;i>=0;i--){const t=t0+(t1-t0)*i/24;x.lineTo(X(t),f(t,d))}};
+  if(n.sh){const [sw,sy,st,sc]=n.sh,c=(x0+x1)/2,yy=y0+(y1-y0)/2+sy+Math.max(0,dn-sag)*.8;x.fillStyle=sc;x.beginPath();x.moveTo(c-sw,yy);x.quadraticCurveTo(c,yy-.3,c+sw,yy);x.quadraticCurveTo(c,yy+st*2,c-sw,yy);x.fill()} // 아랫입술 밑 그림자
+  if(n.ul){x.fillStyle=n.ulc;x.beginPath();line(Y,up,.06,.94);for(let i=24;i>=0;i--){const t=.06+.88*i/24,u=i/24;x.lineTo(X(t),Y(t,up)-n.ul*Math.pow(4*u*(1-u),.6)*(1-.3*Math.exp(-Math.pow((u-.5)/.09,2))))}x.fill()} // 윗입술
   if(n.lipc){const q=.11;x.fillStyle=n.lipc;x.beginPath();line(flat,H>.6?dn-.4:sag,q,1-q);for(let i=24;i>=0;i--){const t=q+(1-2*q)*i/24,u=(t-q)/(1-2*q);x.lineTo(X(t),flat(t,H>.6?dn-.4:sag)+th*4*u*(1-u))}x.fill()}
   if(H>.6){x.save();x.beginPath();line(Y,up,0,1);back(flat,dn,0,1);x.closePath();x.fillStyle=n.inn;x.fill();x.clip();x.fillStyle=n.tng;x.beginPath();x.ellipse(mx,Y(.5,0)+dn+H*.1,W*.3,H*.42,0,0,7);x.fill();x.restore();
    x.strokeStyle=n.low;x.lineWidth=n.w*.62;x.lineCap='round';x.beginPath();line(flat,dn,.03,.97);x.stroke()}
   if(n.lipc&&n.hi){x.fillStyle='#fff';const k=x.globalAlpha;x.globalAlpha=k*.8;x.beginPath();x.ellipse(mx-W*.09,flat(.41,H>.6?dn:sag)+th*.5,1.25,.55,0,0,7);x.fill();x.globalAlpha=k}
-  const gap=.055*Math.max(0,1-H/2.5),tw=t=>n.w*(.27+.25*Math.pow(Math.abs(2*t-1),1.4)); // 윗선: 입꼬리는 굵고 가운데로 갈수록 가늘다
+  const gap=(n.gap===0?0:.055)*Math.max(0,1-H/2.5),tw=t=>n.w*(.27+.25*Math.pow(Math.abs(2*t-1),1.4)); // 윗선: 입꼬리는 굵고 가운데로 갈수록 가늘다
   x.fillStyle=n.ink;for(const [t0,t1] of [[0,.5-gap],[.5+gap,1]]){x.beginPath();for(let i=0;i<=16;i++){const t=t0+(t1-t0)*i/16;x[i?'lineTo':'moveTo'](X(t),Y(t,up)-tw(t))}for(let i=16;i>=0;i--){const t=t0+(t1-t0)*i/16;x.lineTo(X(t),Y(t,up)+tw(t))}x.fill()}
   for(const t of [0,1]){x.beginPath();x.arc(X(t),Y(t,up),tw(t),0,7);x.fill()}}
  function paint(id,fade,blink,lip){const g=GEO[id],im=(k,[a,b,w,h],o=1)=>{if(o>.01){x.globalAlpha=o;x.drawImage(IMGS[k],a,b,w,h)}};
   const sw=Math.round(g.w*Q),sh=Math.round(627*Q);if(src.width!==sw||src.height!==sh){src.width=sw;src.height=sh}x.setTransform(sw/g.w,0,0,sh/627,0,0);x.globalAlpha=1;x.clearRect(0,0,g.w,627);
   im(id,[0,0,g.w,627]);for(const m in fade)im(id+'-'+m,g.face,fade[m]);if(blink)im(id+'-blink',g.eye);
-  if(lip&&lip.on>.01){const sk=MOODB[lip.mood]||lip.mood;im(id+'-skin-'+sk,g.skin[sk],lip.on);x.globalAlpha=lip.on;if(g.pen)mouth(g,g.lip[sk]||g.lip.normal,Math.max(0,Math.min(1.1,Actor.o)),Actor.w);else{const P=k=>new Path2D(lip.n[k].a.d||'');x.fillStyle='#a8484a';x.fill(P('.in'));x.fillStyle='#ea877d';x.fill(P('.tg'));x.strokeStyle=g.pen?g.pen[1]:'#1c100f';x.lineCap=x.lineJoin='round';x.lineWidth=+lip.n['.ln'].a['stroke-width']||3;x.stroke(P('.ln'))}}
+  if(lip&&lip.on>.01){const sk=MOODB[lip.mood]||lip.mood;im(id+'-skin',g.skin[sk],lip.on);x.globalAlpha=lip.on;if(g.pen)mouth(g,g.lip[sk]||g.lip.normal,Math.max(0,Math.min(1.1,Actor.o)),Actor.w);else{const P=k=>new Path2D(lip.n[k].a.d||'');x.fillStyle='#a8484a';x.fill(P('.in'));x.fillStyle='#ea877d';x.fill(P('.tg'));x.strokeStyle=g.pen?g.pen[1]:'#1c100f';x.lineCap=x.lineJoin='round';x.lineWidth=+lip.n['.ln'].a['stroke-width']||3;x.stroke(P('.ln'))}}
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}
  function draw(id,p,lag,br){const g=GEO[id],[a,b,w,h]=g.face,r=Math.PI/180,z=(v,m)=>Math.max(-m,Math.min(m,v));gl.viewport(0,0,W*Q,H*Q);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.S,g.w,627);gl.uniform4f(U.F,a+w/2,b+h/2,w,h);gl.uniform4f(U.M,z(p[0],10)*r,z(p[1],1.1),z(p[2],1.3),0);gl.uniform1f(U.lag,z(lag,10)*r);gl.uniform1f(U.br,br);gl.drawArrays(gl.TRIANGLES,0,N*N*6)}
@@ -56,11 +58,11 @@ const Puppet=(()=>{
 
  /* 살아 있는 한 명 */
  const S={id:null};let raf=0;
- function gesture(now){const [t,u,n,amp,spd]=POSE[S.id],talk=S.lip.on>.3,R=()=>Math.random()*2-1,M={normal:[0,0,0],happy:[Math.sign(t||1)*2,0,-.25],worry:[-1.5,0,.7],angry:[0,0,.35],hmm:[t<0?-2.6:2.6,0,.15],stern:[0,0,.3],gentle:[0,0,.3],bright:[1,0,-.2]}[S.mood];
+ function gesture(now){const [t,u,n,amp,spd]=POSE[S.id],talk=S.lip.on>.3,R=()=>Math.random()*2-1,M={normal:[0,0,0],happy:[Math.sign(t||1)*2,0,-.25],worry:[-1.5,0,.7],angry:[0,0,.35],hmm:[t<0?-2.6:2.6,0,.15],stern:[0,0,.3],gentle:[0,0,.3],bright:[1,0,-.2],shock:[0,-1.2,-1],sad:[-1.5,.3,1.3]}[S.mood];
   S.goal=[t+M[0]+R()*(talk?1.7:1.3)*amp,u+M[1]+R()*.5*amp,n+M[2]+R()*.3*amp];S.next=now+(talk?500+Math.random()*900:1300+Math.random()*2300)/spd}
  function loop(now){if(!S.id||!cv.isConnected){raf=0;return}const dt=Math.min(.05,(now-(S.last||now))/1000);S.last=now;const A=Actor,spd=POSE[S.id][4];
   if(now>S.next)gesture(now);
-  const imp=S.imp?Math.max(0,1-(now-S.imp.t)/S.imp.d):0,goal=[...S.goal];if(imp){const q=(now-S.imp.t)/1000;if(S.imp.k==='nod')goal[2]+=Math.sin(q*13)*1.5*imp;if(S.imp.k==='shake')goal[1]+=Math.sin(q*20)*1.2*imp}
+  const imp=S.imp?Math.max(0,1-(now-S.imp.t)/S.imp.d):0,goal=[...S.goal];if(imp){const q=(now-S.imp.t)/1000;if(S.imp.k==='nod')goal[2]+=Math.sin(q*13)*1.5*imp;if(S.imp.k==='jolt')goal[2]-=2.6*imp*imp;if(S.imp.k==='sink')goal[2]+=1.1*imp;if(S.imp.k==='shake')goal[1]+=Math.sin(q*20)*1.2*imp}
   goal[2]+=A.o*A.on*.55;                                       // 말할 때 입이 벌어지는 박자에 살짝 끄덕
   for(let i=0;i<3;i++){const k=(imp?150:30)*spd,c=2*Math.sqrt(k)*.86;S.v[i]+=((goal[i]-S.p[i])*k-S.v[i]*c)*dt;S.p[i]+=S.v[i]*dt}
   S.lag+=(S.p[0]-S.lag)*(1-Math.exp(-dt*5));
@@ -72,6 +74,6 @@ const Puppet=(()=>{
     if(this.still){paint(id,S.fade);draw(id,p,p[0],0);return}
     paint(id,S.fade);draw(id,p,p[0],0);if(!raf)raf=requestAnimationFrame(loop);this.blinkLoop()},
    set(mood,quiet){this.mood=S.mood=mood;S.dirty=1;if(this.still){paint(S.id,{[mood==='normal'?'happy':mood]:mood==='normal'?0:1});draw(S.id,S.p,S.lag,0);return}
-    S.next=0;if(!quiet){const t=performance.now();S.imp={happy:{k:'nod',t,d:700},angry:{k:'shake',t,d:750},worry:{k:'nod',t,d:260},gentle:{k:'nod',t,d:420}}[mood]||null}},
+    S.next=0;if(!quiet){const t=performance.now();S.imp={happy:{k:'nod',t,d:700},angry:{k:'shake',t,d:750},worry:{k:'nod',t,d:260},gentle:{k:'nod',t,d:420},shock:{k:'jolt',t,d:620},sad:{k:'sink',t,d:1100}}[mood]||null}},
    blinkLoop(){clearTimeout(this.blinkT);if(this.still)return;this.blinkT=setTimeout(()=>{if(!cv.isConnected)return;if(this.mood!=='happy'&&this.mood!=='gentle'){S.blink=true;setTimeout(()=>S.blink=false,130)}this.blinkLoop()},1700+Math.random()*2700)}})}
  return{load,install,still,get ok(){return ok},S,cv,POSE,draw,paint}})();

@@ -23,10 +23,10 @@ const vkey=t=>plain(t).replace(/[\s\u3000「」♪]/g,'');
 function clipOf(ja,o){const k=vkey(ja),w=o.who||(o.lip&&Actor.id)||'';if(window.__said)window.__said(w,ja);if(!VOICE)return null;if(VOICE[w]&&VOICE[w][k])return VOICE[w][k];for(const x in VOICE)if(VOICE[x][k])return VOICE[x][k];return null}
 const mute=()=>!voices.length&&!VOICE;
 function hush(){tok++;try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
-function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(!d){d=1;if(me===tok&&Actor.el&&o.lip)Actor.hush();res(me===tok)}},open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;Actor.talk(kana(ja),o.rate||1)}};
+function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(!d){d=1;if(me===tok&&Actor.el&&o.lip)Actor.hush();res(me===tok)}},open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;emote(ja,est);Actor.talk(kana(ja),o.rate||1)}};
  const device=()=>{try{if(!voices.length)throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voices[0];u.rate=o.rate||1;u.pitch=o.pitch||1;u.onstart=open;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(open,600);let q=0;const iv=setInterval(()=>{if(d)return clearInterval(iv);let on=1;try{on=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}q=on?0:q+1;if(q>3&&op)fin()},150);setTimeout(fin,est*2+2200)}catch(e){open();setTimeout(fin,est)}};
  const play=c=>{
- AU.muted=false;AU.src=c.src;AU.onended=fin;AU.onplaying=()=>{AU.onplaying=null;if(me!==tok)return;if(o.lip&&G)Actor.voice({env:c.env,len:c.len,seq:[[0,c.len/1000,kana(ja)]]},AU);if(o.cut){setTimeout(()=>{if(me===tok)AU.muted=true},c.len*o.cut[0]);setTimeout(()=>{AU.muted=false},c.len*o.cut[1])}};
+ AU.muted=false;AU.src=c.src;AU.onended=fin;AU.onplaying=()=>{AU.onplaying=null;if(me!==tok)return;if(o.lip&&G)emote(ja,c.len);if(o.lip&&G)Actor.voice({env:c.env,len:c.len,seq:[[0,c.len/1000,kana(ja)]]},AU);if(o.cut){setTimeout(()=>{if(me===tok)AU.muted=true},c.len*o.cut[0]);setTimeout(()=>{AU.muted=false},c.len*o.cut[1])}};
  const p=AU.play();if(p)p.catch(()=>{if(me===tok&&!d)device()});setTimeout(()=>{if(me===tok)fin()},c.len+2500)};
  const c=clipOf(ja,o);if(c)return play(c);const l=vlate();if(!l)return device();l.then(()=>{if(me!==tok)return fin();const c=clipOf(ja,o);c?play(c):device()})})}
 
