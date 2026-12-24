@@ -1,0 +1,40 @@
+# 합쳐 받은 녹음 하나를 묶음으로 나눠 자르고 게임에 넣는다.  python3 tools/voice_split.py <mp3>
+import subprocess,sys,json,os
+CUE='''63 0.00 17.44
+64 21.44 20.72
+65 46.16 16.32
+66 66.48 20.40
+67 90.88 26.88
+68 121.76 18.40
+69 144.16 33.28
+70 181.44 37.60
+71 223.04 30.64
+72 257.68 16.96
+73 278.64 5.76
+74 288.40 13.76
+75 306.16 37.44
+76 347.60 26.32
+77 377.92 26.64
+78 408.56 28.56
+79 441.12 36.16
+80 481.28 25.20
+81 510.48 24.24
+82 538.72 18.88
+83 561.60 23.36
+84 588.96 33.84
+85 626.80 31.04
+86 661.84 11.12
+87 676.96 35.12
+88 716.08 36.32
+89 756.40 29.12
+90 789.52 16.64
+91 810.16 16.72
+92 830.88 40.48
+93 875.36 11.20
+94 890.56 5.12
+95 899.68 16.48'''
+os.makedirs('/tmp/sp',exist_ok=True)
+for l in CUE.split('\n'):
+    n,a,d=l.split();f=f'/tmp/sp/{n}.wav'
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',a,'-t',str(float(d)+.6),'-i',sys.argv[1],f],check=True)
+    r=subprocess.run([sys.executable,'tools/voice_cut.py',f,n],capture_output=True,text=True);print(n,r.stdout.strip().split('\n')[-1],r.stderr[-200:]);[print('  ',x) for x in r.stdout.split('\n') if '확인' in x and '←' in x]
