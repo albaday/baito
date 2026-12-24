@@ -55,7 +55,7 @@ async function brief(){await ready(1,3);const n=store.get('rush-plays',0);noVoic
  const ja=rule?rule.ja:n?'今日{きょう}もよろしくね。':'お客{きゃく}さんの言葉{ことば}を、よく聞{き}いてね。',ko=rule?rule.ko:n?'오늘도 잘 부탁해.':'손님 말을 잘 들어 봐.';
  app.innerHTML=`<div class="sec" style="padding-top:28px"><h2 style="margin-top:0">${rule?'점장님의 오늘 지시':'근무 시작 전'}</h2><div class="boss">${facePic('tencho')}<div>${two(ja,ko)}</div></div>
  ${mode==='real'&&noVoice?'<p>이 기기에는 일본어 음성이 없어서, 실전에서도 일본어 자막을 보여 드려요.</p>':''}
- <button class="cta" id="go">19시, 러시 시작</button><button class="sub" id="bk">휴게실로 돌아가기</button></div>`;
+ <button class="cta" id="go">19시, 러시 시작</button><button class="sub" id="bk">처음 화면으로</button></div>`;
  speak(ja,{pitch:.8,rate:1,who:'tencho'});$('#go').onclick=()=>{hush();start(rule)};$('#bk').onclick=()=>home();scrollTo(0,0)}
 
 /* ── 손님 순서 ── */
@@ -199,7 +199,7 @@ function end(){hush();const g=G;clearInterval(g.iv);G=null;if(g.solo){noteAdd(g.
  app.innerHTML=`<div class="sec"><div class="boss" style="margin-top:6px">${facePic(r[1])}<div>${two(r[2],r[3])}</div></div>
  <p class="big">${g.pts.toLocaleString()}<small>점</small></p><p class="best">${r[4]} · ${rec&&old?`최고 기록! (전에는 ${old.toLocaleString()}점)`:rec?'첫 기록이에요!':`최고 기록까지 ${(old-g.pts).toLocaleString()}점`}</p>
  <div class="res"><div><b>${g.n}명</b>응대한 손님</div><div><b>${g.perf}명</b>완벽하게</div><div><b>${g.maxc}명</b>최고 연속</div></div>
- <button class="cta" id="re">한 판 더</button><button class="sub" id="hm">휴게실로 돌아가기</button>
+ <button class="cta" id="re">한 판 더</button><button class="sub" id="hm">처음 화면으로</button>
  ${s?`<h2>오늘의 명장면</h2><div class="shot"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">${img('stage/store-eve',0,-60,400,307)}${Puppet.ok?person(s.id,97,40,206,'worry'):`<g transform="translate(97 40) scale(.33)"><image href="char/${s.id}.webp" width="${GEO[s.id].w}" height="627"/><image href="char/${s.id}-worry.webp" x="${GEO[s.id].face[0]}" y="${GEO[s.id].face[1]}" width="${GEO[s.id].face[2]}" height="${GEO[s.id].face[3]}"/></g>`}${s.melt?`<ellipse cx="318" cy="186" rx="46" ry="8" fill="#fff6e2" stroke="#e5cfa4" stroke-width="2"/>`:''}<image href="stage/${s.good}.webp" x="288" y="${s.melt?150:118}" width="60" height="${s.melt?38:72}" preserveAspectRatio="${s.melt?'none':'xMidYMax meet'}"/></svg><p>${furi(s.say[0])}<small>${s.say[1]}</small></p></div>`:''}
  ${g.story?`<h2>단골 야마다와 가까워졌어요</h2><div class="boss">${facePic('yamada')}<div>${furi(g.story.ja)}<small>${g.story.ko}</small></div></div>`:''}
  ${g.missed.length?`<h2>오늘 놓친 말</h2><ul class="note">${g.missed.slice(0,6).map((l,i)=>`<li><button data-i="${i}" aria-label="다시 듣기">${PLAY}</button><span>${furi(l.ja)}<small>${l.ko}</small></span></li>`).join('')}</ul>`:'<p style="margin-top:18px;text-align:center;font-weight:700">놓친 말이 하나도 없어요!</p>'}</div>`;
