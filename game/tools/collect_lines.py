@@ -22,7 +22,7 @@ with sync_playwright() as p:
     for run in range(int(sys.argv[1])):
         for day in (1,2,3):
             pg=b.new_page(viewport={'width':390,'height':800});pg.on('pageerror',lambda e:print('ERR',str(e)[:200]));pg.expose_function('__rec',lambda w,j:add(w,j))
-            pg.goto('file://'+os.path.abspath('dist.html'),wait_until='domcontentloaded');pg.wait_for_selector('.seg',timeout=40000);pg.clock.install();pg.evaluate("""([d,r])=>{window.__said=(w,j)=>{__rec(w,j)};Actor.still=true;store.set('rush-plays',r%3?3:0);if(r%2)store.set('baito2-day1',{done:1});store.set('baito2-card',r%3);store.set('baito2-note',[]);runDay(d);0}""",[day,run])
+            pg.goto('file://'+os.path.abspath('dist.html'),wait_until='domcontentloaded');pg.wait_for_selector('.seg',timeout=40000);pg.clock.install();pg.evaluate("""([d,r])=>{window.__said=(w,j)=>{__rec(w,j)};Actor.still=true;try{VOICE={}}catch(e){};store.set('rush-plays',r%3?3:0);if(r%2)store.set('baito2-day1',{done:1});store.set('baito2-card',r%3);store.set('baito2-note',[]);runDay(d);0}""",[day,run])
             sk=random.choice([.15,.5,.85,1]);n=0
             while n<9000:
                 n+=1;pg.clock.run_for(350)
