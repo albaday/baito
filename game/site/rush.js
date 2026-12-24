@@ -32,7 +32,7 @@ function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Ma
  const p=AU.play();if(p)p.catch(()=>{if(me===tok&&!d)setTimeout(()=>{if(me!==tok||d)return;const q=AU.play();if(q)q.catch(()=>{if(me===tok&&!d)device()})},120)});setTimeout(()=>{if(me===tok)fin()},c.len+2500)};
  const c=clipOf(ja,o);if(c)return play(c);const l=vlate();if(!l)return device();l.then(()=>{if(me!==tok)return fin();const c=clipOf(ja,o);c?play(c):device()})})}
 
-const AM=new Audio();function mine(ja,rate=1.12){const c=VOICE&&VOICE.me&&VOICE.me[vkey(ja)];if(!c)return Promise.resolve();return new Promise(r=>{AM.src=c.src;AM.playbackRate=rate;AM.onended=()=>r();const p=AM.play();if(p)p.catch(()=>r());setTimeout(r,c.len/rate+400)})}
+const AM=new Audio();function mine(ja,rate=1){const c=VOICE&&VOICE.me&&VOICE.me[vkey(ja)];if(!c)return Promise.resolve();return new Promise(r=>{AM.src=c.src;AM.playbackRate=rate;AM.onended=()=>r();const p=AM.play();if(p)p.catch(()=>r());setTimeout(r,c.len/rate+400)})}
 /* ── 글자: 난이도마다 다르게 ── */
 const jp=s=>mode==='real'?plain(s):furi(s);                       // 실전은 후리가나도 없음
 const word=k=>`${jp(TOOL[k][0])}${mode==='easy'?`<small>${TOOL[k][1]}</small>`:''}`;
@@ -61,7 +61,7 @@ async function brief(){await ready(1,3);const n=store.get('rush-plays',0);noVoic
  speak(ja,{pitch:.8,rate:1,who:'tencho'});$('#go').onclick=()=>{hush();start(rule)};$('#bk').onclick=()=>home();scrollTo(0,0)}
 
 /* ── 손님 순서 ── */
-function maker(rule,first){const x={[rule&&rule.id]:1},yam0=store.get('rush-yamada',null),h=yam0?{...yam0.h,known:1}:WHO.yamada.habit(x);if(!yam0)G0=h;let i=0,visit=0,bag=[],prev=[];const yam=first?(yam0?[3]:[3,7]):yam0?[1+R(4)]:[1,4+R(2)],intro=first?['tanaka','kimura','miyamoto','','suzuki','emma']:[],D1=DAY&&DAY.n===1;if(D1&&first)intro.splice(1,2,'miyamoto','sato');
+function maker(rule,first){if(DAY&&DAY.n===1)store.set('rush-yamada',null);const x={[rule&&rule.id]:1},yam0=store.get('rush-yamada',null),h=yam0?{...yam0.h,known:1}:WHO.yamada.habit(x);if(!yam0)G0=h;let i=0,visit=0,bag=[],prev=[];const yam=first?(yam0?[3]:[3,7]):yam0?[1+R(4)]:[1,4+R(2)],intro=first?['tanaka','kimura','miyamoto','','suzuki','emma']:[],D1=DAY&&DAY.n===1;if(D1&&first)intro.splice(1,2,'miyamoto','sato');
  return()=>{let w,lv;if(yam.includes(i))w='yamada';else{if(intro[i])w=intro[i];else{const all=()=>['suzuki','sato','miyamoto','emma','kimura','tanaka'].filter(k=>!(D1&&k==='kimura')).sort(()=>Math.random()-.5),far=k=>!(k==='kimura'&&prev.includes('suzuki')||k==='suzuki'&&prev.includes('kimura')),ok=()=>bag.findIndex(k=>!prev.includes(k)&&far(k));if(ok()<0)bag=[...bag,...all().filter(k=>!bag.includes(k))];w=bag.splice(ok(),1)[0]}}
   lv=!i&&first?0:i<(first?6:4)?1:i<(first?10:8)?2:3;i++;prev=[prev[prev.length-1],w];const o=D1&&first&&i===2?(n=>({goods:['bento','tea'],lines:[L('お弁当{べんとう}、温{あたた}めていただけますか？','도시락 데워 주시겠어요?','heat'),L(`お箸{はし}を${N.chop[n]}お願{ねが}いします。`,`젓가락 ${KN[n]} 부탁드려요.`,'chop')],want:W({heat:'bento',chop:n})}))(1+R(2)):WHO[w].order(lv,x,h,w==='yamada'?visit++:0);o.id=w;o.goods=[...o.goods];if(rule&&rule.id==='oshi')o.want.oshi=1;o.pat=1;o.no=i-1;return o}}
 
@@ -82,7 +82,7 @@ function quit(){hush();if(G)clearInterval(G.iv);G=null;DAY=null;home()}
 
 /* ── 근무 ── */
 function start(rule,solo){LEN=DAY?115:150; // 하루 안에서는 짧게: 같은 손님이 세 번 넘게 오지 않도록
- const first=!solo&&!store.get('rush-plays',0),next=maker(rule,first);
+ const first=!solo&&(!store.get('rush-plays',0)||!!DAY&&DAY.n===1),next=maker(rule,first);
  G={t:0,pts:0,combo:0,maxc:0,n:0,perf:0,missed:[],shot:null,rule,first,next,solo:!!solo,line:solo||[next(),next(),next()],c:null,busy:true,over:false,heat:null};
  app.innerHTML=hudHTML(solo?'21:00':'19:00',solo?80:40,solo?'마지막 손님':'저녁 러시','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML('eve')+'<div class="pan" id="pan"></div>';bindPause();
  panel();clearInterval(G.iv);let last=performance.now();const g=G;
@@ -108,7 +108,7 @@ function drawLine(){const [a,b]=G.line;$('#wait').innerHTML=(a?person(a.id,-14,1
 
 async function enter(){const g=G;G.busy=true;const c=G.c=G.line.shift();if(!G.solo&&G.t<LEN-14)G.line.push(G.next());
  Object.assign(c,{give:{chop:0,spoon:0,straw:0,oshi:0,bag:0},hot:[],scan:[],said:[],left:0,done:false});c.pat=Math.max(.55,c.pat);G.heat=null;G.aim=false;
- const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.id,calmFace(c.id));drawLine();$('#bub').innerHTML='';$('#goods').innerHTML='';void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await Promise.all([wait(300),G.n%3===0?mine('いらっしゃいませ！',1.15):0]);if(G!==g)return;
+ const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.id,calmFace(c.id));drawLine();$('#bub').innerHTML='';$('#goods').innerHTML='';void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await Promise.all([wait(300),G.n%3===0?mine('いらっしゃいませ！'):0]);if(G!==g)return;
  const xs=c.goods.length>1?[36,56.5]:[43];$('#goods').innerHTML=c.goods.map((k,i)=>`<button class="good" data-i="${i}" aria-label="${GOOD[k][1]} 바코드 찍기" style="left:${xs[i]}%;width:${GOOD[k][2]/4}%;bottom:8.6%;animation-delay:${i*.08}s"><img src="stage/${k}.webp" alt="">${STEAM.replace('class="steam"','class="steam" hidden')}</button>`).join('');
  $('#goods').querySelectorAll('.good').forEach(b=>b.onclick=()=>item(+b.dataset.i,b));
  tray();locks();G.busy=false;coach();talk(c.lines,true)}
@@ -164,7 +164,7 @@ function tray(){const c=G.c,t=$('#tray');if(!t)return;const ks=c?Object.keys(c.g
  t.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(c.done)return;c.give[b.dataset.k]--;SE.off();tray();coach()})}
 function again(){const c=G.c;if(G.busy||!c||c.done)return;if(PAT[mode])c.pat=Math.max(.04,c.pat-(c.usual?.2:.1));c.said=[];c.ag=(c.ag||0)+1;if(c.ag===2&&mode!=='easy')tip(mode==='basic'?'두 번 물어봤으니 뜻도 보여 드릴게요.':'두 번 물어봤으니 글자로 보여 드릴게요.');
  if(c.usual&&c.reveal){talk([L('えっ、忘{わす}れた？','어, 잊었어?'),...c.reveal]);return}
- if(c.ag===1&&VOICE){const g=G;hush();c.talking=true;mine('もう一度{いちど}お願{ねが}いします',1.2).then(()=>{if(G===g&&g.c===c&&!c.done)talk(c.lines,true)})}else talk(c.lines,true)}
+ if(c.ag===1&&VOICE){const g=G;hush();c.talking=true;mine('もう一度{いちど}お願{ねが}いします').then(()=>{if(G===g&&g.c===c&&!c.done)talk(c.lines,true)})}else talk(c.lines,true)}
 
 function check(c){const e=[],w=c.want;
  c.hot.filter(k=>k!==w.heat).forEach(k=>e.push({k:'heat',say:oops(c.id,'hot',k),got:`${GOOD[k][1]}${(GOOD[k][1].charCodeAt(GOOD[k][1].length-1)-44032)%28?'을':'를'} 데웠어요`,need:'안 데우기',hot:k}));
@@ -176,7 +176,7 @@ function give(){const c=G.c;if(G.busy||!c||c.done)return;
  if(c.scan.length<c.goods.length){tip('아직 바코드를 안 찍은 상품이 있어요.');$('#goods').querySelectorAll('.good').forEach((b,i)=>{if(!c.scan.includes(i))bump(b)});return}
  if(G.heat){tip('아직 데우는 중이에요. 조금만 기다려요.');return bump($('.tool[data-k=heat]'))}
  if(speaking(c)){tip('손님이 아직 말하고 있어요.');return}
- c.done=true;hush();if(G.aim){G.aim=false;aim()}G.n++;const e=check(c),g=G;g.busy=true;Promise.race([mine('お待{ま}たせいたしました！',1.2),wait(1000)]).then(()=>{if(G===g)e.length?wrong(c,e):right(c)})}
+ c.done=true;hush();if(G.aim){G.aim=false;aim()}G.n++;const e=check(c),g=G;g.busy=true;mine('お待{ま}たせいたしました！').then(()=>{if(G===g)e.length?wrong(c,e):right(c)})}
 
 async function right(c){const g=G;if(c.id==='yamada'&&!g.solo){const y=store.get('rush-yamada',null)||{h:G0,n:-1};y.n++;store.set('rush-yamada',y);if(y.n>0&&STORY[y.n-1]){c.bye=L(...STORY[y.n-1]);g.story=c.bye}}G.perf++;G.combo++;G.maxc=Math.max(G.maxc,G.combo);const add=100+Math.round((PAT[mode]?Math.max(0,c.pat):.3)*50)+Math.min(G.combo-1,5)*20;G.pts+=add;$('#pt').textContent=G.pts.toLocaleString();$('#cb').textContent=G.combo>1?`${G.combo}명 연속 완벽!`:'저녁 러시';
  SE.ok();Actor.set(joy(c.id,G.combo));pop(G.combo>1?`${G.combo}연속! +${add}`:`완벽! +${add}`,'y');const [ja,ko]=c.bye?[c.bye.ja,c.bye.ko]:WHO[c.id].thx;c.said=[];bubble(L(ja,ko),mode==='easy'||!!c.bye);ear(true);

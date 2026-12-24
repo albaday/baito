@@ -31,7 +31,12 @@ async function openBook(id){hush();SE.page();const B=BOOK[id],pg=pages(id),met=O
  const nw=app.querySelectorAll('.memo .new');$('.sheet2').onclick=e=>{if(!e.target.closest('button'))nw.forEach(x=>x.classList.remove('new'))};
  $('#ky').onclick=()=>{hush();const w=who(id);speak(say[0],{who:id,pitch:w.pitch,rate:Math.min(1,w.rate)})};$('#cl').onclick=()=>{SE.page();people()};$('#pv').onclick=()=>openBook(met[at-1]);$('#nxp').onclick=()=>openBook(met[at+1]);
  const src=await sketch(id,B.m3&&dayRec(3).done?B.m3:B.m),p=$('#pic');if(p&&$('.bk'))p.innerHTML=`<img src="${src}" alt="${B.n} 연필 그림">`}
-Object.assign(SE,{page(){try{const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.16,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2*.16;n.buffer=b;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=1800;n.connect(f).connect(ac.destination);n.start(t)}catch(e){}}});
+// 종이 넘기는 소리: 바스락거리는 잡음이 부풀었다 가라앉고, 끝에 종이가 가볍게 내려앉는다
+function paper(){try{ac=ac||new (window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();const R=ac.sampleRate,T=.46+Math.random()*.08,N=R*(T+.12)|0,b=ac.createBuffer(1,N,R),d=b.getChannelData(0);let lo=0,hi=0,fl=.6,ft=.6,th=0;
+ for(let i=0;i<N;i++){const t=i/R,u=t/T,n=Math.random()*2-1;if(i%(R/70|0)===0)ft=.25+Math.random()*.75;fl+=(ft-fl)*.004;const c=u<1?.10+.34*Math.sin(Math.PI*Math.min(1,u*1.15)):.1;lo+=c*(n-lo);hi+=.05*(lo-hi);
+  const env=u<1?Math.pow(Math.sin(Math.PI*Math.pow(u,.62)),1.5):0,k=t-(T-.05);th+=.045*(n-th);d[i]=(lo-hi)*env*fl*.34+(k>0?th*Math.exp(-k*48)*Math.min(1,k*260)*.55:0)}
+ const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start()}catch(e){}}
+Object.assign(SE,{page:paper});
 
 /* ── 게임 속 그림을 연필 그림으로 바꾼다 ── */
 async function sketch(id,mood){const im=new Image;im.src=Puppet.ok?Puppet.still(id,mood):SRC(id);try{await im.decode()}catch(e){return SRC(id)}const W=240,H=Math.round(W*im.height/im.width),c=document.createElement('canvas'),s=document.createElement('canvas');c.width=W;c.height=H;s.width=Math.round(W/7);s.height=Math.round(H/7);const x=c.getContext('2d'),y=s.getContext('2d');

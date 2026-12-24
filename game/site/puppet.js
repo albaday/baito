@@ -54,7 +54,7 @@ const Puppet=(()=>{
    const T=[tex(id,crop(id)),tex(id+m1,crop(id,m1)),tex(id+m2,crop(id,m2)),tex('f'+id+m1,flow(id,m1)),tex('f'+id+m2,flow(id,m2))];T.forEach((t,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t)});
    const f=IMGS[id+'-flow'],fw=f.width&&f.width!==300?f.width/2:2,fh=f.width&&f.width!==300?f.height/FACES.length:2;g.viewport(0,0,w,h);g.uniform2f(u.S,w,h);g.uniform2f(u.E,.5/fw,.5/fh);g.uniform4f(u.K,t1,ss(t1),t2,ss(t2));g.drawArrays(g.TRIANGLES,0,6);return c}}})();
  // 새 그림의 입: 원래 입과 같은 구조(가운데가 끊긴 윗선 두 개 + 분홍 아랫입술)를 그대로 그리고, 말할 때 아랫입술이 내려가며 벌어진다
- function mouth(g,L,o,wd){const [x0,y0,x1,y1,sag]=L,n=g.pen,mx=(x0+x1)/2,W=(x1-x0)*(.42+.58*Math.min(1,wd))*(1-.06*o),a=mx-W/2,b=mx+W/2,H=W*n.open*o,up=sag-H*(sag<0?.02:.13),dn=sag+H*.92,th=n.lip*(1-.22*o);
+ function mouth(g,L,o,wd,gp=1){const [x0,y0,x1,y1,sag]=L,n=g.pen,mx=(x0+x1)/2,W=(x1-x0)*(.42+.58*Math.min(1,wd))*(1-.06*o),a=mx-W/2,b=mx+W/2,H=W*n.open*o,up=sag-H*(sag<0?.02:.13),dn=sag+H*.92,th=n.lip*(1-.22*o);
   const Y=(t,d)=>y0+(y1-y0)*t+4*t*(1-t)*d,X=t=>a+W*t,flat=(t,d)=>y0+(y1-y0)*t+Math.pow(4*t*(1-t),.62)*d; // flat: 아래쪽은 둥글고 도톰하게
   const line=(f,d,t0,t1)=>{for(let i=0;i<=24;i++){const t=t0+(t1-t0)*i/24;x[i?'lineTo':'moveTo'](X(t),f(t,d))}},back=(f,d,t0,t1)=>{for(let i=24;i>=0;i--){const t=t0+(t1-t0)*i/24;x.lineTo(X(t),f(t,d))}};
   if(n.sh){const [sw,sy,st,sc]=n.sh,c=(x0+x1)/2,yy=y0+(y1-y0)/2+sy+Math.max(0,dn-sag)*.8;x.fillStyle=sc;x.beginPath();x.moveTo(c-sw,yy);x.quadraticCurveTo(c,yy-.3,c+sw,yy);x.quadraticCurveTo(c,yy+st*2,c-sw,yy);x.fill()} // 아랫입술 밑 그림자
@@ -63,7 +63,7 @@ const Puppet=(()=>{
   if(H>.6){x.save();x.beginPath();line(Y,up,0,1);back(flat,dn,0,1);x.closePath();x.fillStyle=n.inn;x.fill();x.clip();x.fillStyle=n.tng;x.beginPath();x.ellipse(mx,Y(.5,0)+dn+H*.06,W*.33,H*.55,0,0,7);x.fill();x.restore();
    x.strokeStyle=n.low;x.lineWidth=n.w*.62;x.lineCap='round';x.beginPath();line(flat,dn,.03,.97);x.stroke()}
   if(n.lipc&&n.hi){x.fillStyle='#fff';const k=x.globalAlpha;x.globalAlpha=k*.8;x.beginPath();x.ellipse(mx-W*.09,flat(.41,H>.6?dn:sag)+th*.5,1.25,.55,0,0,7);x.fill();x.globalAlpha=k}
-  const gap=(n.gap===0?0:.055)*Math.max(0,1-H/2.5),tw=t=>n.w*(.27+.25*Math.pow(Math.abs(2*t-1),1.4)); // 윗선: 입꼬리는 굵고 가운데로 갈수록 가늘다
+  const gap=gp*(n.gap===0?0:.055)*Math.max(0,1-H/2.5),tw=t=>n.w*(.27+.25*Math.pow(Math.abs(2*t-1),1.4)); // 윗선: 입꼬리는 굵고 가운데로 갈수록 가늘다
   x.fillStyle=n.ink;for(const [t0,t1] of [[0,.5-gap],[.5+gap,1]]){x.beginPath();for(let i=0;i<=16;i++){const t=t0+(t1-t0)*i/16;x[i?'lineTo':'moveTo'](X(t),Y(t,up)-tw(t))}for(let i=16;i>=0;i--){const t=t0+(t1-t0)*i/16;x.lineTo(X(t),Y(t,up)+tw(t))}x.fill()}
   for(const t of [0,1]){x.beginPath();x.arc(X(t),Y(t,up),tw(t),0,7);x.fill()}}
  // q: {t:{표정:세기}, L:[입 자리], sp:{happy,shock}(그림 입), o 벌림, w 너비, ov 입을 따로 그리는 정도}
@@ -73,12 +73,12 @@ const Puppet=(()=>{
   if(on.length){if(MG.ok){const c=MG.draw(id,on[0],q.t[on[0]],on[1],on[1]?q.t[on[1]]:0),[a,b,w,h]=MG.box(id);x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(a,b,w,h);x.drawImage(c,a,b);x.restore()}else for(const m of on)im(id+'-'+m,g.face,Math.min(1,q.t[m]*1.3))}
   if(blink)im(id+'-blink',g.eye);
   if(q.ov>.01){const A=q.ov,o=Math.max(0,Math.min(1.05,q.o));im(id+'-skin',g.skin.normal,A);const k=['happy','shock'].reduce((a,b)=>q.sp[b]>q.sp[a]?b:a),sp=g.spr&&g.spr[k],e=Math.max(0,Math.min(1,(o-.05)/.13)),s=sp?q.sp[k]*e:0;
-   if(s<.99){x.globalAlpha=A*(1-s);mouth(g,q.L,sp?o*(1-q.sp[k]):o,q.w)}
+   if(s<.99){x.globalAlpha=A*(1-s);mouth(g,q.L,sp?o*(1-q.sp[k]):o,q.w,q.gp)}
    if(s>.01){const f=g.face,m=IMGS[id+'-'+k],r=m.width/f[2],z=.26+.74*Math.pow(Math.min(1,o),.8),kw=.88+.12*Math.min(1,q.w);x.globalAlpha=A*s;x.drawImage(m,(sp[0]-f[0])*r,(sp[1]-f[1])*r,sp[2]*r,sp[3]*r,sp[0]+sp[2]*(1-kw)/2,sp[4]+(sp[1]-sp[4])*z,sp[2]*kw,sp[3]*z)}}
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}
  // 이 표정이 다 자리 잡았을 때의 모습
  function goal(id,mood,lv){const [f,t,mk,ma,o]=face(mood,lv),g=GEO[id],N=g.lip.normal,M=mk&&mk!=='happy'&&g.lip[mk]||N,sp={happy:+(mk==='happy'),shock:+(mk==='shock')};
-  return{t:Object.fromEntries(FACES.map(m=>[m,m===f?t:0])),L:N.map((v,i)=>v+(M[i]-v)*(mk==='shock'?1:ma)),sp,o,w:1,ov:mood==='normal'||t>.97?0:1}}
+  return{t:Object.fromEntries(FACES.map(m=>[m,m===f?t:0])),L:N.map((v,i)=>v+(M[i]-v)*(mk==='shock'?1:ma)),sp,o,w:1,gp:mk&&mk!=='happy'?0:1,ov:mood==='normal'||t>.97?0:1}}
  function draw(id,p,lag,br){const g=GEO[id],[a,b,w,h]=g.face,r=Math.PI/180,z=(v,m)=>Math.max(-m,Math.min(m,v));gl.viewport(0,0,W*Q,H*Q);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.S,g.w,627);gl.uniform4f(U.F,a+w/2,b+h/2,w,h);gl.uniform4f(U.M,z(p[0],10)*r,z(p[1],1.1),z(p[2],1.3),0);gl.uniform1f(U.lag,z(lag,10)*r);gl.uniform1f(U.br,br);gl.drawArrays(gl.TRIANGLES,0,N*N*6)}
  const cache={};
@@ -101,7 +101,7 @@ const Puppet=(()=>{
   const q=S.q,g=S.g;let moving=0;
   for(const m of FACES){const d=g.t[m]-q.t[m],up=g.t[m]>0,w=up?S.spd:Math.max(9,S.spd);if(Math.abs(d)>.002||Math.abs(S.tv[m])>.02){S.tv[m]+=(d*w*w-S.tv[m]*w*1.9)*dt;q.t[m]=Math.max(0,Math.min(1,q.t[m]+S.tv[m]*dt));moving=1}else if(d){q.t[m]=g.t[m];S.tv[m]=0;moving=1}}
   const r=1-Math.exp(-dt*S.spd*.95),go=(a,b,k=r)=>{const d=b-a;if(Math.abs(d)<.004)return b;moving=1;return a+d*k};
-  for(let i=0;i<5;i++)q.L[i]=go(q.L[i],g.L[i]);for(const k in q.sp)q.sp[k]=go(q.sp[k],g.sp[k]);S.ro=go(S.ro,g.o);const still0=moving;
+  for(let i=0;i<5;i++)q.L[i]=go(q.L[i],g.L[i]);for(const k in q.sp)q.sp[k]=go(q.sp[k],g.sp[k]);S.ro=go(S.ro,g.o);q.gp=go(q.gp,g.gp);const still0=moving;
   S.rv=go(S.rv,still0?1:g.ov,1-Math.exp(-dt*30));
   if(on||S.on||moving||S.dirty||S.blink!==S.bl){S.on=on;S.bl=S.blink;S.dirty=0;q.ov=Math.max(on,S.rv);q.o=S.ro+(A.o-S.ro)*on;q.w=1+(A.w-1)*on;paint(S.id,q,S.blink)}
   draw(S.id,S.p,S.lag,Math.sin(now/540));raf=requestAnimationFrame(loop)}

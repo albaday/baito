@@ -89,6 +89,18 @@ if os.path.exists(SHEET):   # ChatGPT 가 그린 표정 모음이 있으면 그�
                     c_=np.array(q['poly']).mean(0);cv2.circle(M_,(int(c_[0]-x0_),int(c_[1]-y0_)),20,1,-1)
                 w_*=cv2.GaussianBlur(M_,(0,0),1.5)
             t_=np.stack([lum*.95+3,lum*.97+2,lum],-1) if S['iris']=='blue' else np.stack([lum*.80+4,lum*.84+4,lum*.93+6],-1);e[...]=e*(1-w_[...,None])+t_*w_[...,None]
+    # 표정 그림의 피부색을 자리마다 평소 그림에 맞춘다 (그림마다 볼, 턱의 색이 조금씩 달라서 입 둘레에 네모가 비쳤다)
+    nb=cv2.imread(D+'/normal.png',cv2.IMREAD_UNCHANGED).astype(np.float32);sk0=np.median(nb[int(fb[1]+(fb[3]-fb[1])*.5):int(fb[1]+(fb[3]-fb[1])*.62),int(fb[0]+(fb[2]-fb[0])*.35):int(fb[0]+(fb[2]-fb[0])*.65),:3].reshape(-1,3),0)
+    near=lambda q:(np.abs(q[...,:3].astype(np.float32)-sk0).max(2)<26)&(q[...,3]>250)
+    for m in R:
+        q=R[m].astype(np.float32);w_=cv2.erode((near(nb)&near(q)).astype(np.uint8),np.ones((3,3))).astype(np.float32);d_=(nb[...,:3]-q[...,:3])*w_[...,None];B_=lambda x,s_:cv2.GaussianBlur(x,(0,0),s_);W1,W2=B_(w_,9),B_(w_,34);lo=(B_(d_,9)+.15*B_(d_,34))/(W1+.15*W2+1e-3)[...,None]
+        on=cv2.GaussianBlur((np.abs(q[...,:3]-sk0).max(2)<44).astype(np.float32),(0,0),1.2)[...,None];q[...,:3]=np.clip(q[...,:3]+np.clip(lo,-16,16)*on,0,255);R[m]=q.astype(R[m].dtype)
+    # 얼굴 윤곽, 귀, 옆머리는 평소 그림을 그대로 둔다 (표정 그림의 턱선이 조금 달라 두 겹으로 보였다). 눈썹 높이에서는 앞머리까지, 그 아래는 얼굴 안쪽만 바꾼다
+    e0,e1,e2,e3=[int(cx+S['eye'][0]/K),int(cy+S['eye'][1]/K),int(cx+(S['eye'][0]+S['eye'][2])/K),int(cy+(S['eye'][1]+S['eye'][3])/K)];H_,W_=nb.shape[:2]
+    sk_=(near(nb)|((np.abs(nb[...,:3]-sk0).max(2)<70)&(nb[...,3]>250))).astype(np.uint8);sk_[:e1]=0;sk_=cv2.morphologyEx(sk_,cv2.MORPH_OPEN,np.ones((3,3)));lb=cv2.connectedComponents(sk_)[1];ny,nx=int(fb[1]+(fb[3]-fb[1])*.56),(e0+e2)//2-14
+    face_=(lb==lb[ny,nx]).astype(np.uint8);C_,_=cv2.findContours(face_,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);cv2.drawContours(face_,C_,-1,1,-1);hull=cv2.convexHull(max(C_,key=cv2.contourArea));hm=np.zeros((H_,W_),np.uint8);cv2.fillConvexPoly(hm,hull,1)
+    yy_,xx_=np.mgrid[0:H_,0:W_];wide=((xx_>e0-16)&(xx_<e2+16)).astype(np.uint8);inn=np.where(yy_<e3+2,wide,hm*wide).astype(np.uint8);dist_=cv2.distanceTransform(inn,cv2.DIST_L2,5);wm=np.clip((dist_-np.where(yy_<e3-6,1,9))/7,0,1).astype(np.float32);wm=cv2.GaussianBlur(wm,(0,0),1.5)[...,None]
+    for m in R:q=R[m].astype(np.float32);R[m]=(nb*(1-wm)+q*wm).astype(R[m].dtype)
     g=lambda x,y:((x-cx)*K,(y-cy)*K);bx=S['skin']['normal'];zone=[int(cx+bx[0]/K)-26,int(cy+bx[1]/K)+S.get('mz',0),int(cx+(bx[0]+bx[2])/K)+26,int(cy+(bx[1]+bx[3])/K)+S.get('mb',26)];ext=[1e9,1e9,0,0]
     for m in('happy','shock','worry','sad','angry'):
         im=crop(R[m]);src[m]=im;save(f'{ID}-{m}',part(im,S['face'],10),90);Z4=[zone[0]-24,zone[1]-6,zone[2]+24,zone[3]+22] if m=='happy' else zone;B4,Q4=lips(R[m],S['skinc'],Z4);ext=[min(ext[0],B4[0]),min(ext[1],B4[1]),max(ext[2],B4[2]),max(ext[3],B4[3])]
@@ -103,7 +115,7 @@ else:
     for m,f in AUTO.items():
         g=f'{D}/{m}.png';src[m]=crop(aligned(g)) if os.path.exists(g) else f();save(f'{ID}-{m}',part(src[m],S['face'],10),86)
     save(f'{ID}-blink',part(eyes(base,'blink'),S['eye'],6),88)
-save(f'{ID}-skin',part(clean,big,S.get('sf',4)),92)
+save(f'{ID}-skin',part(clean,big,S.get('sf',9)),94)
 S['skin']={k:big for k in('normal','happy','angry','worry','shock','sad')}
 import re
 t=open('site/actor.js').read();i=t.index('const GEO=')+10;j=t.index('\n',i);G=json.loads(t[i:j].rstrip(';'));G[ID]={'w':627,**{k:S[k] for k in('face','eye','skin','lip')},'pen':PEN,**({'spr':SPR} if SPR else {})}; # pen: 선 굵기, 색, 벌림

@@ -74,7 +74,7 @@ def flows(g,A,B):
         o=d.calc(I.clip(0,255).astype(np.uint8),J.clip(0,255).astype(np.uint8),None)
         f=o*(1-Wt[...,None])+F*1;top=((1-cv2.GaussianBlur((Ea|Eb).astype(np.float32),(0,0),2.5))*np.clip((cut+4-np.arange(H))/10,0,1)[:,None])[...,None];f=f*(1-top)+F*top   # 눈썹 자리에서는 눈썹 움직임만
         sp=g['skin']['happy'];mx,my=(sp[0]+sp[2]/2-a)*Q,(sp[1]-b)*Q;low=np.clip((my+2-np.arange(H))/12,0,1)[:,None,None];f=f*low   # 입은 따로 그린다
-        xs_=np.arange(W);side=np.clip(np.minimum(xs_-(ex-14),(ex+ew+14)-xs_)/12,0,1)[None,:,None];return cv2.GaussianBlur((f*side*stay[...,None]).astype(np.float32),(0,0),2)
+        xs_=np.arange(W);side=np.clip(np.minimum(xs_-(ex-14),(ex+ew+14)-xs_)/12,0,1)[None,:,None];edge=np.clip((np.arange(H)-3)/16,0,1)[:,None,None];return cv2.GaussianBlur((f*side*edge*stay[...,None]).astype(np.float32),(0,0),2)
     return one(ga,gb,Da,Db,Ea),one(gb,ga,Db,Da,Eb),info
 def warp(I,f):
     h,w=f.shape[:2];y,x=np.mgrid[0:h,0:w].astype(np.float32);return cv2.remap(I,x+f[...,0],y+f[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
