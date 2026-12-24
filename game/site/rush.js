@@ -24,8 +24,10 @@ function clipOf(ja,o){const k=vkey(ja),w=o.who||(o.lip&&Actor.id)||'';if(window.
 // 이 말을 녹음한 사람. 손님 말이면 그 손님, 내가 할 말이면 me
 const teller=(ja,like)=>{if(!VOICE)return like||'';const k=vkey(ja);if(like&&VOICE[like]&&VOICE[like][k])return like;return['yamada','tanaka','suzuki','sato','miyamoto','emma','kimura','leo','mori','nakai','rin','tencho','me'].find(x=>VOICE[x]&&VOICE[x][k])||''};
 const mute=()=>!voices.length&&!VOICE;
-function hush(){tok++;if(!AM.paused&&PAUSED)AM.pause();try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
-function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(!d){d=1;if(me===tok&&Actor.el&&o.lip)Actor.hush();res(me===tok)}},open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;emote(ja,est);Actor.talk(kana(ja),o.rate||1)}};
+// 말하다가 끊기면(일시정지, 다음으로 넘기기, 다른 앱으로 나가기) 기다리던 쪽에 '못 끝냈다'고 알려 준다. 멈춰 있는 동안은 알리지 않는다
+const PEND=new Set();
+function hush(){tok++;for(const f of[...PEND])f();if(!AM.paused&&PAUSED)AM.pause();try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
+function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(d)return;d=1;PEND.delete(fin);if(me===tok){if(Actor.el&&o.lip)Actor.hush();return res(true)}const w=()=>PAUSED||document.hidden?setTimeout(w,80):res(false);w()};PEND.add(fin);const open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;emote(ja,est);Actor.talk(kana(ja),o.rate||1)}};
  const device=()=>{try{if(VOICE||!voices.length)throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voices[0];u.rate=o.rate||1;u.pitch=o.pitch||1;u.onstart=open;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(open,600);let q=0;const iv=setInterval(()=>{if(d)return clearInterval(iv);let on=1;try{on=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}q=on?0:q+1;if(q>3&&op)fin()},150);setTimeout(fin,est*2+2200)}catch(e){open();setTimeout(fin,est)}};
  const play=c=>{
  AU.muted=false;AU.src=c.src;AU.onended=fin;AU.onplaying=()=>{AU.onplaying=null;if(me!==tok)return;if(o.lip&&G)emote(ja,c.len);if(o.lip&&G)Actor.voice({env:c.env,len:c.len,seq:[[0,c.len/1000,kana(ja)]]},AU);if(o.cut){setTimeout(()=>{if(me===tok)AU.muted=true},c.len*o.cut[0]);setTimeout(()=>{AU.muted=false},c.len*o.cut[1])}};
