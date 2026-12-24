@@ -33,8 +33,9 @@ CUE='''63 0.00 17.44
 93 875.36 11.20
 94 890.56 5.12
 95 899.68 16.48'''
-os.makedirs('/tmp/sp',exist_ok=True)
+os.makedirs('/tmp/sp',exist_ok=True);ME='voice/clips/me.json';old=json.load(open(ME));json.dump({},open(ME,'w'))   # 주인공은 새로 자른 것만 또렷하게 다듬고 합친다
 for l in CUE.split('\n'):
     n,a,d=l.split();f=f'/tmp/sp/{n}.wav'
     subprocess.run(['ffmpeg','-v','error','-y','-ss',a,'-t',str(float(d)+.6),'-i',sys.argv[1],f],check=True)
     r=subprocess.run([sys.executable,'tools/voice_cut.py',f,n],capture_output=True,text=True);print(n,r.stdout.strip().split('\n')[-1],r.stderr[-200:]);[print('  ',x) for x in r.stdout.split('\n') if '확인' in x and '←' in x]
+subprocess.run([sys.executable,'tools/voice_power.py','me','-13'],check=True);new=json.load(open(ME));old.update(new);json.dump(old,open(ME,'w'),ensure_ascii=False);print('주인공',len(new),'줄 새로',len(old),'줄 모두')

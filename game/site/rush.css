@@ -500,3 +500,4 @@ a.cta{display:grid;place-items:center;text-decoration:none}
 @media(max-width:385px){.aiz button .jp{font-size:13.500px}}
 @media(max-height:790px){.odr{min-height:36px}.odr img,.odr svg{height:30px}.keys button{min-height:44px}.od .boss svg{width:56px;height:56px}.od .boss{grid-template-columns:56px 1fr}}
 @media(max-height:700px){.keys{grid-template-columns:repeat(6,1fr);gap:6px}.keys button{font-size:19px}.keys .ok5{font-size:15px}}
+@media(max-width:374px){.wk s{display:none}}@media(max-height:700px) and (max-width:819px){.lamp{box-shadow:0 0 8px 3px #fffbe0}}
