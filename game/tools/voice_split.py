@@ -67,6 +67,8 @@ MOOD='''123 0 8.16
 ODEN='''124 0 11.2
 125 15.2 9.52
 126 28.72 27.6'''
+# 3일차 ご利用ですか (baito_voice_goriyo.mp3):  python3 tools/voice_split.py <mp3> goriyo
+if 'goriyo' in sys.argv[2:]:CUE='127 0 8.12'
 if 'oden' in sys.argv[2:]:CUE=ODEN
 if 'mood' in sys.argv[2:]:CUE=MOOD
 if 'story' in sys.argv[2:]:CUE=STORY
