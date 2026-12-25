@@ -6,9 +6,9 @@ function vpack(g){return VP.at[g]=VP.at[g]||(async()=>{const x=VP.ix[g];try{cons
 // n일차 i번째 장면에 필요한 묶음. 1일차 앞 장면은 1a만 있으면 된다
 const vneed=(n,i)=>n===1&&i<3?['1a']:VG.slice(0,n+1);
 // 인물 그림: 처음 화면에 나오는 사람부터 받고 나머지는 뒤에서 받는다
-const Cast={all:null};
+const Cast={first:null,all:null};
 // 장면을 시작하기 전에 목소리와 인물을 기다린다. 오래 걸리면 목소리는 기다리지 않고 시작할 수 있다
-async function ready(n,i){await VP.start;const L=VP.ix?vneed(n,i).filter(g=>VP.ix[g]&&VP.ix[g].size&&!VP.ok[g]):[],cast=n===1&&i<2?null:Cast.all;
+async function ready(n,i){await VP.start;const L=VP.ix?vneed(n,i).filter(g=>VP.ix[g]&&VP.ix[g].size&&!VP.ok[g]):[],cast=n===1&&i<2?Cast.first:Cast.all;
  let go;const skip=new Promise(r=>go=r),all=Promise.all(L.map(vpack)),both=Promise.all([all,cast]).then(()=>1);
  if(!await Promise.race([both,raw(250)])){const d=document.createElement('div');let t=0;d.className='sheet';d.id='vload';d.innerHTML='<div role="status"><h2>목소리를 가져오는 중</h2><p>손님들이 가게로 오고 있어요.</p><div class="vbar"><i></i></div><button class="sub" hidden>기다리지 않고 시작</button></div>';document.body.append(d);const b=$('button',d);b.onclick=()=>go();
   const iv=setInterval(()=>{const s=L.reduce((a,g)=>a+VP.ix[g].size,0),q=L.reduce((a,g)=>a+(VP.ix[g].got||0),0);$('i',d).style.width=(s?100*q/s:100)+'%';if(++t>25&&L.length)b.hidden=false},200);
