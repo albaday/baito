@@ -48,7 +48,17 @@ FIX='''96 0.0 31.36
 107 218.48 12.72
 108 235.2 2.96
 109 242.16 2.16'''
+# 늘린 이야기 (baito_voice_story.mp3):  python3 tools/voice_split.py <mp3> story
+STORY='''110 0 33.04
+111 37.04 30.88
+112 71.92 35.2
+113 111.12 32.72
+114 147.84 12.4
+115 164.24 14.32
+116 182.56 14.4
+117 200.96 14.56'''
 if 'fix' in sys.argv[2:]:CUE=FIX
+if 'story' in sys.argv[2:]:CUE=STORY
 os.makedirs('/tmp/vsplit',exist_ok=True);ME='voice/clips/me.json';old=json.load(open(ME));json.dump({},open(ME,'w'))   # 주인공은 새로 자른 것만 또렷하게 다듬고 합친다
 for l in CUE.split('\n'):
     n,a,d=l.split();f=f'/tmp/vsplit/{n}.wav'

@@ -16,8 +16,10 @@ def mood(x):
     if w=='rin' and x['ja'].startswith(('……ごめん','……私','……うん。隠')):return '[quiet] [sad]'
     return MOOD[w]
 no=max(o['no'] for o in S)+1;out=[];by={}
+HAVE={(o['who'],j) for o in S for l in o['lines'] for j in l['ja']}
 for x in N:
-    if x['scene']=='상품 진열':continue   # 견본으로만 나오는 말
+    if (x['who'],x['ja']) in HAVE:continue
+    if x['scene']=='상품 진열' and x['kind'].startswith(('듣고','다른')):continue   # 견본으로만 나오는 말
     by.setdefault((x['who'],mood(x)),[]).append(x['ja'])
 by.pop(('rin',' '),None)
 for (w,m),L in by.items():

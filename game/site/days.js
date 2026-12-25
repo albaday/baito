@@ -6,7 +6,7 @@ function lineUI(d,id,name,ck='22:30'){hush();BGM.play('end');G={story:1};app.inn
 async function reply(d,put,os){$('#pan').innerHTML=`<p class="ask">뭐라고 답장할까요?</p><div class="opts">${os.map((o,i)=>`<button class="op" data-i="${i}"><span class="jp">${jp(o[0])}</span>${mode==='easy'?`<small>${o[1]}</small>`:''}</button>`).join('')}</div>`;
  const o=os[await new Promise(r=>app.querySelectorAll('.op').forEach(b=>b.onclick=()=>r(+b.dataset.i)))];$('#pan').innerHTML=mode==='easy'?'':'<p class="cap2">메시지를 누르면 뜻이 나와요.</p>';await put(o[0],o[1],1);await put(o[2],o[3]);return o}
 async function lineEnd(d){$('#pan').innerHTML='<button class="cta" id="nx">오늘의 근무 결과 보기</button>';$('#nx').scrollIntoView({block:'nearest'});await new Promise(r=>$('#nx').onclick=r);alive(d)}
-async function s7(d){const ru=d.rush||{n:0,perf:0,pts:0};d.rows=()=>[['러시에서 완벽하게',`${ru.perf}/${ru.n}명`],['러시 점수',ru.pts.toLocaleString()+'점']];const put=lineUI(d,'rin','リン');
+async function s7(d){await narr(d,'22:10','퇴근길',[['밤공기가 차가워요.','일본에 와서, 오늘 말을 제일 많이 했어요.'],WHYN[store.get('baito2-why',0)]||WHYN[0]]);const ru=d.rush||{n:0,perf:0,pts:0};d.rows=()=>[['러시에서 완벽하게',`${ru.perf}/${ru.n}명`],['러시 점수',ru.pts.toLocaleString()+'점']];const put=lineUI(d,'rin','リン');
  await put('今日{きょう}おつかれ〜！初日{しょにち}どうだった？','오늘 수고했어~! 첫날 어땠어?');
  await reply(d,put,[['楽{たの}しかったです！でも疲{つか}れました〜','재밌었어요! 근데 피곤하네요~','わかる〜！明日{あした}もよろしくね！','알지~! 내일도 잘 부탁해!'],['大変{たいへん}有意義{ゆういぎ}な一日{いちにち}でした。','매우 뜻깊은 하루였습니다.','かたっ！タメ口{ぐち}でいいよ〜','딱딱해! 반말 해도 돼~'],['うん、おいしかった！','응, 맛있었어!','え、何{なに}食{た}べたの？','어, 뭐 먹었어?']]);
  await put('そういえばさ、なんで一週間{いっしゅうかん}だけなの？','그러고 보니, 왜 딱 일주일만 일하는 거야?');await put('店長{てんちょう}に聞{き}いても、笑{わら}うだけなんだよね。','점장님한테 물어봐도 웃기만 하더라.');
