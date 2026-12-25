@@ -37,7 +37,7 @@ const plainKo=(o,f)=>f==='city'?CITY[o.want.city][1]:f==='day'?DAYF[o.want.day].
 /* ── 송장 놀이 ── */
 const SLEN=80;
 const PIN='<svg viewBox="0 0 346 165" preserveAspectRatio="none" aria-hidden="true"><g fill="#a9d3b4" stroke="#a9d3b4" stroke-linecap="round" stroke-linejoin="round"><path d="M288 24 L300 10 L318 14 L336 22 L326 38 L304 36 L292 44 Z" stroke-width="12"/><path d="M312 64 L318 96 L300 138 L276 132 L250 116 L226 118 L196 130 L166 128 L128 116" fill="none" stroke-width="27"/><path d="M142 146 L176 147" stroke-width="11"/><path d="M86 96 L104 104 L100 132 L88 138 L84 116 Z" stroke-width="16"/><path d="M20 152 L42 128" stroke-width="8"/></g></svg>';
-function parcel(d,o){return new Promise(async done=>{const list=o.list?[...o.list]:null,ppl=['miyamoto','tanaka','suzuki','sato','yamada','emma'];let bag=[],i=0;
+function parcel(d,o){return new Promise(async done=>{BGM.play(o.list?'story':'rush');const list=o.list?[...o.list]:null,ppl=['miyamoto','tanaka','suzuki','sato','yamada','emma'];let bag=[],i=0;
  const g=G={t:0,pts:0,combo:0,maxc:0,n:0,sum:0,perf:0,asks:0,lost:0,c:null,busy:true};
  const next=()=>{if(list)return list.shift();if(!bag.length)bag=i?[...ppl].sort(()=>Math.random()-.5):['miyamoto','tanaka','yamada','suzuki','sato','emma'];const id=bag.shift();return takeOrder(id,i<1?0:i<3?1:2,i++)};
  app.innerHTML=hudHTML(o.ck||'18:00',o.pct||20,o.label||'택배 접수','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML(o.tint||'#ff8a3c',o.op==null?.06:o.op)+'<div class="pan slipan" id="pan"></div>';bindPause();scrollTo(0,0);$('#st').classList.remove('tall');$('#st').classList.add('short');$('#st').querySelectorAll('svg').forEach(e=>(e.getAttribute('viewBox')||'').startsWith('0 -46')&&e.setAttribute('viewBox','0 0 400 286'));

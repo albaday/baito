@@ -26,15 +26,15 @@ const teller=(ja,like)=>{if(!VOICE)return like||'';const k=vkey(ja);if(like&&VOI
 const mute=()=>!voices.length&&!VOICE;
 // 말하다가 끊기면(일시정지, 다음으로 넘기기, 다른 앱으로 나가기) 기다리던 쪽에 '못 끝냈다'고 알려 준다. 멈춰 있는 동안은 알리지 않는다
 const PEND=new Set();
-function hush(){tok++;for(const f of[...PEND])f();if(!AM.paused&&PAUSED)AM.pause();try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
-function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{let d=0,op=0;const fin=()=>{if(d)return;d=1;PEND.delete(fin);if(me===tok){if(Actor.el&&o.lip)Actor.hush();return res(true)}const w=()=>PAUSED||document.hidden?setTimeout(w,80):res(false);w()};PEND.add(fin);const open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;emote(ja,est);Actor.talk(kana(ja),o.rate||1)}};
+function hush(){tok++;BGM.talk(0);for(const f of[...PEND])f();if(!AM.paused&&PAUSED)AM.pause();try{speechSynthesis.cancel()}catch(e){}try{AU.onended=AU.onplaying=null;AU.pause()}catch(e){}if(Actor.el)Actor.hush()}
+function speak(ja,o={}){const me=tok,t=plain(ja).replace(/……/g,'、'),est=Math.max(650,kana(ja).length*135/(o.rate||1));return new Promise(res=>{BGM.talk(1);let d=0,op=0;const fin=()=>{if(d)return;d=1;PEND.delete(fin);if(me===tok)BGM.talk(0);if(me===tok){if(Actor.el&&o.lip)Actor.hush();return res(true)}const w=()=>PAUSED||document.hidden?setTimeout(w,80):res(false);w()};PEND.add(fin);const open=()=>{if(!op&&!d&&me===tok&&o.lip&&G){op=1;emote(ja,est);Actor.talk(kana(ja),o.rate||1)}};
  const device=()=>{try{if(VOICE||!voices.length)throw 0;const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.voice=voices[0];u.rate=o.rate||1;u.pitch=o.pitch||1;u.onstart=open;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(open,600);let q=0;const iv=setInterval(()=>{if(d)return clearInterval(iv);let on=1;try{on=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}q=on?0:q+1;if(q>3&&op)fin()},150);setTimeout(fin,est*2+2200)}catch(e){open();setTimeout(fin,est)}};
  const play=c=>{
  AU.muted=false;AU.src=c.src;AU.onended=fin;AU.onplaying=()=>{AU.onplaying=null;if(me!==tok)return;if(o.lip&&G)emote(ja,c.len);if(o.lip&&G)Actor.voice({env:c.env,len:c.len,seq:[[0,c.len/1000,kana(ja)]]},AU);if(o.cut){setTimeout(()=>{if(me===tok)AU.muted=true},c.len*o.cut[0]);setTimeout(()=>{AU.muted=false},c.len*o.cut[1])}};
  const p=AU.play();if(p)p.catch(()=>{if(me===tok&&!d)setTimeout(()=>{if(me!==tok||d)return;const q=AU.play();if(q)q.catch(()=>{if(me===tok&&!d)device()})},120)});setTimeout(()=>{if(me===tok)fin()},c.len+2500)};
  const c=clipOf(ja,o);if(c)return play(c);const l=vlate();if(!l)return device();l.then(()=>{if(me!==tok)return fin();const c=clipOf(ja,o);c?play(c):device()})})}
 
-const AM=new Audio();function mine(ja,rate=1){const c=VOICE&&VOICE.me&&VOICE.me[vkey(ja)];if(!c)return Promise.resolve();return new Promise(r=>{AM.src=c.src;AM.playbackRate=rate;AM.onended=()=>r();const p=AM.play();if(p)p.catch(()=>r());setTimeout(r,c.len/rate+400)})}
+const AM=new Audio();function mine(ja,rate=1){const c=VOICE&&VOICE.me&&VOICE.me[vkey(ja)];if(!c)return Promise.resolve();return new Promise(res=>{const r=()=>{BGM.talk(0);res()};BGM.talk(1);AM.src=c.src;AM.playbackRate=rate;AM.onended=()=>r();const p=AM.play();if(p)p.catch(()=>r());setTimeout(r,c.len/rate+400)})}
 /* ── 글자: 난이도마다 다르게 ── */
 const jp=s=>mode==='real'?plain(s):furi(s);                       // 실전은 후리가나도 없음
 const word=k=>`${jp(TOOL[k][0])}${mode==='easy'?`<small>${TOOL[k][1]}</small>`:''}`;
@@ -74,16 +74,16 @@ const tall=()=>mode==='easy',vbox=()=>tall()?'0 -46 400 332':'0 0 400 286';
 const lightOf=t=>({'#1b2a5a':'eve','#101c44':'night','#0b1540':'night','eve':'eve'})[t]||'dusk';
 const stageHTML=(tint,op,k=lightOf(tint))=>`<div class="stage${tall()?' tall':''} lt-${k}" id="st" data-t="${k}"><svg viewBox="${vbox()}" preserveAspectRatio="xMidYMax slice">${tall()?img('stage/store-'+k,-30,-46,460,353):img('stage/store-'+k,0,0,400,307)}<g id="wait"></g></svg><div id="cust">${Puppet.ok?'':'<svg viewBox="0 0 400 286"><g transform="translate(0 66)"><g id="cg"></g></g></svg>'}</div><svg class="ctr" viewBox="${vbox()}" preserveAspectRatio="xMidYMax slice">${img('stage/counter',0,196,400)}</svg><div id="wps"></div><div id="goods"></div><div class="pat" id="pat" hidden><i></i></div><div id="bub"></div></div>`;
 function bindPause(){const b=$('#pz');if(b)b.onclick=pause}
-function pause(){if(PAUSED)return;PAUSED=true;if(G)G.pause=true;hush();const d=document.createElement('div');d.className='sheet';d.id='sheet';
- d.innerHTML=`<div role="dialog" aria-label="일시정지"><h2>잠깐 쉬는 중</h2><p>${DAY?'나가도 이 장면부터 이어서 할 수 있어요.':'지금 나가면 이번 판 점수는 사라져요.'}</p><button class="cta" id="rs">계속하기</button><button class="sub" id="ex">나가기</button></div>`;
- document.body.append(d);$('#rs').onclick=resume;$('#ex').onclick=()=>{unpause();quit()};$('#rs').focus({preventScroll:true})}
-function unpause(){PAUSED=false;if(G)G.pause=false;const d=$('#sheet');if(d)d.remove()}
+function pause(){if(PAUSED)return;PAUSED=true;if(G)G.pause=true;hush();BGM.hold(true);const d=document.createElement('div');d.className='sheet';d.id='sheet';
+ d.innerHTML=`<div role="dialog" aria-label="일시정지"><h2>잠깐 쉬는 중</h2><p>${DAY?'나가도 이 장면부터 이어서 할 수 있어요.':'지금 나가면 이번 판 점수는 사라져요.'}</p><button class="cta" id="rs">계속하기</button><button class="sub" id="ex">나가기</button><button class="sub snd2" id="sn"></button></div>`;
+ document.body.append(d);$('#rs').onclick=resume;const sn=()=>$('#sn').innerHTML=SPK(BGM.on)+(BGM.on?'음악 끄기':'음악 켜기');sn();$('#sn').onclick=()=>{BGM.toggle();BGM.hold(true);sn()};$('#ex').onclick=()=>{unpause();quit()};$('#rs').focus({preventScroll:true})}
+function unpause(){PAUSED=false;BGM.hold(false);if(G)G.pause=false;const d=$('#sheet');if(d)d.remove()}
 function resume(){unpause();retalk()}
 function retalk(){if(G&&G.retalk)return G.retalk();if(G&&G.c&&G.c.talking&&!G.c.done){G.c.said=[];talk(G.c.lines,true)}}
 function quit(){hush();if(G)clearInterval(G.iv);G=null;DAY=null;home()}
 
 /* ── 근무 ── */
-function start(rule,solo){LEN=DAY?115:150; // 하루 안에서는 짧게: 같은 손님이 세 번 넘게 오지 않도록
+function start(rule,solo){BGM.play(solo?'story':'rush');LEN=DAY?115:150; // 하루 안에서는 짧게: 같은 손님이 세 번 넘게 오지 않도록
  const first=!solo&&(!store.get('rush-plays',0)||!!DAY&&DAY.n===1),next=maker(rule,first);
  G={t:0,pts:0,combo:0,maxc:0,n:0,perf:0,missed:[],shot:null,rule,first,next,solo:!!solo,line:solo||[next(),next(),next()],c:null,busy:true,over:false,heat:null};
  app.innerHTML=hudHTML(solo?'21:00':'19:00',solo?80:40,solo?'마지막 손님':'저녁 러시','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML('eve')+'<div class="pan" id="pan"></div>';bindPause();

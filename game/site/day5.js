@@ -71,7 +71,7 @@ async function torch(d){alive(d);const T=['light','candle','aa','tea','bread','w
 const ICE5={sato:['一{ひと}つください。……あ、やっぱり二{ふた}つで。','하나 주세요. …아, 그냥 두 개로요.',2,'二{ふた}つです。','두 개요.',['なんか……いいお店{みせ}ですね、ここ。','왠지… 좋은 가게네요, 여기.']],tanaka:['家族{かぞく}三人{さんにん}で、一{ひと}つずつお願{ねが}いします！','가족 세 명이서 하나씩 부탁해요!',3,'三{みっ}つです！','세 개요!',['息子{むすこ}、「がんばって」って、ちゃんと言{い}えました！','아들이 "힘내"라고 제대로 말했어요!']],miyamoto:['四{よっ}つ、いただけますか？','네 개 주시겠어요?',4,'四{よっ}つ、お願{ねが}いします。','네 개 부탁드려요.',['皆{みな}さん、いい声{こえ}をしていますね。','다들 목소리가 참 좋네요.']],suzuki:['お隣{となり}さんの分{ぶん}も合{あ}わせて、六{むっ}つくださいな。','옆집 것까지 합해서 여섯 개 주세요.',6,'六{むっ}つよ。','여섯 개예요.',['暗{くら}いと、声{こえ}が近{ちか}くに聞{き}こえるわね。','어두우니 목소리가 가깝게 들리네요.']],nakai:['夜勤{やきん}の前{まえ}に……七{なな}つ、食{た}べる。','야간 근무 전에… 일곱 개 먹을래.',7,'七{なな}つ。','일곱 개.',['この夜{よる}、漫画{まんが}に描{か}くよ。','이 밤, 만화로 그릴게.']],emma:['アイス、八{やっ}つ！ ともだち、たくさん！','아이스크림 여덟 개! 친구 많아요!',8,'八{やっ}つ！','여덟 개!',['でんきがないの、キャンプみたい！','불이 없으니까 캠핑 같아요!']],kimura:['……九{ここの}つ。声{こえ}が、外{そと}まで聞{き}こえた。','…아홉 개. 목소리가 밖까지 들리더군.',9,'……九{ここの}つだ。','…아홉 개.',['……いい店{みせ}だ。','…좋은 가게야.']],yamada:['野球部{やきゅうぶ}のやつらに配{くば}る。二十個{にじゅっこ}くれ！','야구부 녀석들한테 나눠 줄 거야. 스무 개 줘!',20,'二十個{にじゅっこ}だ！','스무 개!',['娘{むすめ}に、言{い}えたぞ。「いってらっしゃい」って。','딸한테 말했어. "잘 다녀와"라고.']],mori:['バスのお客{きゃく}さん二十八人{にじゅうはちにん}に、一{ひと}つずつ！','버스 손님 스물여덟 명한테 하나씩!',28,'二十八個{にじゅうはっこ}です！','스물여덟 개요!']};
 const CALL5=[['アイス、いかがですかー！','아이스크림 어떠세요~!'],['冬{ふゆ}のアイスは、溶{と}けないうちが、おいしいですよー！','겨울 아이스크림은 녹기 전이 제일 맛있어요~!'],['残{のこ}り、あと少{すこ}しですー！','이제 얼마 안 남았어요~!']];
 const MELT={easy:0,basic:170,real:115};
-function iceSale(d){return new Promise(done=>{const sh=a=>a.sort(()=>Math.random()-.5),A=sh(['tanaka','miyamoto']),B=sh(['suzuki','nakai']),C=sh(['emma','yamada']),list=['sato',...A,...B,...C,'kimura','mori'];
+function iceSale(d){return new Promise(done=>{BGM.play('rush');const sh=a=>a.sort(()=>Math.random()-.5),A=sh(['tanaka','miyamoto']),B=sh(['suzuki','nakai']),C=sh(['emma','yamada']),list=['sato',...A,...B,...C,'kimura','mori'];
  const g=G={t:0,pts:0,combo:0,n:0,perf:0,sum:0,left:100,c:null,busy:true,ice:1};
  app.innerHTML=hudHTML('20:30',70,'녹기 전에 팔기','<div class="pts" id="pt">100</div><small>남은 아이스</small>')+stageHTML(DK,.3)+'<div class="pan" id="pan"></div>';bindPause();scrollTo(0,0);const st=$('#st');st.classList.remove('tall');st.classList.add('short','talk','cd','ices');st.querySelectorAll('svg').forEach(e=>(e.getAttribute('viewBox')||'').startsWith('0 -46')&&e.setAttribute('viewBox','0 0 400 286'));
  let last=performance.now();g.iv=setInterval(()=>{if(G!==g)return clearInterval(g.iv);const n=performance.now(),dt=Math.min(.25,(n-last)/1000);last=n;if(g.pause)return;const M=MELT[mode];if(!M||g.over)return;if(!g.hold)g.t+=dt;const e=$('#ml');if(e){e.style.transform=`scaleX(${Math.max(0,1-g.t/M)})`;e.parentNode.classList.toggle('low',g.t>M*.72)}if(g.t>M){g.over=1;melt()}},100);
@@ -112,7 +112,7 @@ async function f3(d){scene('18:40','트럭 도착','#1b2a5a',.2);SE.horn();$('#g
  await say(d,'tencho','失敗{しっぱい}はね、隠{かく}すと大{おお}きくなる。話{はな}すと、小{ちい}さくなるんだ。','실수는 말이야, 숨기면 커지고 말하면 작아져.','gentle',{cap:'점장님의 목소리는 조금도 화나 있지 않았어요.'})}
 async function f4(d){scene('19:20','정전','#1b2a5a',.3);lightning();await wait(700);
  await say(d,'rin','よし、アイスは冷凍庫{れいとうこ}に入{い}れて……','좋아, 아이스크림은 냉동고에 넣고…','normal',{cap:'창밖이 번쩍이더니, 바로 천둥이 울렸어요.'});
- lightning();await wait(350);SE.down();dark('dk');await wait(700);
+ lightning();await wait(350);BGM.play(null,.15);SE.down();dark('dk');await wait(700);
  await say(d,'rin','えっ、停電{ていでん}！？','어, 정전?!','shock',{cap:'가게의 불이 모두 꺼졌어요. 방송도 나오지 않아요.'});
  await say(d,'rin','お客{きゃく}さんが不安{ふあん}になっちゃう。まず、声{こえ}をかけて！','손님들이 불안해해. 먼저 말을 걸어 줘!','normal',{next:'어둠 속에서 알리기'});
  const g=await talkShift(d,{list:['calm','step'],calm:1,group:1,hint:1,ck:'19:25',pct:46,label:'정전 안내',tint:DK,op:.2,dark:'dk'});alive(d);d.max+=4;d.got+=Math.round(g.sum/2*4);
@@ -120,7 +120,7 @@ async function f4(d){scene('19:20','정전','#1b2a5a',.3);lightning();await wait
  await torch(d);
  scene('19:55','정전',DK,.3);dark('dk');const mid=duo(d,['suzuki','kimura'],[['suzuki','あら、ろうそく……落{お}としちゃった。','어머, 양초를… 떨어뜨렸네.','hmm','어둠 속에서 양초가 데구루루 굴러갔어요.'],['kimura','……足元{あしもと}、気{き}をつけて。……ほら。','…발밑 조심하시오. …자.','normal','누군가 양초를 주워 할머니 손에 쥐여 줬어요.'],['suzuki','ご親切{しんせつ}に、ありがとうございます。','친절하시네요, 고맙습니다.','gentle'],['kimura','……いや。','…별거 아니오.','hmm','어두워서 서로의 얼굴은 보이지 않았어요.'],['suzuki','……あの。今{いま}の、声{こえ}……。','…저기. 방금 그 목소리….','shock','돌아온 건 문 닫히는 소리뿐이었어요.']]);await mid}
 const CNDL=`<div class="cndl">${kit('candle')}</div>`;
-async function f5(d){scene('20:05','촛불 하나',DK,.18);dark('cd');$('#goods').innerHTML=CNDL;
+async function f5(d){scene('20:05','촛불 하나',DK,.18);BGM.play('night');dark('cd');$('#goods').innerHTML=CNDL;
  await say(d,'rin','……ねえ。昨日{きのう}の話{はなし}、今{いま}してもいい？','…있잖아. 어제 얘기, 지금 해도 돼?','hmm',{cap:'손님들이 돌아가고, 계산대에 촛불 모양 LED 등을 하나 켰어요.'});
  await say(d,'rin','私{わたし}ね……声優{せいゆう}になりたいの。','나 말이야… 성우가 되고 싶어.','gentle',{cap:'그래서 손님들 흉내를 그렇게 잘 냈던 거예요.'});
  await say(d,'rin','子{こ}どもの頃{ころ}、「変{へん}な声{こえ}」って笑{わら}われて。ずっと、小{ちい}さい声{こえ}で話{はな}してた。','어릴 때 "이상한 목소리"라고 놀림받아서, 계속 작은 목소리로만 말했어.','sad');
@@ -130,13 +130,13 @@ async function f5(d){scene('20:05','촛불 하나',DK,.18);dark('cd');$('#goods'
  await say(d,'rin',...[['……もう。そういうの、暗{くら}いところで言{い}わないで。','…정말. 그런 말, 어두운 데서 하지 마.','gentle'],['新人{しんじん}のくせに。……かっこいいなあ、もう。','신입이면서. …멋있네, 정말.','happy'],['私{わたし}は……どっちも、あきらめたくない。','나는… 둘 다 포기하고 싶지 않아.','normal']][w]);
  SE.drip();await wait(300);SE.drip();await say(d,'rin','……あれ？ 今{いま}の音{おと}、なに？','…어? 방금 무슨 소리야?','hmm',{cap:'냉동고 쪽에서 똑, 똑, 물방울 소리가 나요.'});
  await say(d,'rin','アイス！！ 溶{と}けちゃう！！','아이스크림!! 녹아 버려!!','shock')}
-async function f6(d){scene('20:25','아이스 백 개 대작전',DK,.18);dark('cd');$('#goods').innerHTML=CNDL;
+async function f6(d){scene('20:25','아이스 백 개 대작전',DK,.18);BGM.play('story');dark('cd');$('#goods').innerHTML=CNDL;
  await say(d,'rin','放送{ほうそう}は使{つか}えない。でも……声{こえ}なら、出{だ}せる。','방송은 못 써. 그래도… 목소리는 낼 수 있어.','normal',{cap:'냉동고 온도계는 아직 영하 18도. 전화로 물으니 점장님도 "지금 바로 팔면 괜찮아"라고 했어요.'});
  await say(d,'rin','冬{ふゆ}のアイス、いかがですかー！！','겨울 아이스크림, 어떠세요~!!','happy',{cap:'전화도 안 끊고, 린 선배가 문을 활짝 열고 외쳤어요. 처음 듣는, 크고 맑은 목소리였어요.',next:'녹기 전에 다 팔기'});
  const g=await iceSale(d);alive(d);d.x.sold=100-g.left;d.x.over=!!g.over;d.rush={n:g.n,perf:g.perf,pts:g.sum};d.max+=12;d.got+=Math.round(g.sum/9*12);
- scene('21:00','아이스 백 개 대작전',DK,.18);dark('cd');
+ scene('21:00','아이스 백 개 대작전',DK,.18);BGM.play('story');dark('cd');
  await say(d,'rin',g.over?'溶{と}けちゃった分{ぶん}は……シェイクってことで！':'うそ……ほとんど、売{う}れちゃった！',g.over?'녹아 버린 건… 셰이크인 걸로!':'말도 안 돼… 거의 다 팔렸어!',g.over?'bright':'happy',{cap:`<b>${100-g.left}개</b>를 팔았어요. <b>${g.n}명</b> 중 <b>${g.perf}명</b>은 한 번에 정확하게!${g.over?' 녹은 건 팔지 않고 따로 빼 뒀어요.':''}`})}
-async function f7(d){scene('21:10','불이 켜진 가게',DK,.18);dark('cd');SE.up();await wait(500);dark('');const s=$('#st');if(s)s.classList.add('on5');
+async function f7(d){scene('21:10','불이 켜진 가게',DK,.18);dark('cd');SE.up();BGM.play('story');await wait(500);dark('');const s=$('#st');if(s)s.classList.add('on5');
  await say(d,'rin','ついた！ 電気{でんき}、ついたよ！','켜졌다! 불 켜졌어!','happy',{cap:'가게에 남아 있던 손님들이 손뼉을 쳤어요.'});await gone();SE.door();
  await say(d,'tencho','はあ、はあ……！ お店{みせ}は！？ アイスは！？','헉, 헉…! 가게는?! 아이스크림은?!','worry',{cap:'점장님이 우산도 없이 뛰어왔어요.'});
  await say(d,'rin',`残{のこ}りは、これだけです！`,'남은 건 이게 다예요!','bright');

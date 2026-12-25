@@ -19,7 +19,7 @@ const THING={bento:['お弁当{べんとう}、','도시락','heat'],chicken:['�
   cash:{who:'leo',lead:['申{もう}し訳{わけ}ございません。','죄송합니다.'],hey:['おかいけい、おねがいします！','계산 부탁해요!'],tip:'엠마와 레오, 다른 손님까지 <b>모두에게</b> 말해요.',q:'카드 단말기 고장! 현금만 된다고 하기',s:[[['カードは','카드는',1],['現金{げんきん}は','현금은',0],['お箸{はし}は','젓가락은',0]],[['ご利用{りよう}いただけません。','이용하실 수 없습니다.',1],['ご利用{りよう}いただけます。','이용하실 수 있습니다.',0],['お付{つ}けしますか？','넣어 드릴까요?',0]],[['現金{げんきん}のみです。','현금만 됩니다.',1],['カードのみです。','카드만 됩니다.',0],['無料{むりょう}です。','무료입니다.',0]]],ok:['オッケー！ お金{かね}、あります！','오케이! 돈 있어요!']}};
 
 /* o: {list:[손님 키 또는 'line','cash'], calm, tut, group} */
-function talkShift(d,o){return new Promise(done=>{const list=[...o.list],N=list.length;
+function talkShift(d,o){return new Promise(done=>{BGM.play(o.dark?null:o.calm?'story':'rush');const list=[...o.list],N=list.length;
  const g=G={t:0,pts:0,combo:0,n:0,perf:0,sum:0,hint:o.hint??3,c:null,busy:true};
  app.innerHTML=hudHTML(o.ck||'18:00',o.pct??20,o.label||'관광객 응대','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML(o.tint||'#ff8a3c',o.op??.06)+'<div class="pan" id="pan"></div>';bindPause();scrollTo(0,0);const st=$('#st');st.classList.remove('tall');st.classList.add('short','talk');if(o.dark)st.classList.add(o.dark);st.querySelectorAll('svg').forEach(e=>(e.getAttribute('viewBox')||'').startsWith('0 -46')&&e.setAttribute('viewBox','0 0 400 286'));
  let last=performance.now();g.iv=setInterval(()=>{if(G!==g)return clearInterval(g.iv);const n=performance.now(),dt=Math.min(.25,(n-last)/1000);last=n;if(!g.pause&&!g.mid)tk(dt)},100);

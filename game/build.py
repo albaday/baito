@@ -10,7 +10,7 @@ for f in sorted(glob.glob('site/char/*.webp')):
     I[n]=b(f)
 for f in sorted(glob.glob('site/stage/*.webp')): I['stage/'+os.path.basename(f)[:-5]]=b(f)
 import re
-JS=['rush','voice','feel','day','days','story','events','book','day2','day3','day4','day5','boot'];js='\n'.join(open(f'site/{n}.js').read() for n in JS if os.path.exists(f'site/{n}.js'))
+JS=['rush','bgm','voice','feel','day','days','story','events','book','day2','day3','day4','day5','boot'];js='\n'.join(open(f'site/{n}.js').read() for n in JS if os.path.exists(f'site/{n}.js'))
 if VO: js=js.replace("app.innerHTML='<p style=",'VOICE='+json.dumps({os.path.basename(f)[:-5]:json.load(open(f)) for f in VO},ensure_ascii=False)+";\napp.innerHTML='<p style=",1)
 assert js.count('OPEN_ALL=false')==1;js=js.replace('OPEN_ALL=false','OPEN_ALL=true');assert js.count('LAST=3;')==1;js=js.replace('LAST=3;',f"LAST={os.environ.get('LAST','5')};")
 def r(a,c,n):
@@ -22,7 +22,7 @@ r('href="char/${s.id}.webp"','href="${IMG[s.id]}"',1);r('href="char/${s.id}-worr
 r('src="stage/box.webp"','src="\'+IMG[\'stage/box\']+\'"',2)
 r('src="stage/${k}.webp"','src="${IMG[\'stage/\'+k]}"',2);r('href="stage/${s.good}.webp"','href="${IMG[\'stage/\'+s.good]}"',1)
 assert '.webp' not in js
-h=re.sub(r'<script src="(voice|feel|day|days|story|events|book|day2|day3|day4|day5|boot)\.js"></script>\n','',open('site/index.html').read())
+h=re.sub(r'<script src="(bgm|voice|feel|day|days|story|events|book|day2|day3|day4|day5|boot)\.js"></script>\n','',open('site/index.html').read())
 h=h.replace('<link rel="stylesheet" href="rush.css">','<style>'+__import__('re').sub(r'url\((font/\w+\.woff2)\)',lambda m:'url(data:font/woff2;base64,'+__import__('base64').b64encode(open('site/'+m.group(1),'rb').read()).decode()+')',open('site/rush.css').read())+'</style>')
 h=h.replace('<script src="actor.js"></script>','<script>const IMG='+json.dumps(I)+';</script>\n<script>'+open('site/actor.js').read()+'</script>')
 h=h.replace('<script src="orders.js"></script>','<script>'+open('site/orders.js').read()+'</script>').replace('<script src="puppet.js"></script>','<script>'+open('site/puppet.js').read()+'</script>').replace('<script src="rush.js"></script>','<script>'+js+'</script>')

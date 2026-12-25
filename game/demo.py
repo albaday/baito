@@ -6,6 +6,7 @@ import json,os,glob
 shutil.copytree('voice/pack','demo/voice')
 for f in glob.glob('demo/voice/d[4-7]*'):os.remove(f)   # 잠긴 날의 목소리는 싣지 않는다
 ix=json.load(open('demo/voice/index.json'));json.dump({k:v for k,v in ix.items() if k not in('4','5','6','7')},open('demo/voice/index.json','w'))
+os.remove('demo/music/night.mp3')
 e=open('demo/events.js').read();k=e.index('/* 4일차: 유통기한 골라내기 */');open('demo/events.js','w').write(e[:k])
 d=open('site/day4.js').read();m=re.search(r"DAYS\[4\]=\{title:'[^']*',sub:'[^']*',who:'nakai',night:1,tease:'[^']*'",d).group(0)
 open('demo/day4.js','w').write('// 4일차는 준비 중\n'+m+',ev:[],sc:[]};\n')
