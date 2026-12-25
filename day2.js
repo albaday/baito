@@ -1,114 +1,149 @@
-// 2일차 · 점장 없는 날 대본 (형식은 day1.js 맨 위 설명 참고)
-{
-const THANKS=['me','ありがとうございました。','감사합니다.'];
-window.DAY={n:2,label:'2일차',
- intro:{who:'rin',sys:'미나토마트 아르바이트 2일차. 오늘은 점장님이 쉬는 날이라 린 선배와 둘이서 오후 5시부터 밤 10시까지 근무해요.',ja:'今日{きょう}は二人{ふたり}だけど、一緒{いっしょ}に頑張{がんば}ろう！',ko:'오늘은 둘뿐이지만 같이 힘내자!'},
- prevLink:{text:'1일차를 아직 안 했다면',label:'1일차부터 하기',href:'index.html'},
- words:[['揚{あ}げ物{もの}','튀김류','揚{あ}げ物{もの}、補充{ほじゅう}しといて。','튀김 좀 채워 놔.'],['宅配便{たくはいびん}','택배','宅配便{たくはいびん}を送{おく}りたいです。','택배를 보내고 싶어요.'],['申{もう}し訳{わけ}ございません','대단히 죄송합니다','大変{たいへん}申{もう}し訳{わけ}ございません。','대단히 죄송합니다.']],
- reviewer:'rin',reviewTitle:'출근 전, 린 선배의 어제 복습',
- review:[
- {from:'1-1',q:'ねえ、夜{よる}に出勤{しゅっきん}しても、最初{さいしょ}のあいさつは？',qk:'저기, 밤에 출근해도 첫인사는?',o:[{t:'おはようございます。',r:1},{t:'こんばんは。'},{t:'お疲{つか}れ様{さま}でした。'}],e:'시간과 상관없이 그날 처음 만나면 おはようございます. お疲{つか}れ様{さま}でした는 퇴근할 때예요.'},
- {from:'3-2',q:'お弁当{べんとう}を買{か}ったお客{きゃく}さんに、何{なん}て聞{き}く？',qk:'도시락 산 손님한테 뭐라고 물어?',o:[{t:'お弁当{べんとう}、温{あたた}めますか？',r:1},{t:'お弁当{べんとう}、温{あたた}かいですか？'},{t:'お弁当{べんとう}、食{た}べますか？'}],e:'温{あたた}める(데우다)와 温{あたた}かい(따뜻하다)를 헷갈리지 마세요.'},
- {from:'3-4',q:'お客{きゃく}さんが「大丈夫{だいじょうぶ}です」って言{い}ったら、袋{ふくろ}は？',qk:'손님이 大丈夫です라고 하면 봉투는?',o:[{t:'넣지 않는다 (필요 없다는 뜻)',r:1,ko:1},{t:'넣는다 (괜찮으니 넣어 달라는 뜻)',ko:1},{t:'괜찮으시냐고 다시 물어본다',ko:1}],e:'大丈夫{だいじょうぶ}です는 정중한 거절이에요. かしこまりました로 받으면 돼요.'},
- {from:'4A',q:'タバコの「35番{ばん}」、確認{かくにん}するときは？',qk:'담배 "35번", 확인할 때는?',o:[{t:'35番{ばん}でよろしいですか？',r:1},{t:'35円{えん}でよろしいですか？'},{t:'35本{ほん}でよろしいですか？'}],e:'番{ばん}은 번호, 円{えん}은 돈, 本{ほん}은 개비예요.'},
- {from:'5-1',q:'お客{きゃく}さんの声{こえ}が聞{き}こえなかったら？',qk:'손님 목소리가 안 들리면?',o:[{t:'申{もう}し訳{わけ}ございません、もう一度{いちど}よろしいでしょうか。',r:1},{t:'え？何{なん}ですか？'},{t:'はい、温{あたた}めますね。'}],e:'짐작으로 답하지 말고 정중하게 되물어요.'},
- {from:'5-2',q:'1,000円{えん}もらったら、何{なん}て言{い}う？',qk:'1,000엔 받으면 뭐라고 해?',o:[{t:'1,000円{えん}をお預{あず}かりします。',r:1},{t:'1,000円{えん}からお預{あず}かりします。'},{t:'1,000円{えん}をください。'}],e:'から는 현장에서 자주 들리지만 틀린 바이트 경어예요. 쓸 때는 を.'},
- {from:'8-1',q:'先{さき}に帰{かえ}るときは？',qk:'먼저 퇴근할 때는?',o:[{t:'お先{さき}に失礼{しつれい}します。',r:1},{t:'お先{さき}にどうぞ。'},{t:'いってきます。'}],e:'お先{さき}にどうぞ는 "먼저 하세요"라는 양보예요.'}],
- evaluator:'rin',evalTitle:'린 선배의 오늘 평가',rankTitle:'린 선배 평가',
- evalExtra:{who:'tanaka',min:2,ja:'田中{たなか}さん、最後{さいご}までちょっと怒{おこ}ってたね。謝{あやま}るときは、まず「申{もう}し訳{わけ}ございません」だよ。',ko:'다나카 씨, 끝까지 좀 화나 있었지. 사과할 땐 먼저 申し訳ございません이야.'},
- rank:[['二日目{ふつかめ}でこれはすごいよ！店長{てんちょう}に自慢{じまん}しとくね。','이틀째에 이건 대단해! 점장님한테 자랑해 둘게.',50],['落{お}ち着{つ}いて対応{たいおう}できてたね！','침착하게 잘 대응했어!',30],['店長{てんちょう}なしでよく頑張{がんば}ったね。','점장님 없이 잘 버텼어.',20],['謝{あやま}り方{かた}、一緒{いっしょ}に練習{れんしゅう}しよっか。','사과하는 법, 같이 연습하자.',10],['大丈夫{だいじょうぶ}、私{わたし}も最初{さいしょ}はボロボロだったよ。','괜찮아, 나도 처음엔 엉망이었어.',0]],
- nextText:'다음 주, 외국인 관광객 단체 손님이 온대요.',
- next:{label:'3일차 이어하기 (무료 체험)',href:'day3.html',event:'day3_click'},
- surveyNext:['편의점 3일차','음식점','알바 면접'],
- steps:[
-{id:'1-1',tag:'선배에게 출근 인사',who:'rin',enter:1,sys:'오후 5시, 직원용 문으로 들어왔어요. 오늘은 점장님이 쉬는 날이라 린 선배가 먼저 와 있어요.',
- lines:[['rin','おはよう！昨日{きのう}はおつかれ〜。','안녕! 어제 수고했어~.']],p:'뭐라고 인사할까요?',o:[
- {t:'昨日{きのう}はありがとうございました。',pre:'おはようございます。',k:'(안녕하세요.) 어제는 감사했습니다.',r:2,e:'일본에서는 전날 신세 진 사람을 다시 만나면 「昨日{きのう}はありがとうございました」라고 먼저 말하는 습관이 있어요. 이 한마디로 인상이 확 좋아져요.',re:['rin','いえいえ〜！今日{きょう}もよろしくね。','아냐아냐~! 오늘도 잘 부탁해.']},
- {t:'おはようございます。',k:'안녕하세요.',r:1,e:'인사는 맞지만, 어제 도와준 선배에게는 「昨日{きのう}はありがとうございました」를 덧붙이는 게 일본 직장의 습관이에요.',re:['rin','うん、おはよ〜。','응, 안녕~.']},
- {t:'はじめまして。',k:'처음 뵙겠습니다.',r:-1,e:'어제 이미 만난 사이예요. 처음 만났을 때만 쓰는 인사예요.',re:['rin','え、昨日{きのう}会{あ}ったよね！？（笑{わら}）','어, 어제 만났잖아!? (웃음)']}],
- after:[['rin','今日{きょう}は店長{てんちょう}いないから、二人{ふたり}で頑張{がんば}ろうね。','오늘은 점장님 없으니까 둘이서 힘내자.']]},
-{id:'1-2',tag:'선배 지시 듣기',who:'rin',kind:'act',
- lines:[['rin','じゃあ、揚{あ}げ物{もの}の補充{ほじゅう}、お願{ねが}いしていい？','그럼 튀김 보충 부탁해도 돼?']],p:'린 선배 말대로 하려면?',o:[
- {t:'계산대 옆 튀김 진열장에 닭튀김을 채운다',k:'揚{あ}げ物{もの} = 튀김류, 補充{ほじゅう} = 보충',r:2,e:'일본 편의점 계산대 옆에는 닭튀김, 고로케 같은 따뜻한 튀김(ホットスナック)이 있어요. 저녁 시간 전에 채워 두는 게 중요한 업무예요. 어제처럼 복창하고 움직이면 완벽해요.',say:'揚{あ}げ物{もの}の補充{ほじゅう}ですね。わかりました。'},
- {t:'계산대에 비닐봉투를 채운다',k:'袋{ふくろ}の補充{ほじゅう} = 봉투 보충',r:-1,e:'「補充{ほじゅう}」만 듣고 고른 실수예요. 무엇을 보충할지는 앞의 揚{あ}げ物{もの}(튀김)에 있어요.',re:['rin','あ、袋{ふくろ}じゃなくて、揚{あ}げ物{もの}ね！','아, 봉투 말고 튀김!']},
- {t:'바닥을 걸레로 닦는다',k:'床{ゆか}掃除{そうじ} = 바닥 청소',r:-1,e:'지시와 상관없는 일이에요. 揚{あ}げ物{もの}(튀김)를 補充{ほじゅう}(보충)해 달라는 말이었어요.',re:['rin','えっと……揚{あ}げ物{もの}、お願{ねが}いね？','저기…… 튀김 부탁해?']}],
- after:[['sys','딩동! 손님이 들어왔어요.'],['rin','いらっしゃいませ〜！','어서 오세요~!']]},
-{id:'2-1',tag:'튀김 주문 복창',who:'miyamoto',enter:1,timer:15,sys:'퇴근길 회사원 미야모토 씨가 튀김 진열장을 보고 있어요.',
- lines:[['miyamoto','唐揚{からあ}げ、一{ひと}つください。','닭튀김 하나 주세요.']],p:'뭐라고 할까요?',o:[
- {t:'唐揚{からあ}げお一{ひと}つですね。',k:'닭튀김 하나 맞으시죠.',r:2,e:'주문을 받으면 상품과 개수를 복창해요. お一{ひと}つ처럼 개수에도 お를 붙이면 접객다운 말투가 돼요.',re:['miyamoto','はい。','네.']},
- {t:'唐揚{からあ}げ一{ひと}つですか？',k:'닭튀김 하나요?',r:1,e:'뜻은 통하지만 되묻는 말투라 못 알아들은 것처럼 들려요. 「お一{ひと}つですね」로 확인하는 게 자연스러워요.'},
- {t:'唐揚{からあ}げは売{う}り切{き}れです。',k:'닭튀김은 다 팔렸어요.',r:-1,e:'방금 채워 놓은 닭튀김이 진열장에 있어요. 売{う}り切{き}れ = 품절.',re:['miyamoto','え、そこにありますよね……？','어, 거기 있잖아요……?']}],ng:['miyamoto','……え？','……네?'],
- after:[['me','少々{しょうしょう}お待{ま}ちください。','잠시만 기다려 주세요.']]},
-{id:'2-2',tag:'젓가락 확인',who:'miyamoto',items:6,timer:15,sys:'닭튀김을 봉투에 담는 사이, 미야모토 씨가 컵라면도 올려놓았어요.',
- lines:[['miyamoto','これもお願{ねが}いします。','이것도 부탁해요.']],p:'뭐라고 물어볼까요?',o:[
- {t:'お箸{はし}はおつけしますか？',k:'젓가락 넣어 드릴까요?',r:2,e:'おつけする = (물건에) 곁들이다. 컵라면이나 도시락을 사면 젓가락, 숟가락이 필요한지 꼭 물어봐요. 이걸 잊으면 나중에 손님이 곤란해져요.',re:['miyamoto','一膳{いちぜん}お願{ねが}いします。','하나 부탁해요.']},
- {t:'お箸{はし}はありますか？',k:'젓가락 있으세요?',r:-1,e:'손님에게 젓가락을 갖고 있는지 묻는 말이 돼요. 가게가 줄지 물을 때는 「おつけしますか」예요.'},
- {t:'お湯{ゆ}を入{い}れましょうか？',k:'뜨거운 물 부어 드릴까요?',r:1,e:'친절하지만 일본 편의점에서는 보통 손님이 직접 매장 안 포트에서 물을 부어요. 먼저 젓가락이 필요한지부터 물어보세요.',re:['miyamoto','あ、自分{じぶん}でやります。お箸{はし}だけください。','아, 제가 할게요. 젓가락만 주세요.']}],ng:['miyamoto','……え？','……네?'],
- after:[THANKS],leave:1},
-{id:'3-1',tag:'택배 접수',who:'kimura',enter:1,items:7,timer:20,sys:'기무라 씨가 상자 하나를 안고 계산대로 왔어요.',
- lines:[['kimura','これ、送{おく}りたいんですけど。','이거 보내고 싶은데요.']],p:'뭐라고 할까요?',o:[
- {t:'宅配便{たくはいびん}ですね。',k:'택배군요.',r:2,e:'일본 편의점은 택배 접수도 해요. 손님이 하고 싶은 일을 먼저 한마디로 확인해 주면 안심해요.',re:['kimura','はい、お願{ねが}いします。','네, 부탁해요.']},
- {t:'返品{へんぴん}ですね。',k:'반품이군요.',r:-1,e:'返品{へんぴん}은 산 물건을 돌려주는 반품이에요. 送{おく}る(보내다)는 택배예요.',re:['kimura','いや、送{おく}りたいんです。','아니, 보내고 싶어요.']},
- {t:'お持{も}ち帰{かえ}りですか？',k:'가지고 가시나요?',r:-1,e:'음식점에서 포장인지 물을 때 쓰는 말이에요.'}],ng:['kimura','……え？','……네?']},
-{id:'3-2',tag:'송장 작성 부탁',who:'kimura',timer:20,sys:'택배를 보내려면 손님이 송장(伝票)을 써야 해요.',p:'뭐라고 할까요?',o:[
- {t:'こちらの伝票{でんぴょう}にご記入{きにゅう}をお願{ねが}いします。',k:'이쪽 송장에 기입 부탁드립니다.',r:2,e:'伝票{でんぴょう} = 송장, ご記入{きにゅう} = 기입. 「ご〜をお願{ねが}いします」는 손님에게 무언가를 부탁할 때 두루 쓰는 틀이에요.'},
- {t:'住所{じゅうしょ}を教{おし}えてください。',k:'주소를 알려 주세요.',r:1,e:'통하긴 하지만, 주소를 말로 받으면 주변 사람에게 들리고 받아 적다 틀릴 수도 있어요. 손님이 직접 송장에 쓰는 게 보통이에요.'},
- {t:'この紙{かみ}に書{か}いて。',k:'이 종이에 써.',r:-1,e:'손님에게 반말 명령형을 썼어요.'}],ng:['kimura','……はあ。','……허.'],
- after:[['kimura','はい、書{か}けました。','네, 다 썼어요.'],['me','お預{あず}かりいたします。ありがとうございました。','맡겠습니다. 감사합니다.']],leave:1},
-{id:'4A',rand:1,tag:'포인트 카드',who:'sato',enter:1,items:4,timer:20,sys:'어제 건전지를 찾던 사토 군이 빵과 우유를 올려놓았어요.',p:'계산 전에 뭐라고 물어볼까요?',o:[
- {t:'ポイントカードはお持{も}ちですか？',k:'포인트 카드 갖고 계세요?',r:2,e:'お持{も}ちですか = 갖고 계세요?(持{も}つ의 존경 표현). 일본 편의점에서 거의 모든 손님에게 묻는 질문이에요.',re:['sato','あ、アプリでお願{ねが}いします。','아, 앱으로 할게요.']},
- {t:'ポイントカードはありますか？',k:'포인트 카드 있어요?',r:1,e:'뜻은 맞지만 손님에게는 「お持{も}ちですか」가 정중해요.',re:['sato','あ、アプリで。','아, 앱으로요.']},
- {t:'ポイントカードをください。',k:'포인트 카드 주세요.',r:-1,e:'갖고 있는지 확인하지 않고 달라고 했어요. 없는 손님은 당황해요.'}],ng:['sato','え、持{も}ってないです……。','어, 없는데요…….'],after:[THANKS],leave:1},
-{id:'4B',rand:1,tag:'영수증 확인',who:'yamada',enter:1,items:2,timer:20,sys:'어제 그 야마다 씨예요. 계산이 끝나고 영수증이 출력됐어요.',p:'뭐라고 물어볼까요?',o:[
- {t:'レシートはご入用{いりよう}ですか？',k:'영수증 필요하세요?',r:2,e:'ご入用{いりよう} = 필요함. 요즘은 영수증을 안 받는 손님이 많아서 이렇게 물어봐요.',re:['yamada','いらない。','필요 없어.']},
- {t:'レシートはお持{も}ちですか？',k:'영수증 갖고 계세요?',r:-1,e:'"영수증을 갖고 계세요?"라는 뜻이 돼요. 필요한지 물을 때는 「ご入用{いりよう}ですか」예요. 포인트 카드를 물을 때의 「お持{も}ちですか」와 헷갈리기 쉬워요.',re:['yamada','……持{も}ってねえよ。','……안 갖고 있어.']},
- {t:'レシートを読{よ}みますか？',k:'영수증 읽으실래요?',r:-1,e:'필요한지가 아니라 읽을지를 묻는 이상한 말이 돼요.'}],ng:['yamada','……は？','……뭐?'],after:[['me','かしこまりました。ありがとうございました。','알겠습니다. 감사합니다.']],leave:1},
-{id:'4C',rand:1,tag:'공과금 결제',who:'suzuki',enter:1,timer:20,sys:'스즈키 할머니가 전기 요금 청구서를 내밀어요.',
- lines:[['suzuki','これ、払{はら}いたいんだけど。','이거 내고 싶은데.']],p:'뭐라고 할까요?',o:[
- {t:'お支払{しはら}いですね。こちらは現金{げんきん}のみとなります。',k:'납부군요. 이건 현금만 가능합니다.',r:2,e:'일본 편의점은 전기·가스 요금 같은 공과금도 받아요. 공과금은 보통 현금만 받으니 먼저 알려 드리면 친절해요. (가게나 청구서에 따라 다를 수 있어요)',re:['suzuki','はいはい、現金{げんきん}ね。','그래그래, 현금.']},
- {t:'これは銀行{ぎんこう}でお願{ねが}いします。',k:'이건 은행에서 해 주세요.',r:-1,e:'편의점에서 받을 수 있는 청구서예요. 할머니를 헛걸음하게 만들 뻔했어요.'},
- {t:'これ、何{なん}ですか？',k:'이거 뭐예요?',r:-1,e:'모르는 서류라도 손님 앞에서 이렇게 말하면 불안해해요. 모를 때는 「確認{かくにん}いたします」예요.'}],ng:['suzuki','……あら？','……어머?'],after:[THANKS],leave:1},
-{id:'5-1',tag:'클레임: 사과',who:'tanaka',enter:1,mood:'angry',timer:15,sys:'린 선배가 말한 "걱정되는 손님"이 왔어요. 어제 그 급한 회사원, 다나카 씨예요. 표정이 좋지 않아요.',
- lines:[['tanaka','ちょっと。昼{ひる}にここで弁当{べんとう}買{か}ったんだけど、お箸{はし}が入{はい}ってなかったんだよ。','저기요. 점심에 여기서 도시락 샀는데 젓가락이 안 들어 있었어요.']],p:'뭐라고 할까요?',o:[
- {t:'大変{たいへん}申{もう}し訳{わけ}ございません。',k:'대단히 죄송합니다.',r:2,e:'내 실수가 아니어도 가게를 대표해 먼저 사과하는 게 일본 접객의 기본이에요. 申{もう}し訳{わけ}ございません은 すみません보다 훨씬 정중한 사과예요.',re:['tanaka','……まあ、いいけどさ。','……뭐, 됐어요.']},
- {t:'すみません。',k:'미안해요.',r:1,e:'사과는 했지만 화난 손님에게는 가볍게 들려요. 클레임에는 「大変{たいへん}申{もう}し訳{わけ}ございません」을 써요.',re:['tanaka','……すみませんって。','……미안해요라니.']},
- {t:'それは私{わたし}じゃないです。',k:'그건 제가 아니에요.',r:-1,e:'사실이어도 손님에게는 핑계로 들려요. 손님 입장에서는 누가 했든 이 가게의 실수예요.',re:['tanaka','は？誰{だれ}でもいいよ、そんなの。','뭐? 누구든 상관없어요, 그런 건.']}],ng:['tanaka','……おい。','……이봐요.']},
-{id:'5-2',tag:'클레임: 해결',who:'tanaka',timer:15,sys:'다나카 씨는 회사로 돌아가 남은 도시락을 먹으려고 해요.',
- lines:[['tanaka','で、箸{はし}、もらえる？','그래서 젓가락 받을 수 있어요?']],p:'뭐라고 할까요?',o:[
- {t:'すぐにお持{も}ちいたします。',k:'바로 가져다드리겠습니다.',r:2,e:'お持{も}ちいたします = 가져다드리겠습니다. 사과 다음에는 바로 해결책을 말해야 손님 기분이 풀려요. すぐに(바로)가 핵심이에요.'},
- {t:'次{つぎ}から気{き}をつけてください。',k:'다음부터 조심해 주세요.',r:-1,e:'손님에게 조심하라고 한 꼴이에요. 조심해야 하는 건 가게 쪽이에요.'},
- {t:'お箸{はし}は有料{ゆうりょう}です。',k:'젓가락은 유료입니다.',r:-1,e:'일본 편의점 젓가락은 무료예요. (봉투만 유료예요) 게다가 가게 실수로 빠진 젓가락이에요.'}],ng:['tanaka','はあ！？','뭐라고요!?'],
- after:[['me','お待{ま}たせいたしました。','오래 기다리셨습니다.'],['tanaka','……それとさ、昨日{きのう}の弁当{べんとう}、二回{にかい}レジ打{う}たれてた気{き}がするんだけど。','……그리고, 어제 도시락, 계산이 두 번 찍힌 것 같은데요.']]},
-{id:'5-3',tag:'클레임: 모를 때',who:'tanaka',timer:15,sys:'어제 다나카 씨를 계산한 건 나예요. 두 번 찍었는지 기억이 확실하지 않아요.',p:'뭐라고 할까요?',o:[
- {t:'確認{かくにん}いたしますので、少々{しょうしょう}お待{ま}ちいただけますか。',k:'확인해 드릴 테니 잠시 기다려 주시겠어요?',r:2,e:'모를 때는 짐작으로 답하지 말고 「確認{かくにん}いたします」. 1일차에 배운 「少々{しょうしょう}お待{ま}ちください」보다 한 단계 더 정중한 「お待{ま}ちいただけますか」도 함께 써 봐요.'},
- {t:'たぶん大丈夫{だいじょうぶ}だと思{おも}います。',k:'아마 괜찮을 거예요.',r:-1,e:'확인 없이 넘기려고 했어요. 돈 문제에 "아마"는 화를 키워요.'},
- {t:'そんなはずはありません。',k:'그럴 리가 없습니다.',r:-1,e:'정중한 말투지만 손님 말을 부정했어요. 확인도 안 하고 부정하면 클레임이 커져요.'}],ng:['tanaka','……あのさあ。','……저기요.'],
- after:[['sys','린 선배가 계산대 기록을 함께 확인해 줬어요. 어제 계산은 한 번만 찍혀 있었어요.'],['me','お待{ま}たせいたしました。昨日{きのう}のお会計{かいけい}は一回{いっかい}だけでした。','오래 기다리셨습니다. 어제 계산은 한 번뿐이었습니다.'],['tanaka','……そっか。ならいいや。','……그래요. 그럼 됐어요.']],leave:1},
-{id:'6',tag:'선배에게 부탁',who:'rin',enter:1,timer:15,sys:'저녁 7시. 계산대 앞에 손님이 다섯 명이나 줄을 섰어요. 린 선배는 매장 안쪽에서 상품을 정리하고 있어요.',p:'린 선배에게 뭐라고 할까요?',o:[
- {t:'レジお願{ねが}いできますか。',pre:'リンさん、',k:'(린 선배,) 계산대 부탁드려도 될까요?',r:2,e:'お願{ねが}いできますか는 선배나 동료에게 일을 부탁할 때 쓰는 정중한 표현이에요. 1일차에 점장님이 「品出{しなだ}し、お願{ねが}いできる？」라고 한 것의 정중한 버전이에요.',re:['rin','はーい、今{いま}行{い}く！','네~, 지금 갈게!']},
- {t:'レジ！',pre:'リンさん、',k:'(린 선배,) 계산대!',r:1,e:'급한 건 전해지지만 부탁하는 말이 빠져서 선배에게 명령하는 느낌이 나요.',re:['rin','あ、うん、行{い}くね！','아, 응, 갈게!']},
- {t:'レジに入{はい}ってもいいですか？',pre:'すみません、',k:'(저기요,) 제가 계산대에 들어가도 될까요?',r:-1,e:'내가 들어가도 되는지 허락을 구하는 말이 돼서 뜻이 반대예요. 지금은 선배가 와 줘야 해요.',re:['rin','え？もう入{はい}ってるよね？','어? 벌써 들어가 있잖아?']}],ng:['rin','あ、ごめん！今{いま}行{い}く！','아, 미안! 지금 갈게!'],
- after:[]},
-{id:'6-2',tag:'다음 손님 부르기',who:'rin',kind:'build',timer:30,sys:'린 선배가 옆 계산대를 열었어요. 줄 선 손님을 내 계산대로 불러야 해요.',p:'"다음 기다리시는 손님, 이쪽으로 오세요"를 일본어로 만들어 보세요.',
- tiles:['次{つぎ}に','お待{ま}ちの','お客様{きゃくさま}、','こちらへ','どうぞ','お待{ま}たせの'],ans:[0,1,2,3,4],alt:['次にお待ちのお客様、どうぞこちらへ'],k:'다음 기다리시는 손님, 이쪽으로 오세요.',
- e:'お待{ま}ちの = 기다리고 계신. 비슷한 お待{ま}たせ(기다리게 함)와 헷갈리기 쉬워요. 줄이 길 때 하루에도 몇십 번 외치는 문장이에요.'},
-{id:'7',cond:'tanaka',who:'tanaka',enter:1,items:9,sys:'밤 9시, 다나카 씨가 다시 들어왔어요. 아까보다 표정이 부드러워요.',gift:'캔커피 1개 (다나카 씨)',
- lines:[['tanaka','さっきは悪{わる}かったね。これ、差{さ}し入{い}れ。','아까는 미안했어요. 이거, 간식이에요.'],['me','わあ、ありがとうございます！','와, 감사합니다!']],leave:1},
-{id:'8-1',tag:'교대 근무자 맞이',who:'nakai',enter:1,sys:'밤 9시 50분. 야간 근무를 하는 나카이 씨가 출근했어요.',
- lines:[['nakai','おはようございます〜。','안녕하세요~.']],p:'뭐라고 인사할까요?',o:[
- {t:'おはようございます。',k:'안녕하세요.',r:2,e:'1일차 복습! 밤 10시라도 그날 처음 만난 동료에게는 おはようございます예요. 가게에 따라서는 「お疲{つか}れ様{さま}です」로 인사하기도 해요.',re:['nakai','お、新人{しんじん}さんだね。よろしく！','오, 신입이구나. 잘 부탁해!']},
- {t:'いらっしゃいませ。',k:'어서 오세요.',r:-1,e:'손님에게 하는 인사예요. 나카이 씨는 동료예요.',re:['nakai','いや、店員{てんいん}だよ（笑{わら}）','아니, 나 직원이야. (웃음)']},
- {t:'おやすみなさい。',k:'안녕히 주무세요.',r:-1,e:'자러 가는 사람에게 하는 인사예요. 나카이 씨는 이제부터 밤새 일해요.',re:['nakai','これから働{はたら}くんだけど……（笑{わら}）','이제부터 일하는데…… (웃음)']}]},
-{id:'8-2',tag:'퇴근 인사',who:'rin',enter:1,eval:1,sys:'밤 10시. 린 선배가 앞치마를 벗어요.',
- lines:[['rin','あとはナカイさんに任{まか}せて、上{あ}がろっか。','나머지는 나카이 씨한테 맡기고 퇴근하자.']],p:'나카이 씨에게 뭐라고 하고 나갈까요?',o:[
- {t:'お先{さき}に失礼{しつれい}します。',k:'먼저 실례하겠습니다.',r:2,e:'1일차 복습! 남아서 일하는 사람에게 하는 퇴근 인사예요. 1일차 단어 上{あ}がる(퇴근하다)도 다시 나왔어요.',re:['rin','ナカイさん、お先{さき}に〜！','나카이 씨, 먼저 갈게요~!']},
- {t:'お疲{つか}れ様{さま}でした。',k:'수고하셨습니다.',r:1,e:'틀리진 않지만, 이제부터 일하는 나카이 씨에게는 「お先{さき}に失礼{しつれい}します」가 더 맞아요.',re:['rin','ナカイさん、お先{さき}に〜！','나카이 씨, 먼저 갈게요~!']},
- {t:'お邪魔{じゃま}しました。',k:'실례했습니다. (남의 집을 나설 때)',r:-1,e:'남의 집이나 다른 회사를 방문했다가 나올 때 하는 인사예요. 내 일터에서 퇴근할 때 쓰면 손님처럼 들려요.',re:['rin','あはは、お客{きゃく}さんみたい！','아하하, 손님 같아!']}]},
-{id:'9',kind:'line',who:'',from:'boss',sys:'퇴근길, 휴대폰이 울려요. 이번엔 오노 점장님에게서 LINE이 왔어요.',
- lines:[['boss','今日{きょう}は二人{ふたり}でありがとう。大丈夫{だいじょうぶ}だった？','오늘 둘이서 고마워. 괜찮았어?']],p:'뭐라고 답장할까요? (점수 없음)',o:[
- {t:'はい、リンさんのおかげで無事{ぶじ}に終{お}わりました！',k:'네, 린 선배 덕분에 무사히 끝났습니다!',e:'점장님에게는 정중한 말(です・ます)로, 그리고 도와준 선배를 함께 언급하면 아주 좋은 답장이에요. 반말이던 린 선배와 다른 점을 느껴 보세요.',re:['boss','それはよかった！リンさんにも伝{つた}えとくね。','다행이다! 린 씨한테도 전해 둘게.']},
- {t:'うん、余裕{よゆう}だった！',k:'응, 여유로웠어!',e:'점장님에게 친구처럼 반말을 했어요. 린 선배에게는 괜찮았지만 점장님에게는 아직 일러요.',re:['boss','そ、そう……頼{たの}もしいね（笑{わら}）','그, 그래…… 든든하네. (웃음)']},
- {t:'お疲{つか}れ様{さま}でございます。',k:'수고 많으십니다. (매우 딱딱한 말)',e:'틀린 말은 아니지만 질문에 대한 대답이 빠졌어요. 괜찮았는지부터 답해 주세요.',re:['boss','うん、それで、どうだった？（笑{わら}）','응, 그래서 어땠어? (웃음)']}],
- after:[['boss','そうだ、来週{らいしゅう}は観光客{かんこうきゃく}の団体{だんたい}さんが来{く}るらしいから、よろしくね。','맞다, 다음 주에 관광객 단체 손님이 온대. 잘 부탁해.']]}
-]};
+// 2일차: 받아 적기. 택배 송장에 도장을 찍고, 못 들은 부분만 콕 집어 되묻는다
+const CITY={sapporo:['札幌{さっぽろ}','삿포로',312,27],sendai:['仙台{せんだい}','센다이',312,81],tokyo:['東京{とうきょう}','도쿄',292,136],nagoya:['名古屋{なごや}','나고야',225,103],osaka:['大阪{おおさか}','오사카',160,129],fukuoka:['福岡{ふくおか}','후쿠오카',94,105],okinawa:['沖縄{おきなわ}','오키나와',32,138]};
+const DAYF={6:[['明日{あした}','내일'],['金曜日{きんようび}','금요일'],['六日{むいか}','6일']],7:[['明後日{あさって}','모레'],['土曜日{どようび}','토요일'],['七日{なのか}','7일']],8:[['日曜日{にちようび}','일요일'],['八日{ようか}','8일'],['三日後{みっかご}','사흘 뒤']],9:[['月曜日{げつようび}','월요일'],['九日{ここのか}','9일']]};
+const DAYL={6:['金','금','六日{むいか}、金曜日{きんようび}','6일 금요일'],7:['土','토','七日{なのか}、土曜日{どようび}','7일 토요일'],8:['日','일','八日{ようか}、日曜日{にちようび}','8일 일요일'],9:['月','월','九日{ここのか}、月曜日{げつようび}','9일 월요일']};
+const TIMEF={am:[['午前中{ごぜんちゅう}','오전 중'],['朝{あさ}のうち','아침나절']],a:[['午後{ごご}二時{にじ}から四時{よじ}','오후 2시에서 4시'],['二時{にじ}から四時{よじ}','2시에서 4시']],b:[['四時{よじ}から六時{ろくじ}','4시에서 6시'],['夕方{ゆうがた}四時{よじ}から','오후 4시부터']],c:[['六時{ろくじ}から八時{はちじ}','6시에서 8시'],['夜{よる}六時{ろくじ}から','저녁 6시부터']]};
+const TIMEL={am:['午前中{ごぜんちゅう}','오전'],a:['14〜16時{じ}','14~16시'],b:['16〜18時{じ}','16~18시'],c:['18〜20時{じ}','18~20시']};
+const CONT={ware:[['ガラスのお皿{さら}','유리 접시'],['ワイングラス','와인 잔'],['ガラスの花瓶{かびん}','유리 꽃병']],ten:[['鉢植{はちう}え','화분'],['梅干{うめぼ}し','매실장아찌'],['ジャム','잼']],none:[['本{ほん}','책'],['服{ふく}','옷'],['靴{くつ}','신발']]};
+const SEAL={ware:['ワレモノ','깨짐'],ten:['天地無用{てんちむよう}','뒤집기 금지']};
+const ASK={city:['どちらまでですか？','어디까지인가요?','どちらまで？','어디까지?'],day:['お届{とど}け日{び}は、いつがよろしいですか？','배송일은 언제가 좋으세요?','いつ？','언제?'],time:['お時間{じかん}はどうなさいますか？','시간은 어떻게 하시겠어요?','何時{なんじ}？','몇 시?'],seal:['中身{なかみ}は何{なん}ですか？','내용물은 무엇인가요?','中身{なかみ}は？','내용물?']};
+const NI=w=>/^明/.test(w)?'':'に'; // 明日, 明後日 뒤에는 に를 붙이지 않는다
+const YE=w=>w+josa(w,'이에요','예요'),RO=w=>{const c=(w.charCodeAt(w.length-1)-44032)%28;return w+(c&&c!==8&&/[가-힣]$/.test(w)?'으로':'로')},E0=w=>/^(내일|모레)$/.test(w)?w:w+'에'; // 조사 맞추기
+const pk=a=>a[R(a.length)],josa=(w,a,b)=>(w.charCodeAt(w.length-1)-44032)%28?a:b;
+
+/* 손님마다 다른 말투로 부탁한다 */
+const SHIP={
+ tanaka:(C,D,T,X,s)=>[L(`${C[0]}まで、${D[0]}に！`,`${C[1]}까지, ${E0(D[1])} 도착하게요!`,'city day'),T&&L(`時間{じかん}は、${T[0]}で！`,`시간은 ${RO(T[1])}요!`,'time'),X&&L(`中身{なかみ}は${X[0]}です。${s==='ten'?'逆{さか}さまにしないでください！':''}`,`내용물은 ${YE(X[1])}.${s==='ten'?' 뒤집지 말아 주세요!':''}`,'seal')],
+ miyamoto:(C,D,T,X,s,lv)=>[L(`こちらを、${C[0]}までお願{ねが}いします。`,`이걸 ${C[1]}까지 부탁드려요.`,'city'),L(`お届{とど}けは、${D[0]}で。`,`배송은 ${RO(D[1])}요.`,'day'),T?L(`時間{じかん}は、${T[0]}だと助{たす}かります。`,`시간은 ${T[1]}${josa(T[1],'이면','면')} 좋겠어요.`,'time'):lv&&L('時間{じかん}の指定{してい}は、ありません。','시간 지정은 없어요.','time'),X&&L(s==='ware'?`${X[0]}なので、気{き}をつけていただけますか？`:s==='ten'?`${X[0]}なので、逆{さか}さまにしないでいただけますか？`:`中身{なかみ}は、${X[0]}です。`,s==='ware'?`${X[1]}라서, 조심해 주시겠어요?`:s==='ten'?`${X[1]}${josa(X[1],'이라','라')}서, 뒤집지 말아 주시겠어요?`:`내용물은 ${YE(X[1])}.`,'seal')],
+ suzuki:(C,D,T,X,s,lv,C2)=>[lv&&L(`娘{むすめ}は${C2[0]}にいるんだけどね。`,`딸은 ${C2[1]}에 있는데요.`),L(`これは${C[0]}の孫{まご}に送{おく}りたいの。`,`이건 ${C[1]}에 있는 손주한테 보내고 싶어요.`,'city'),L(`${D[0]}${NI(D[0])}着{つ}くと、うれしいわねえ。`,`${E0(D[1])} 도착하면 좋겠네요.`,'day'),T&&L(`時間{じかん}はね、${T[0]}。`,`시간은 말이죠, ${T[1]}.`,'time'),X&&L(`${X[0]}が入{はい}ってるのよ。${s==='ten'?'逆{さか}さまにしないでね。':''}`,`${X[1]}${josa(X[1],'이','가')} 들어 있어요.${s==='ten'?' 뒤집지 말아 줘요.':''}`,'seal')],
+ yamada:(C,D,T,X,s)=>[L(`${C[0]}な。`,`${C[1]}.`,'city'),T?L(`${D[0]}の、${T[0]}。`,`${D[1]}, ${T[1]}.`,'day time'):L(`${D[0]}で頼{たの}む。`,`${RO(D[1])} 부탁해.`,'day'),X&&L(`中身{なかみ}？${X[0]}だ。${s==='ten'?'逆{さか}さにするなよ。':''}`,`내용물? ${X[1]}${josa(X[1],'이야','야')}.${s==='ten'?' 뒤집지 마.':''}`,'seal')],
+ sato:(C,D,T,X,s,lv,C2,D2)=>[L(`${C[0]}までお願{ねが}いします。`,`${C[1]}까지 부탁드려요.`,'city'),lv?L(`${D2[0]}${NI(D2[0])}着{つ}けば……`,`${E0(D2[1])} 도착하면…`):L(`${D[0]}でお願{ねが}いします。`,`${RO(D[1])} 부탁드려요.`,'day'),lv&&L(`あ、やっぱり${D[0]}で！`,`아, 그냥 ${RO(D[1])}요!`,'day'),T&&L(`時間{じかん}は${T[0]}で。`,`시간은 ${RO(T[1])}요.`,'time'),X&&L(`えっと、${X[0]}です。${s==='ten'?'逆{さか}さまは、だめです。':''}`,`음, ${YE(X[1])}.${s==='ten'?' 뒤집으면 안 돼요.':''}`,'seal')],
+ emma:(C,D,T,X,s)=>[L(`これ、${C[0]}！ホテルに、おねがいします！`,`이거, ${C[1]}! 호텔로 부탁해요!`,'city'),L(`えっと……${D[0]}！`,`음… ${D[1]}!`,'day'),T&&L(`じかん、${T[0]}！`,`시간, ${T[1]}!`,'time'),X&&L(`なか、${X[0]}！${s==='ten'?'さかさま、だめ！':''}`,`안에, ${X[1]}!${s==='ten'?' 거꾸로, 안 돼!':''}`,'seal')]};
+// 야마다는 되물어도 편한 말투 그대로 대답한다
+const plainAlt=(a,c,dd,t,X,s)=>({city:L(`${CITY[c][0]}だよ。`,`${CITY[c][1]}${josa(CITY[c][1],'이야','야')}.`),day:L(`${DAYL[dd][2]}だよ。`,`${DAYL[dd][3]}이야.`),time:t?L(`${TIMEF[t][0][0]}だよ。`,`${TIMEF[t][0][1]}${josa(TIMEF[t][0][1],'이야','야')}.`):L('時間{じかん}は、いつでもいいよ。','시간은 언제든 괜찮아.'),seal:X?L(`${X[0]}だよ。${s==='ware'?'割{わ}れやすいんだ。':s==='ten'?'逆{さか}さまにするなよ。':''}`,`${X[1]}${josa(X[1],'이야','야')}.${s==='ware'?' 깨지기 쉬워.':s==='ten'?' 뒤집지 마.':''}`):L('服{ふく}だよ。','옷이야.')});
+function shipOrder(id,lv){const cs=Object.keys(CITY),c=pk(cs),c2=pk(cs.filter(x=>x!==c)),dd=6+R(4),d2=pk([6,7,8,9].filter(x=>x!==dd)),t=lv>0&&R(4)?pk(['am','a','b','c']):null,s=lv>1?pk(['ware','ten','none','ware','ten']):null,D=pk(DAYF[dd]),T=t&&pk(TIMEF[t]),X=s&&pk(CONT[s]);
+ let ls=SHIP[id](CITY[c],D,T,X,s,lv,CITY[c2],pk(DAYF[d2])).filter(Boolean);
+ return{id,lines:ls,mask:null,w:{city:CITY[c][0],day:D[0],time:T&&T[0]},want:{city:c,day:dd,time:t,seal:s==='none'?null:s},alt:{city:L(`${CITY[c][0]}です。`,`${YE(CITY[c][1])}.`),day:L(`${DAYL[dd][2]}です。`,`${DAYL[dd][3]}이에요.`),time:t?L(`${TIMEF[t][0][0]}です。`,`${YE(TIMEF[t][0][1])}.`):L('時間{じかん}は、いつでもいいです。','시간은 언제든 괜찮아요.'),seal:X?L(`${X[0]}です。${s==='ware'?'割{わ}れやすいんです。':s==='ten'?'逆{さか}さまにしないでください。':''}`,`${YE(X[1])}.${s==='ware'?' 깨지기 쉬워요.':s==='ten'?' 뒤집지 말아 주세요.':''}`):L('服{ふく}です。','옷이에요.')},...(id==='yamada'?{alt:plainAlt(0,c,dd,t,X,s)}:{})}}
+
+function seeded(n,f){const o=Math.random;let x=n;Math.random=()=>(x=(x*1103515245+12345)%2147483648)/2147483648;try{return f()}finally{Math.random=o}}
+const ORDERS=Object.fromEntries(['miyamoto','tanaka','yamada','suzuki','sato','emma'].map((id,q)=>[id,seeded(97+q*31,()=>[0,1,1,2,2,2,2].map(v=>({v,o:shipOrder(id,v)})))]));
+const usedO={};
+function takeOrder(id,lv){let a=ORDERS[id].filter(x=>x.v===lv&&!(usedO[id]||[]).includes(x));if(!a.length){usedO[id]=[];a=ORDERS[id].filter(x=>x.v===lv)}const x=pk(a);(usedO[id]=usedO[id]||[]).push(x);const o={...x.o,lines:x.o.lines.map(l=>({...l})),want:{...x.o.want}};
+ // 기차 소리에 한 마디가 묻힌다: 되물어야만 알 수 있다
+ if(lv>1&&R(5)<2){const f=pk(['city','day',...(o.w.time?['time']:[])]),w=o.w[f],i=o.lines.findIndex(l=>l.k&&l.k.includes(f)&&l.ja.includes(w));if(i>=0){const l=o.lines[i],n=kana(l.ja).length||1,s=kana(l.ja.slice(0,l.ja.indexOf(w))).length/n,e=s+kana(w).length/n,kw=plainKo(o,f);o.mask=f;o.lines[i]={...l,o:l,ja:l.ja.replace(w,'〜〜〜'),ko:l.ko.replace(kw,'〜〜〜'),noise:1,cut:[Math.max(0,s-.06),Math.min(1,e+.08)]}}}
+ return o}
+const plainKo=(o,f)=>f==='city'?CITY[o.want.city][1]:f==='day'?DAYF[o.want.day].find(x=>x[0]===o.w.day)[1]:TIMEF[o.want.time].find(x=>x[0]===o.w.time)[1];
+
+/* ── 송장 놀이 ── */
+const SLEN=80;
+const PIN='<svg viewBox="0 0 346 165" preserveAspectRatio="none" aria-hidden="true"><g fill="#a9d3b4" stroke="#a9d3b4" stroke-linecap="round" stroke-linejoin="round"><path d="M288 24 L300 10 L318 14 L336 22 L326 38 L304 36 L292 44 Z" stroke-width="12"/><path d="M312 64 L318 96 L300 138 L276 132 L250 116 L226 118 L196 130 L166 128 L128 116" fill="none" stroke-width="27"/><path d="M142 146 L176 147" stroke-width="11"/><path d="M86 96 L104 104 L100 132 L88 138 L84 116 Z" stroke-width="16"/><path d="M20 152 L42 128" stroke-width="8"/></g></svg>';
+function parcel(d,o){return new Promise(async done=>{BGM.play(o.list?'story':'rush');const list=o.list?[...o.list]:null,ppl=['miyamoto','tanaka','suzuki','sato','yamada','emma'];let bag=[],i=0;
+ const g=G={t:0,pts:0,combo:0,maxc:0,n:0,sum:0,perf:0,asks:0,lost:0,c:null,busy:true};
+ const next=()=>{if(list)return list.shift();if(!bag.length)bag=i?[...ppl].sort(()=>Math.random()-.5):['miyamoto','tanaka','yamada','suzuki','sato','emma'];const id=bag.shift();return takeOrder(id,i<1?0:i<3?1:2,i++)};
+ app.innerHTML=hudHTML(o.ck||'18:00',o.pct||20,o.label||'택배 접수','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML(o.tint||'#ff8a3c',o.op==null?.06:o.op)+'<div class="pan slipan" id="pan"></div>';bindPause();scrollTo(0,0);$('#st').classList.remove('tall');$('#st').classList.add('short');$('#st').querySelectorAll('svg').forEach(e=>(e.getAttribute('viewBox')||'').startsWith('0 -46')&&e.setAttribute('viewBox','0 0 400 286'));
+ let last=performance.now();g.iv=setInterval(()=>{if(G!==g)return clearInterval(g.iv);const n=performance.now(),dt=Math.min(.25,(n-last)/1000);last=n;if(g.pause||g.mid)return;tk(dt)},100);
+ const lab=(j,k)=>`<span class="jp">${jp(j)}</span>${mode==='easy'?`<small>${k}</small>`:''}`;
+ const ui=()=>{const c=g.c;$('#pan').innerHTML=`<div class="say"><span id="tip"></span></div><div class="slip2"><div class="map">${PIN}<button class="q" data-f="city">${lab(ASK.city[2],ASK.city[3])}</button>${Object.entries(CITY).map(([k,[j,ko,x,y]])=>`<button class="pin" data-v="${k}" style="left:${x/3.46}%;top:${y/1.65}%">${lab(j,ko)}</button>`).join('')}</div>
+  <button class="q" data-f="day">${lab(ASK.day[2],ASK.day[3])}</button><div class="chips" data-f="day"><i>오늘<br>5일(목)</i>${[6,7,8,9].map(k=>`<button data-v="${k}"><b>${k}</b>${mode==='easy'?`<small>${DAYL[k][0]} ${DAYL[k][1]}</small>`:`<small>${DAYL[k][0]}</small>`}</button>`).join('')}</div>
+  <button class="q" data-f="time">${lab(ASK.time[2],ASK.time[3])}</button><div class="chips" data-f="time">${Object.entries(TIMEL).map(([k,[j,ko]])=>`<button data-v="${k}">${k==='am'?lab(j,ko):`<b class="tm">${ko.replace('시','')}</b>`}</button>`).join('')}</div>
+  <button class="q" data-f="seal">${lab(ASK.seal[2],ASK.seal[3])}</button><div class="chips" data-f="seal">${Object.entries(SEAL).map(([k,[j,ko]])=>`<button data-v="${k}">${k==='ware'?'<svg viewBox="0 0 20 20"><path d="M5 2 H15 L14 9 Q10 13 6 9 Z M10 12 V17 M6 18 H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20"><path d="M6 15 V4 M3 7 L6 3.500 L9 7 M14 15 V4 M11 7 L14 3.500 L17 7 M2 18.500 H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}<span class="sl">${lab(j,ko)}</span></button>`).join('')}</div></div>
+  <div class="acts"><button id="again">${two('もう一度{いちど}お願{ねが}いします','전부 다시 듣기')}</button><button class="go" id="give"></button></div>`;
+  $('#pan').querySelectorAll('.pin').forEach(b=>b.onclick=()=>set('city',b.dataset.v));$('#pan').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const f=b.parentNode.dataset.f;set(f,f==='day'?+b.dataset.v:b.dataset.v)});
+  $('#pan').querySelectorAll('.q').forEach(b=>b.onclick=()=>ask(b.dataset.f));$('#again').onclick=()=>{const c=g.c;if(!c||c.done||g.busy)return;c.ag=(c.ag||0)+1;if(PAT[mode]&&!o.calm)c.pat=Math.max(.05,c.pat-.12);c.said=[];tk2(c.lines)};$('#give').onclick=confirm;$('#give').dataset.k='';lock();paint()};
+ const lock=()=>{const b=$('#give'),c=g.c;if(!b||!c)return;const w=g.busy||c.talking||!c.heard;b.disabled=w;const k=w?'w':'g';if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=w?'<span class="dots"><i></i><i></i><i></i></span><small>손님이 말하는 중</small>':two('こちらでよろしいですか？','이대로 맞는지 확인하기')}$('#pan').querySelectorAll('.q').forEach(q=>q.disabled=w)};
+ const paint=()=>{const c=g.c;if(!c)return;$('#pan').querySelectorAll('.pin').forEach(b=>b.classList.toggle('on',c.set.city===b.dataset.v));$('#pan').querySelectorAll('.chips button').forEach(b=>{const f=b.parentNode.dataset.f;b.classList.toggle('on',String(c.set[f])===b.dataset.v)});guide()};
+ const set=(f,v)=>{const c=g.c;if(!c||c.done||g.busy)return;c.set[f]=c.set[f]===v?null:v;$('#pan').querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));SE.put();paint()};
+ const tipx=t=>{const e=$('#tip');if(e)e.innerHTML=t};
+ const guide=()=>{const c=g.c;$('#pan').querySelectorAll('.hint').forEach(e=>e.classList.remove('hint'));if(!c||!c.heard||c.done)return;
+  if(o.tut){const f=['city','day','time'].find(f=>c.set[f]!==c.want[f]&&!(c.want[f]==null&&c.set[f]==null));if(c.mask&&!c.asked){tipx('<b>못 들은 곳은</b> 초록 버튼으로 콕 집어 되물어요.');$(`.q[data-f=${c.mask}]`).classList.add('hint');return}
+   if(f&&c.want[f]==null){tipx('손님이 <b>말하지 않은 칸</b>이에요. 한 번 더 눌러 지워요.');const e=$(`.chips[data-f=${f}] [data-v="${c.set[f]}"]`);e&&e.classList.add('hint');return}
+   if(f){tipx({city:'<b>1.</b> 지도에서 도착지를 눌러요.',day:'<b>2.</b> 배송일을 눌러요. 오늘은 5일이에요.',time:'<b>3.</b> 시간을 눌러요.'}[f]);if(mode==='easy'||c.err){const e=f==='city'?$(`.pin[data-v=${c.want.city}]`):$(`.chips[data-f=${f}] [data-v="${c.want[f]}"]`);e.classList.add('hint')}else $(f==='city'?'.map':`.chips[data-f=${f}]`).classList.add('hint');return}
+   tipx('다 찍었으면 노란 버튼으로 확인받아요.');$('#give').classList.add('hint');return}
+  tipx(c.mask&&!c.asked?'기차 소리에 한 곳이 묻혔어요. 초록 버튼으로 되물어요!':o.tip||'들은 것만 찍어요. 말하지 않은 칸은 비워 둬요.')};
+ const bub=(l,force)=>{const c=g.c;c.said.push(l);if(c.said.length>2)c.said.shift();const real=mode==='real'&&!noVoice&&!force&&!(c.ag>1);
+  $('#bub').innerHTML=`<div class="bub${force?' react':''}">${real?`<div class="ear on">${'<i></i>'.repeat(9)}</div>`:(force?[l]:c.said).map(x=>`<p>${(force?furi:jp)(x.ja).replace('〜〜〜','<i class="nz">ガタンゴトン</i>')}${force||mode==='easy'||(mode==='basic'&&c.ag>1)?`<small>${x.ko.replace('〜〜〜','(덜컹덜컹)')}</small>`:''}</p>`).join('')}<div class="who">${who(c.id).n} · ${o.tag||who(c.id).tag}</div></div>`};
+ const V=c=>({pitch:who(c.id).pitch,rate:who(c.id).rate,lip:1});
+ const tk2=async lines=>{const c=g.c;hush();const me=tok;c.talking=true;lock();for(const l of lines){if(tok!==me||G!==g)return;bub(l);if(l.noise)train();if(!await speak(l.noise&&VOICE?l.o.ja:l.sp||l.ja.replace('〜〜〜','、'),l.noise&&VOICE?{...V(c),cut:l.cut||[0,.6]}:V(c)))return;await wait(170)}if(tok!==me||G!==g)return;c.talking=false;ear(false);c.heard=1;lock();guide()};
+ g.retalk=()=>{const c=g.c;if(c&&c.talking&&!c.done){c.said=[];tk2(c.lines)}};
+ const me=t=>{const e=document.createElement('div');e.className='mebub jp';e.innerHTML=jp(t);$('#st').append(e);setTimeout(()=>e.remove(),1500)};
+ const ask=async f=>{const c=g.c;if(!c||c.done||c.talking||g.busy)return;g.asks++;c.asked=1;if(PAT[mode]&&!o.calm&&f!==c.mask)c.pat=Math.max(.05,c.pat-.05);c.talking=true;lock();hush();me(ASK[f][0]);const k=tok;await speak(ASK[f][0],{who:'me',pitch:1.15,rate:1.35});if(G!==g||tok!==k||c.done)return;c.said=[];if(c.mask===f)c.mask=null;tk2([c.alt[f]])};
+ const bad=c=>['city','day','time','seal'].filter(f=>(c.set[f]??null)!==(c.want[f]??null));
+ async function confirm(){const c=g.c;if(!c||c.done||c.talking||g.busy)return;if(!c.set.city)return tipx('도착지를 먼저 찍어 주세요.');if(!c.set.day)return tipx('배송일을 찍어 주세요.');g.busy=true;lock();hush();me('こちらでよろしいですか？');const k=tok;await speak('こちらでよろしいですか？',{who:'me',pitch:1.15,rate:1.45});if(G!==g||tok!==k)return void(g.busy=false);
+  const e=bad(c);if(!e.length)return send(c,true);c.err=(c.err||0)+1;g.combo=0;const f=e[0],ol=[...c.lines].reverse().find(l=>l.k&&l.k.includes(f));if(ol)noteAdd([ol.o||ol]);
+  if(c.err>2&&!o.tut&&!o.story)return send(c,false);SE.bad();Actor.set('hmm');g.busy=false;c.said=[];
+  const right=c.alt[f],ya=c.id==='yamada',wrongC=f==='city'?L(`${ya?'いや':'いえ'}、${CITY[c.set.city][0]}じゃなくて、${CITY[c.want.city][0]}${ya?'だよ':'です'}。`,`${ya?'아니':'아뇨'}, ${CITY[c.set.city][1]}${josa(CITY[c.set.city][1],'이','가')} 아니라 ${ya?CITY[c.want.city][1]+josa(CITY[c.want.city][1],'이야','야'):YE(CITY[c.want.city][1])}.`):L(`${ya?'いや':'あの'}、${right.ja}`,`${ya?'아니':'저기'}, ${right.ko}`);wrongC.sp=right.ja;if(c.mask===f)c.mask=null;
+  await tk2([wrongC]);if(G!==g||c.done)return;Actor.set(calmFace(c.id),true);const el=f==='city'?$('.map'):$(`.chips[data-f=${f}]`);if(el)el.classList.add('bad');tipx('손님이 바로잡아 줬어요. 빨간 칸을 고쳐서 다시 확인해요.')}
+ async function send(c,ok){const wf=ok?'':bad(c)[0],gone2=!ok&&wf!=='city';c.done=true;g.n++;if(!gone2)g.box=(g.box||0)+1;const q=!ok?0:c.err?(c.err>1?.4:.7):1;g.sum+=q;let add=0;if(ok){if(!c.err){g.perf++;g.combo++;g.maxc=Math.max(g.maxc,g.combo)}add=c.err?60:100+Math.round((PAT[mode]&&!o.calm?Math.max(0,c.pat):.4)*50)+Math.min(g.combo-1,5)*20;g.pts+=add;$('#pt').textContent=g.pts.toLocaleString()}else if(!gone2)g.lost++;
+  $('#cb').textContent=g.combo>1?`${g.combo}개 연속 완벽!`:o.label||'택배 접수';(gone2?SE.bad:SE.stamp)();const b=gone2?null:$('.good'),pin=$(`.pin[data-v=${c.set.city}]`);$('#pan').querySelector('.slip2').classList.add('done');pop(ok?(c.err?`접수! +${add}`:g.combo>1?`${g.combo}연속! +${add}`:`완벽! +${add}`):'앗……!',ok?'y':'r');
+  if(b&&pin){const p=b.getBoundingClientRect(),r=pin.getBoundingClientRect(),f=b.querySelector('img').cloneNode();f.className='fly';f.style.cssText=`left:${p.left}px;top:${p.top}px;width:${p.width}px`;document.body.append(f);b.style.visibility='hidden';void f.offsetWidth;f.style.transform=`translate(${r.left+r.width/2-p.left-p.width/2}px,${r.top+r.height/2-p.top-p.height/2}px) scale(.18) rotate(200deg)`;f.style.opacity=.2;setTimeout(()=>{f.remove();if(pin.isConnected){pin.classList.add('hit')}},720)}
+  Actor.set(ok?joy(c.id,g.combo):'worry');c.said=[];const lv=leaveL(c.id),th=ok?(o.thx||who(c.id).thx||['ありがとう！','고마워!']):gone2?[lv.ja,lv.ko]:['……え？そっちに送{おく}っちゃったの？','……네? 그쪽으로 보내 버렸어요?'];bub(L(th[0],th[1]),mode==='easy'||!ok);const s=speak(th[0],V(c));if(gone2)tipx(`송장이 끝까지 달라서 손님이 돌아갔어요. <b>${c.alt[wf].ko}</b>`);else if(!ok)tipx(`상자가 <b>${CITY[c.set.city][1]}</b>${(CITY[c.set.city][1].charCodeAt(CITY[c.set.city][1].length-1)-44032)%28?'으로':'로'} 떠났어요… 도착지는 ${CITY[c.want.city][1]}였는데!`);
+  await Promise.race([s,wait(ok?1500:3200)]);await wait(ok?150:900);if(G===g)out()}
+ async function out(){g.busy=true;$('#cust').classList.add('gone');$('#goods').innerHTML='';$('#bub').innerHTML='';await wait(260);if(G!==g||!await interlude(g))return;if((!list&&g.t>=SLEN)||(list&&!list.length))return end();enter()}
+ function end(){clearInterval(g.iv);hush();G={story:1};document.querySelectorAll('.fly').forEach(e=>e.remove());done(g)}
+ async function enter(){g.busy=true;const c=g.c=next();Object.assign(c,{set:{city:null,day:null,time:null,seal:null},said:[],pat:1,err:0});ui();const el=$('#cust');el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),c.id,calmFace(c.id));$('#bub').innerHTML='';void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await wait(280);if(G!==g)return;
+  $('#goods').innerHTML='<div class="good" style="left:47%;width:15.500%;bottom:8.600%"><img src="stage/box.webp" alt=""></div>';g.busy=false;tipx(o.tut?o.tut:'손님 말을 듣고 송장에 표시해요.');tk2(c.lines)}
+ function tk(dt){const c=g.c;if(!c)return;lock();if(g.busy||c.done)return;if(!list){g.t=Math.min(SLEN,g.t+dt);const m=Math.floor(g.t/SLEN*60);$('#ck').textContent=m>=60?'19:00':'18:'+String(m).padStart(2,'0');$('#dy').style.width=20+g.t/SLEN*20+'%';if(g.t>=SLEN&&!g.last){g.last=1;SE.horn();$('#cb').textContent='트럭 도착! 마지막 손님'}}
+  const p=$('#pat');if(o.calm||!PAT[mode]||g.n<2){p.hidden=true;return}if(!c.talking)c.pat-=dt/(PAT[mode]*1.25*(who(c.id).pat||1));p.hidden=false;p.firstChild.style.transform=`scaleX(${Math.max(0,c.pat)})`;p.className='pat'+(c.pat<.25?' low':c.pat<.55?' mid':'');if(c.pat<=0){c.done=true;g.n++;g.combo=0;hush();SE.bad();Actor.set(upset(c.id));c.said=[];noteAdd(c.lines.filter(l=>l.k).map(l=>l.o||l).slice(0,2));bub(leaveL(c.id),true);speak(leaveL(c.id).ja,V(c));wait(1800).then(()=>G===g&&out())}}
+ enter()})}
+Object.assign(SE,{stamp(){tone(150,0,.13,.22,'triangle');tone(90,.02,.18,.2)},horn(){tone(392,0,.35,.08,'sawtooth');tone(494,0,.35,.06,'sawtooth');tone(392,.45,.5,.08,'sawtooth');tone(494,.45,.5,.06,'sawtooth')}});
+function train(){for(let i=0;i<4;i++){tone(120,i*.3,.09,.16,'square');tone(95,i*.3+.12,.09,.14,'square')}}
+
+/* ── 2일차 장면 ── */
+async function b1(d){await scene('17:00','출근');
+ await say(d,'rin','おはよう！昨日{きのう}はおつかれ〜。今日{きょう}は二人{ふたり}だけだね。','안녕! 어제 수고했어~. 오늘은 둘뿐이네.','bright',{cap:'2일차. 점장님이 쉬는 날이라 린 선배와 둘이서 가게를 봐요.'});
+ await say(d,'rin','店長{てんちょう}から、もう三回{さんかい}も電話{でんわ}が来{き}たよ。「新人{しんじん}さん、大丈夫{だいじょうぶ}？」って。','점장님한테 벌써 전화가 세 번이나 왔어. "신입, 괜찮아?"래.','bright');
+ await say(d,'rin','「いやあ、心配{しんぱい}でねえ」……似{に}てた？','"아이고, 걱정돼서 말이야" …닮았어?','bright',{cap:'목소리를 낮게 깔고 점장님 흉내를 냈어요.',next:'대답하기'});
+ await say(d,'rin',...[['えへへ。……人{ひと}の声{こえ}なら、まねできるんだ。','에헤헤. …다른 사람 목소리라면 흉내 낼 수 있거든.','bright'],['「ちょっと」！？厳{きび}しいなあ。','"조금"?! 냉정하네.','bright'],['あはは！それ、最高{さいこう}のほめ言葉{ことば}！','아하하! 그거 최고의 칭찬이야!','happy']][await tell(d,'린 선배의 흉내, 어땠나요?',[{ja:'すごい、そっくりです！',ko:'와, 똑같아요!'},{ja:'ちょっとだけ、似{に}てます。',ko:'조금은 닮았어요.'},{ja:'店長{てんちょう}、いたんですか？',ko:'점장님, 계셨어요?'}])]);await recall(d,'17:05');
+ await scene('17:15','오늘의 첫 손님');await mid(2,'sato')}
+async function b2(d){await scene('17:30','택배 배우기');
+ await say(d,'rin','今日{きょう}は宅配便{たくはいびん}の受付{うけつけ}！お客{きゃく}さんの話{はなし}を聞{き}いて、伝票{でんぴょう}に印{しるし}をつけてね。','오늘은 택배 접수! 손님 말을 듣고, 송장에 표시해 줘.','normal',{cap:'원래는 손님이 송장을 써요. 오늘은 듣기 연습이라 내가 대신 표시해요. 실제 도착일은 보내는 곳과 받는 곳에 따라 달라요.'});
+ await say(d,'rin','私{わたし}がお客{きゃく}さん役{やく}ね。いくよ！','내가 손님 역할이야. 간다!','bright',{next:'연습 시작'});
+ const mk=(ls,w,mask)=>({id:'rin',lines:ls,want:w,mask,alt:{city:L(`${CITY[w.city][0]}です。`,`${CITY[w.city][1]}예요.`),day:L(`${DAYL[w.day][2]}です。`,`${DAYL[w.day][3]}이에요.`),time:w.time?L('午前中{ごぜんちゅう}です。','오전 중이에요.'):L('いつでもいいです。','언제든 괜찮아요.'),seal:L('本{ほん}です。','책이에요.')}});
+ await veil('17:30','택배 연습','듣고, 송장에 표시하기',1);
+ await parcel(d,{ck:'17:30',pct:10,label:'택배 연습',op:0,calm:1,tag:'손님 역할',tut:'린 선배의 말을 끝까지 들어 봐요.',thx:['そうそう、いい感{かん}じ！','그렇지, 잘한다!'],list:[mk([L('大阪{おおさか}まで、お願{ねが}いします。','오사카까지 부탁드려요.','city'),L('明日{あした}の、午前中{ごぜんちゅう}に。','내일 오전 중에요.','day time')],{city:'osaka',day:6,time:'am',seal:null}),mk([{...L('〜〜〜までお願{ねが}いします。','〜〜〜까지 부탁드려요.','city'),noise:1,o:L('札幌{さっぽろ}までお願{ねが}いします。','삿포로까지 부탁드려요.','city')},L('明後日{あさって}で！','모레로요!','day')],{city:'sapporo',day:7,time:null,seal:null},'city')]});alive(d);
+ await scene('17:55','택배 배우기');await say(d,'rin','聞{き}き取{と}れなくても大丈夫{だいじょうぶ}。そこだけ聞{き}き返{かえ}せばいいの。','못 알아들어도 괜찮아. 그 부분만 되물으면 돼.','gentle');
+ await say(d,'rin','「天地無用{てんちむよう}」は、横{よこ}にしたり、逆{さか}さまにしたりしちゃだめ、って意味{いみ}だよ。','"천지무용"은 옆으로 눕히거나 뒤집으면 안 된다는 뜻이야.','normal',{cap:'글자만 보면 "위아래 상관없음" 같지만 정반대예요. 일본 사람도 자주 헷갈려요.'});
+ await say(d,'rin','七時{しちじ}にトラックが来{く}るよ。それまでに、できるだけ受{う}け付{つ}けよう！','7시에 트럭이 와. 그때까지 최대한 접수하자!','normal',{next:'접수 시작'})}
+async function b3(d){await veil('18:00','택배 접수','못 들은 곳만 되묻기',1);d.mids=mids(2);const g=await parcel(d,{});d.mids=null;alive(d);d.rush={n:g.n,box:g.box||0,perf:g.perf,pts:g.pts};d.x.lost=g.lost;d.x.asks=g.asks;d.max+=12;d.got+=g.n?Math.round(g.sum/g.n*12):0;const best=store.get('ship-best',{});best[mode]=Math.max(best[mode]||0,g.pts);store.set('ship-best',best);
 }
+async function b35(d){await truck(d);alive(d);
+ await scene('19:05','트럭 출발','#ff8a3c',.12);const g=d.rush,q=g.n?g.perf/g.n:0;await say(d,'rin',d.x.lost?'一{ひと}つ、違{ちが}う町{まち}に行{い}っちゃったかも……。':q>=.7?'全部{ぜんぶ}ぴったり！プロみたい！':'間{ま}に合{あ}った〜！おつかれ！',d.x.lost?'하나는 다른 도시로 가 버렸을지도….':q>=.7?'전부 딱 맞아! 프로 같아!':'시간 맞췄다~! 수고했어!',d.x.lost?'hmm':q>=.7?'happy':'bright',{cap:`손님 <b>${g.n}명</b> · <b>${g.perf}명</b> 한 번에 완벽 · 되묻기 <b>${d.x.asks||0}번</b> · ${g.pts.toLocaleString()}점`});
+ await scene('19:20','잠깐 쉬는 시간','#1b2a5a',.12);
+ await say(d,'rin','休憩{きゅうけい}、休憩{きゅうけい}！はい、メロンパン。半分{はんぶん}こね。','휴식, 휴식! 자, 메론빵. 반씩 나눠 먹자.','bright',{cap:'트럭이 떠나자 가게가 거짓말처럼 조용해졌어요.'});
+ await say(d,'rin','私{わたし}ね、最初{さいしょ}の日{ひ}、レジで泣{な}いたの。','나 말이야, 첫날에 계산대에서 울었어.','gentle');
+ await say(d,'rin','「いらっしゃいませ」が、どうしても言{い}えなくて。','"어서 오세요"가 도저히 안 나오는 거야.','hmm');
+ await say(d,'rin','そしたら店長{てんちょう}がね、「今日{きょう}は、笑{わら}うだけでいいよ」って。','그랬더니 점장님이 "오늘은 웃기만 해도 돼"라고 하셨어.','gentle');
+ await say(d,'rin','……だから、まだここにいるんだ。','…그래서 아직 여기 있는 거야.','gentle',{cap:'금방 그만둘 생각이었다는 말이 떠올랐어요.',next:'한마디 건네기'});
+ await say(d,'rin',...[['うん。……英語{えいご}は、ぜんぜんだめだけどね。','응. …영어는 전혀 못하시지만.','bright'],['でしょ？二年{にねん}で、ここまで来{き}たの！','그렇지? 2년 만에 여기까지 왔다고!','happy'],['……知{し}ってる。だから、半分{はんぶん}こ。','…알아. 그래서 반씩 나눈 거야.','gentle']][await tell(d,'메론빵을 반 나눠 준 린 선배에게',[{ja:'優{やさ}しい店長{てんちょう}ですね。',ko:'다정한 점장님이네요.'},{ja:'今{いま}の先輩{せんぱい}からは、想像{そうぞう}できません。',ko:'지금 선배를 보면 상상이 안 돼요.'},{ja:'私{わたし}も昨日{きのう}、泣{な}きそうでした。',ko:'저도 어제 울 뻔했어요.'}])])}
+async function b4(d){await scene('20:30','무서운 손님','#1b2a5a',.2);SE.door();
+ await say(d,'rin','……来{き}た。あの人{ひと}だよ。いつも怒{おこ}ってるみたいなの。','…왔다. 저 사람이야. 늘 화난 것 같아.','hmm');
+ await say(d,'rin','先月{せんげつ}から、急{きゅう}に来{く}るようになったんだよね。','지난달부터 갑자기 오기 시작했거든.','hmm');await gone();$('#goods').innerHTML='<div class="good" style="left:47%;width:15.500%;bottom:8.600%"><img src="stage/box.webp" alt=""></div>';
+ await say(d,'kimura','……これ。送{おく}りたい。','…이거. 보내고 싶어.','stern');
+ await say(d,'kimura','……眼鏡{めがね}、忘{わす}れた。書{か}いてくれ。','…안경을 두고 왔어. 써 줘.','stern',{cap:'저녁 트럭은 떠났으니 이 상자는 내일 출발해요. 일요일까지는 넉넉해요.',next:'송장 대신 쓰기'});
+ await veil('20:30','기무라의 택배','짧은 말을 끝까지 듣기',1);
+ await parcel(d,{ck:'20:30',pct:70,label:'기무라의 택배',tint:'#1b2a5a',op:.2,calm:1,story:1,tag:'무서운 손님',tip:'짧은 말 속에 다 들어 있어요.',thx:['……うん。','……응.'],list:[{id:'kimura',lines:[L('……福岡{ふくおか}。','…후쿠오카.','city'),L('……日曜{にちよう}の朝{あさ}。孫{まご}の、誕生日{たんじょうび}だ。','…일요일 아침. 손주 생일이야.','day time'),L('……割{わ}れ物{もの}。','…깨지는 거야.','seal')],want:{city:'fukuoka',day:8,time:'am',seal:'ware'},alt:{city:L('……福岡{ふくおか}。','…후쿠오카.'),day:L('……日曜日{にちようび}。八日{ようか}だ。','…일요일. 8일이야.'),time:L('……午前中{ごぜんちゅう}。','…오전 중.'),seal:L('……湯{ゆ}のみだ。割{わ}れる。','…찻잔이야. 깨져.')}}]});alive(d);
+ await scene('20:45','무서운 손님','#1b2a5a',.2);$('#goods').innerHTML=CARD;
+ await say(d,'kimura','……カードも、頼{たの}む。何{なん}て書{か}けばいい？','…카드도 부탁해. 뭐라고 쓰면 될까?','hmm',{cap:'작은 생일 카드를 내밀었어요. 큰 손이 조금 떨려요.',next:'카드 문구 골라 주기'});
+ d.x.card=await tell(d,'생일 카드에 뭐라고 쓸까요?',[{ja:'お誕生日{たんじょうび}おめでとう。会{あ}いたいです。',ko:'생일 축하해. 보고 싶구나.'},{ja:'お誕生日{たんじょうび}おめでとう。大{おお}きくなってね。',ko:'생일 축하해. 무럭무럭 자라렴.'},{ja:'お誕生日{たんじょうび}おめでとう。お待{ま}たせいたしました。',ko:'생일 축하해. 오래 기다리셨습니다.'}]);store.set('baito2-card',d.x.card);
+ const A=[['……会{あ}いたい、か。……そうだな。','…보고 싶다, 라. …그래, 맞아.','hmm'],['……あいつ、もう二十歳{はたち}だ。……まあ、いい。','…그 녀석, 벌써 스무 살이야. …뭐, 됐어.','normal'],['……五年{ごねん}も、待{ま}たせたからな。……それがいい。','…5년이나 기다리게 했으니까. …그게 좋겠군.','hmm']][d.x.card];
+ await say(d,'kimura',...A);
+ await say(d,'kimura','……仕事{しごと}ばかり、してきた。会{あ}いに行{い}けなかった。','…일만 하며 살았어. 만나러 가질 못했지.','hmm');
+ await say(d,'kimura','……眼鏡{めがね}、本当{ほんとう}はある。字{じ}が、下手{へた}でな。','…안경, 사실은 있어. 글씨가 서툴러서.','hmm');
+ await say(d,'kimura',...[['……そうか。','…그런가.','happy'],['……頼{たの}む。','…부탁하지.','happy'],['……ふん。','…흥.','happy']][await tell(d,'서툰 글씨를 부끄러워하는 기무라에게',[{ja:'心{こころ}がこもっていれば、いい字{じ}です。',ko:'마음이 담겨 있으면 좋은 글씨예요.'},{ja:'いつでも、代{か}わりに書{か}きますよ。',ko:'언제든 대신 써 드릴게요.'},{ja:'私{わたし}の字{じ}も、下手{へた}です。',ko:'제 글씨도 서툴러요.'}])]);
+ await say(d,'kimura','……ありがとう。','…고맙다.','happy');
+ await say(d,'kimura','……いい店{みせ}だな。……ここは。','…좋은 가게군. …여기는.','hmm',{cap:'칭찬하는 말인데, 왠지 미안해하는 얼굴이었어요.'});await gone();
+ await say(d,'rin','……怒{おこ}ってたんじゃなくて、緊張{きんちょう}してたんだね。','…화난 게 아니라, 긴장한 거였네.','gentle');await gone();$('#goods').innerHTML='';
+ await special(d,'suzuki',async()=>{await say(d,'suzuki','今{いま}出{で}ていった人{ひと}……木村{きむら}くん？','방금 나간 사람… 기무라 군?','hmm',{cap:'엇갈려 들어온 스즈키 할머니가 문 쪽을 한참 바라봐요.',next:'대답하기'});
+ await choose(d,'손님에 대해 물어보면 뭐라고 할까요?',[{ja:'申{もう}し訳{わけ}ありません。お客{きゃく}さまのことは、お話{はな}しできなくて。',ko:'죄송해요. 다른 손님 일은 말씀드릴 수 없어서요.',r:2,e:'손님의 이름이나 산 물건은 다른 사람에게 말하지 않는 게 규칙이에요.',re:['suzuki','そうよね、ごめんなさい。……まさかね、もう五十年{ごじゅうねん}も前{まえ}だもの。','그렇죠, 미안해요. …설마, 벌써 50년이나 지난 일인걸요.','gentle']},{ja:'お知{し}り合{あ}いですか？',ko:'아는 분이세요?',r:1,e:'누구인지 말하지 않은 건 잘했어요. 다만 손님의 사적인 관계까지 묻지는 않아도 돼요.',re:['suzuki','……まさかね。もう五十年{ごじゅうねん}も前{まえ}だもの。','…설마. 벌써 50년이나 지난 일인걸요.','gentle']},{ja:'はい、木村{きむら}さんです。',ko:'네, 기무라 씨예요.',r:0,e:'이름을 알려 주는 건 규칙에 어긋나요. 그런데 할머니의 표정이 달라졌어요.',re:['suzuki','やっぱり……！ あ、でも、内緒{ないしょ}にしておくわね。','역시…! 아, 그래도 비밀로 해 둘게요.','happy']}])})}
+const CARD='<svg class="letter" viewBox="0 0 90 62" aria-hidden="true"><path d="M5 5 L85 4 L86 56 L6 58 Z" fill="#fff6e0" stroke="#17302b" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 5 V57" stroke="#e2574c" stroke-width="5"/><path d="M6 31 H85" stroke="#e2574c" stroke-width="5"/><path d="M45 31 q-14 -14 -16 -3 q2 7 16 3 q14 -14 16 -3 q-2 7 -16 3" fill="#e2574c" stroke="#17302b" stroke-width="2"/></svg>';
+const TSU=['','一{ひと}つ','二{ふた}つ','三{みっ}つ','四{よっ}つ','五{いつ}つ','六{むっ}つ','七{なな}つ','八{やっ}つ','九{ここの}つ','十{とお}'],tsu=n=>TSU[n]||`${n}個{こ}`;
+async function b5(d){await scene('21:50','교대 시간','#101c44',.3);const n=9; // 트럭에 건넨 8개(2 + 2 + 4)와 기무라의 상자 1개
+ await say(d,'nakai','おはようございます〜……ふあ。','안녕하세요~… 하암.','normal',{cap:'야간 근무를 하는 나카이 씨가 하품을 하며 들어왔어요.'});
+ await say(d,'nakai','トラックに渡{わた}した分{ぶん}と、あとで受{う}け付{つ}けた分{ぶん}、合{あ}わせていくつ？','트럭에 건넨 거랑 나중에 접수한 거, 합쳐서 몇 개야?','normal',{next:'대답하기'});
+ await choose(d,`몇 개라고 전할까요? <small>트럭에는 ${n-1}개를 건넸어요. 그 뒤에 온 손님도 떠올려 보세요.</small>`,[{ja:`${tsu(n)}です。`,ko:`${n}개예요.`,r:2,e:'트럭에 건넨 8개에 기무라 씨의 상자 하나를 더했어요. 열 개까지는 一{ひと}つ, 二{ふた}つ … 九{ここの}つ, 十{とお}로 세요.',re:['nakai','了解{りょうかい}〜。引{ひ}き継{つ}ぎ、上手{じょうず}だね。','알겠어~. 인수인계 잘하네.']},{ja:`${tsu(n-1)}です。`,ko:`${n-1}개예요.`,r:1,e:'기무라 씨의 상자 하나를 빼먹었어요!',re:['nakai','あれ、奥{おく}にもう一{ひと}つあるよ？','어, 안쪽에 하나 더 있는데?']},{ja:`${tsu(n+2)}です。`,ko:`${n+2}개예요.`,r:0,e:'11개는 十一個{じゅういっこ}라고 세는 게 맞아요. 하지만 이번에는 8개에 1개를 더한 9개예요.',re:['nakai','え、そんなに？……数{かぞ}え直{なお}すね。','어, 그렇게나? …다시 세어 볼게.']}]);
+ await scene('22:00','퇴근','#101c44',.32);const g=grade(d);SE.ok();await say(d,'rin',g.ja,g.ko,g.star>3?'happy':g.star>1?'bright':'gentle',{cap:`린 선배의 평가 ${'★'.repeat(g.star)}${'☆'.repeat(5-g.star)}${g.raise?` · 시급 +${g.raise}엔`:''}`})}
+async function b6(d){await narr(d,'22:10','퇴근길',[['문을 나서다가, 유리에 아직 붙어 있는 종이를 봤어요.'],[{art:POSTER(1)},'맨 아래에 연필로 썼다가 지운 글자가 있었어요.','마지막으로. …마지막으로, 뭘까요?']]);const ru=d.rush||{n:0,perf:0,pts:0};d.rows=()=>[['접수한 택배',`${(ru.box??ru.n)+1}개`],['한 번에 완벽하게',`${ru.perf}/${ru.n}개`],['접수 점수',ru.pts.toLocaleString()+'점']];const put=lineUI(d,'tencho','小野{おの}店長{てんちょう}'.replace(/\{[^}]+\}/g,''));
+ await put('今日{きょう}は二人{ふたり}でお店{みせ}を回{まわ}してくれて、ありがとう。大丈夫{だいじょうぶ}だった？','오늘 둘이서 가게를 봐 줘서 고마워. 괜찮았어?');
+ await reply(d,put,[['はい、大丈夫{だいじょうぶ}でした！','네, 괜찮았어요!','頼{たの}もしいね！','든든하네!'],['リンさんのおかげです。','린 선배 덕분이에요.','二人{ふたり}とも、よく頑張{がんば}ったね。','둘 다 정말 잘했어.'],['木村{きむら}さん、優{やさ}しい人{ひと}でした。','기무라 씨, 다정한 분이었어요.','えっ、あの木村{きむら}さんが？！','엇, 그 기무라 씨가?!']]);
+ await put('そうだ、来週{らいしゅう}、観光客{かんこうきゃく}の団体{だんたい}さんが来{く}るよ。','맞다, 다음 주에 관광객 단체 손님이 와.');await put('日本語{にほんご}が通{つう}じないかも……。よろしくね！','일본어가 안 통할지도 몰라…. 잘 부탁해!');await lineEnd(d)}
+DAYS[2]={title:'못 들은 곳만 되묻기',sub:'택배 받아 적기',who:'kimura',tease:'말이 아주 짧은 기무라가 상자를 들고 와요. 듣고 송장에 표시하고, 못 들은 부분만 콕 집어 되물어요.',ev:[[.88,'二日目{ふつかめ}でこれはすごいよ！店長{てんちょう}に自慢{じまん}しとくね。','이틀째에 이건 대단해! 점장님한테 자랑해 둘게.',50],[.72,'落{お}ち着{つ}いて聞{き}き返{かえ}せてたね！','침착하게 잘 되물었어!',30],[.55,'店長{てんちょう}なしで、よく頑張{がんば}ったね。','점장님 없이 잘 버텼어.',20],[.35,'もっと聞{き}き返{かえ}していいんだよ！','더 많이 되물어봐도 괜찮아!',10],[-1,'大丈夫{だいじょうぶ}、私{わたし}も最初{さいしょ}は聞{き}き取{と}れなかったよ。','괜찮아, 나도 처음엔 못 알아들었어.',0]],sc:[['출근',b1],['택배 배우기',b2],['택배 접수',b3],['트럭 도착',b35],['무서운 손님',b4],['교대 시간',b5],['퇴근길 LINE',b6]]};
