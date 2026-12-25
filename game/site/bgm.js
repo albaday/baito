@@ -11,9 +11,15 @@ const BGM=(()=>{const V={home:.36,rush:.2,story:.13,night:.14,end:.3},buf={};let
  // 소리는 화면을 한 번 누른 뒤에야 낼 수 있다
  const tap=()=>{if(!on||!want||held)return;if(!ctx())return;if(ac.state==='running')return void start();const p=ac.resume();if(p)p.then(start,()=>0)};addEventListener('pointerup',tap,true);addEventListener('click',tap,true);
  document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>0);else if(!held)ac.resume().then(start,()=>0)});
- return{get on(){return!!on},get now(){return cur&&cur.n},get want(){return want},
+ return{get on(){return!!on},arm(){if(ctx())load('home')},get live(){return!!ac&&ac.state==='running'},start,get now(){return cur&&cur.n},get want(){return want},
   play(n,sec){if(n&&quiet(n))n=null;if(n===want&&(cur||!n))return;want=n;if(!n)return stop(sec);start()},
   talk(b){clearTimeout(dt);if(b){talkers=1;level()}else dt=setTimeout(()=>{talkers=0;level()},450)},
   hold(b){held=b;if(!ac)return;if(b)ac.suspend().catch(()=>0);else ac.resume().then(start,()=>0)},
   toggle(){on=on?0:1;store.set('bgm',on);if(on){if(ctx()){const p=ac.resume();p?p.then(start,()=>0):start()}}else stop(.3);return!!on}}})();
 const SPK=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6.500" cy="18" r="2.700" fill="currentColor"/><circle cx="16.500" cy="15.500" r="2.700" fill="currentColor"/>${on?'':'<path d="M4 4 20 21" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>'}</svg>`;
+/* 가게 자동문: 브라우저는 화면을 한 번 누르기 전에는 소리를 못 내게 한다. 그래서 문을 눌러 들어오는 순간 차임과 음악을 같이 켠다.
+   소리가 허락된 기기에서는 문이 저절로 열린다 */
+function gate(){if(!BGM.on)return;BGM.arm();const e=document.createElement('button');e.className='gate';e.setAttribute('aria-label','가게에 들어가기');
+ e.innerHTML=`<i></i><i></i><span class="gp">${SIGN}<b>가게에 들어가기</b><small>소리를 켜고 즐겨 주세요</small></span>`;document.body.append(e);
+ let done=0;const open=()=>{if(done)return;done=1;clearInterval(iv);BGM.start();SE.door();e.classList.add('open');setTimeout(()=>e.remove(),Actor.still?250:950)};
+ e.onclick=open;let n=0;const iv=setInterval(()=>{if(BGM.live)open();else if(++n>12)clearInterval(iv)},80)}

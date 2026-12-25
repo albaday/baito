@@ -509,3 +509,13 @@ a.cta{display:grid;place-items:center;text-decoration:none}
 .snd{right:98px;top:9px}
 @media(max-height:700px) and (max-width:819px){.snd{right:88px;top:7px;width:38px;height:38px}}
 @media(min-width:820px){.snd{right:196px;top:35px;width:46px;height:46px}}
+.gate{position:fixed;inset:0;z-index:90;margin:0;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;display:grid;place-items:center;font-family:var(--ko)}
+.gate i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(112deg,#bcdad2d0 0 18%,#eaf7f3e6 18% 27%,#bcdad2d0 27% 60%,#eaf7f3dc 60% 64%,#bcdad2d0 64%);border:9px solid #2d4742;transition:transform .8s cubic-bezier(.55,0,.15,1)}
+.gate i:nth-child(1){left:0;border-right-width:5px}.gate i:nth-child(2){right:0;border-left-width:5px}
+.gate i::before{content:"";position:absolute;left:0;right:0;top:66%;height:30px;background:linear-gradient(#1c8577 0 40%,#fdfefb 40% 60%,#f3b93b 60%)}
+.gate i::after{content:"";position:absolute;top:44%;width:7px;height:92px;border-radius:4px;background:#e8efec;box-shadow:0 0 0 2px #2d4742}.gate i:nth-child(1)::after{right:14px}.gate i:nth-child(2)::after{left:14px}
+.gp{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(300px,78vw);margin-top:-12vh;padding:0 0 18px;background:#fdfefb;border-radius:8px;box-shadow:0 12px 34px #0a29264d;color:#17302b;transition:opacity .25s,transform .25s}
+.gp .sign{position:static;width:88%;filter:none;margin-top:4px}.gp b{margin-top:6px;padding:12px 26px;border-radius:6px;background:#f3b93b;box-shadow:0 4px 0 #d1912a;font-size:18px;font-weight:700}.gp small{margin-top:9px;font-size:13.5px;color:#4d6762}
+.gate:focus-visible .gp{outline:3px solid #f3b93b;outline-offset:4px}.gate.open{pointer-events:none}.gate.open i:nth-child(1){transform:translateX(-102%)}.gate.open i:nth-child(2){transform:translateX(102%)}.gate.open .gp{opacity:0;transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.gate i{transition:none}}
+@media(min-width:820px){.gp{width:380px;padding-bottom:24px}.gp b{font-size:20px;padding:14px 32px}.gp small{font-size:15px}}
