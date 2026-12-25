@@ -18,7 +18,7 @@ with sync_playwright() as p:
       c='3';for(const k in DECK){const [w,g,n]=DECK[k];A(priceJa(sumOf(g,n)));for(const t in n)A(THING[t][0]+VERB[THING[t][2]][0])}for(const w in YES){A(YES[w][0]);A(NO[w][0])}for(const k in TELL){c=/^(calm|step)$/.test(k)?'5':'3';A((TELL[k].lead?TELL[k].lead[0]:'')+TELL[k].s.map(r=>r.find(x=>x[2])[0]).join(''))}
       for(const k in g)g[k]=[...new Set(g[k])];return g}""");b.close()
 DYN={k:{N(x) for x in v} for k,v in DYN.items()}
-FIT=[('1a',r'の段に。$|の隣に。$|逆だった！$|^それは.+だよ！$'),('1b',r'円、取ってくださる？$'),('2',r'^(\d+個|.{1,2}つ|十)です。$'),('3',r'^それは、.+です！$')]   # 숫자나 물건 이름을 끼워 만드는 말
+FIT=[('1a',r'の段に。$|の隣に。$|逆だった！$|^それは.+だよ！$'),('1b',r'円、取ってくださる？$'),('2',r'^(\d+個|.{1,2}つ|十)です。$'),('3',r'^それは、.+です！$'),('4',r'^最初のせりふは……')]   # 숫자나 물건 이름을 끼워 만드는 말
 def where(k):
     for g,r in FIT:
         if re.search(r,k):return g
