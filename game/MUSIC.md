@@ -2,7 +2,7 @@
 | 파일 | 곡 | 만든 사람 | 출처 |
 |---|---|---|---|
 | home | Shop Theme | CleytonKauffman | https://opengameart.org/content/shop-theme |
-| rush | Cozy Puzzle In-Game 1 | MintoDog | https://opengameart.org/content/for-puzzle-game-mintodogs-music |
+| rush | Cozy Puzzle In-Game 1 | MintoDog | https://opengameart.org/content/cozy-puzzle-in-game-1 |
 | story | Snow Drift | HoliznaCC0 | https://freemusicarchive.org/music/holiznacc0/winter-lofi/snow-drift/ |
 | end | Tokyo Sunset | HoliznaCC0 | https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ |
 | night | Still Life | HoliznaCC0 | https://freemusicarchive.org/music/holiznacc0/public-domain-lofi/ |
