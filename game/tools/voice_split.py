@@ -33,9 +33,25 @@ CUE='''63 0.00 17.44
 93 875.36 11.20
 94 890.56 5.12
 95 899.68 16.48'''
-os.makedirs('/tmp/sp',exist_ok=True);ME='voice/clips/me.json';old=json.load(open(ME));json.dump({},open(ME,'w'))   # 주인공은 새로 자른 것만 또렷하게 다듬고 합친다
+# 검사 뒤에 고친 대사 (baito_voice_fix.mp3):  python3 tools/voice_split.py <mp3> fix
+FIX='''96 0.0 31.36
+97 35.36 10.32
+98 49.68 1.28
+99 54.96 26.0
+100 84.96 16.48
+101 105.44 7.92
+102 117.36 26.64
+103 148.0 13.2
+104 165.2 14.08
+105 183.28 12.4
+106 199.68 14.8
+107 218.48 12.72
+108 235.2 2.96
+109 242.16 2.16'''
+if 'fix' in sys.argv[2:]:CUE=FIX
+os.makedirs('/tmp/vsplit',exist_ok=True);ME='voice/clips/me.json';old=json.load(open(ME));json.dump({},open(ME,'w'))   # 주인공은 새로 자른 것만 또렷하게 다듬고 합친다
 for l in CUE.split('\n'):
-    n,a,d=l.split();f=f'/tmp/sp/{n}.wav'
+    n,a,d=l.split();f=f'/tmp/vsplit/{n}.wav'
     subprocess.run(['ffmpeg','-v','error','-y','-ss',a,'-t',str(float(d)+.6),'-i',sys.argv[1],f],check=True)
     r=subprocess.run([sys.executable,'tools/voice_cut.py',f,n],capture_output=True,text=True);print(n,r.stdout.strip().split('\n')[-1],r.stderr[-200:]);[print('  ',x) for x in r.stdout.split('\n') if '확인' in x and '←' in x]
 subprocess.run([sys.executable,'tools/voice_power.py','me','-13'],check=True);new=json.load(open(ME));old.update(new);json.dump(old,open(ME,'w'),ensure_ascii=False);print('주인공',len(new),'줄 새로',len(old),'줄 모두')

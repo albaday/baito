@@ -38,7 +38,7 @@ with sync_playwright() as p:
       A('tanaka','お弁当{べんとう}、温{あたた}めてください。');for(const n of[1,2])A('miyamoto',`お箸{はし}を${N.chop[n]}お願{ねが}いします。`);A('miyamoto','お弁当{べんとう}、温{あたた}めていただけますか？');
       STORY.forEach(s=>A('yamada',s[0]));RULES.forEach(r=>A('tencho',r.ja));A('tencho','今日{きょう}もよろしくね。');A('tencho','お客{きゃく}さんの言葉{ことば}を、よく聞{き}いてね。');RANK.forEach(r=>A(r[1],r[2]));
       for(const id in ORDERS)ORDERS[id].forEach(({o})=>{o.lines.forEach(l=>A(id,l.ja));Object.values(o.alt).forEach(l=>A(id,l.ja))});for(const id in ORDERS)A(id,'……え？そっちに送{おく}っちゃったの？');Object.values(ASK).forEach(a=>A('me',a[0]));A('me','こちらでよろしいですか？');
-      for(const k in DECK){const [w,g,n]=DECK[k];A('me',priceJa(sumOf(g)));for(const t in n){A('me',THING[t][0]+VERB[THING[t][2]][0]);const y=n[t]?YES[w]:t==='bento'&&w==='miyamoto'?['お弁当{べんとう}は、そのままで結構{けっこう}です。']:NO[w];A(w,y[0])}const h=HEY[w];A(w,g.length>1&&w!=='miyamoto'?h[2]:h[0]);A(w,PAY[w][0]);A(w,'ん……？')}for(const k in TELL){A('me',TELL[k].s.map(r=>r.find(x=>x[2])[0]).join(''));for(const w of['emma','leo'])A(k==='line'?'emma':'leo',TELL[k].ok[0])}
+      for(const k in DECK){const [w,g,n]=DECK[k];A('me',priceJa(sumOf(g,n)));for(const t in n){A('me',THING[t][0]+VERB[THING[t][2]][0]);const y=n[t]?YES[w]:t==='bento'&&w==='miyamoto'?['お弁当{べんとう}は、そのままで結構{けっこう}です。']:NO[w];A(w,y[0])}const h=HEY[w];A(w,g.length>1&&w!=='miyamoto'?h[2]:h[0]);A(w,PAY[w][0]);A(w,'ん……？')}for(const k in TELL){A('me',(TELL[k].lead?TELL[k].lead[0]:'')+TELL[k].s.map(r=>r.find(x=>x[2])[0]).join(''));for(const w of['emma','leo'])A(k==='line'?'emma':'leo',TELL[k].ok[0])}
       for(const id in BOOK){A(id,BOOK[id].say[0])}
       SHELF.forEach(([P,R3])=>{});return o}"""): add(w,j)
     b.close()

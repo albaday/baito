@@ -14,7 +14,7 @@ with sync_playwright() as p:
       A('yamada','えっ、忘{わす}れた？','다시 묻기');A('me','お待{ま}たせいたしました！','건네기');A('me','もう一度{いちど}お願{ねが}いします','다시 듣기');A('me','いらっしゃいませ！','맞이');
       const W=typeof who==='function'?Object.keys(ORDERS):[];W.forEach(id=>{A(id,(who(id).thx||['ありがとう！'])[0],'택배 고마워');A(id,'……え？そっちに送{おく}っちゃったの？','택배 실수')});
       Object.values(ASK).forEach(a=>{A('me',a[0],'묻기');});
-      for(const k in DECK){const [w,g,n]=DECK[k];A('me',priceJa(sumOf(g)),'합계');for(const t in n){A('me',THING[t][0]+VERB[THING[t][2]][0],'말하기');const y=n[t]?YES[w]:t==='bento'&&w==='miyamoto'?['お弁当{べんとう}は、そのままで結構{けっこう}です。']:NO[w];A(w,y[0],'대답')}const h=HEY[w];A(w,g.length>2&&w!=='miyamoto'?h[2]:h[0],'첫마디');A(w,PAY[w][0],'계산');A(w,'ん……？','갸웃')}for(const k in TELL){A('me',TELL[k].s.map(r=>r.find(x=>x[2])[0]).join(''),'알리기');for(const w of['emma','leo'])A(k==='line'?'emma':'leo',TELL[k].ok[0],'알림 대답')}
+      for(const k in DECK){const [w,g,n]=DECK[k];A('me',priceJa(sumOf(g,n)),'합계');for(const t in n){A('me',THING[t][0]+VERB[THING[t][2]][0],'말하기');const y=n[t]?YES[w]:t==='bento'&&w==='miyamoto'?['お弁当{べんとう}は、そのままで結構{けっこう}です。']:NO[w];A(w,y[0],'대답')}const h=HEY[w];A(w,g.length>2&&w!=='miyamoto'?h[2]:h[0],'첫마디');A(w,PAY[w][0],'계산');A(w,'ん……？','갸웃')}for(const k in TELL){A('me',(TELL[k].lead?TELL[k].lead[0]:'')+TELL[k].s.map(r=>r.find(x=>x[2])[0]).join(''),'알리기');for(const w of['emma','leo'])A(k==='line'?'emma':'leo',TELL[k].ok[0],'알림 대답')}
       return o}""");b.close()
 from collections import defaultdict
 D=defaultdict(list)

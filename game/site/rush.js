@@ -65,7 +65,7 @@ async function brief(){await ready(1,3);const n=store.get('rush-plays',0);noVoic
 /* ── 손님 순서 ── */
 function maker(rule,first){if(DAY&&DAY.n===1)store.set('rush-yamada',null);const x={[rule&&rule.id]:1},yam0=store.get('rush-yamada',null),h=yam0?{...yam0.h,known:1}:WHO.yamada.habit(x);if(!yam0)G0=h;let i=0,visit=0,bag=[],prev=[];const yam=first?(yam0?[3]:[3,7]):yam0?[1+R(4)]:[1,4+R(2)],intro=first?['tanaka','kimura','miyamoto','','suzuki','emma']:[],D1=DAY&&DAY.n===1;if(D1&&first)intro.splice(1,2,'miyamoto','sato');
  return()=>{let w,lv;if(yam.includes(i))w='yamada';else{if(intro[i])w=intro[i];else{const all=()=>['suzuki','sato','miyamoto','emma','kimura','tanaka'].filter(k=>!(D1&&k==='kimura')).sort(()=>Math.random()-.5),far=k=>!(k==='kimura'&&prev.includes('suzuki')||k==='suzuki'&&prev.includes('kimura')),ok=()=>bag.findIndex(k=>!prev.includes(k)&&far(k));if(ok()<0)bag=[...bag,...all().filter(k=>!bag.includes(k))];w=bag.splice(ok(),1)[0]}}
-  lv=!i&&first?0:i<(first?6:4)?1:i<(first?10:8)?2:3;i++;prev=[prev[prev.length-1],w];const o=D1&&first&&i===2?(n=>({goods:['bento','tea'],lines:[L('お弁当{べんとう}、温{あたた}めていただけますか？','도시락 데워 주시겠어요?','heat'),L(`お箸{はし}を${N.chop[n]}お願{ねが}いします。`,`젓가락 ${KN[n]} 부탁드려요.`,'chop')],want:W({heat:'bento',chop:n})}))(1+R(2)):WHO[w].order(lv,x,h,w==='yamada'?visit++:0);o.id=w;o.goods=[...o.goods];if(rule&&rule.id==='oshi')o.want.oshi=1;o.pat=1;o.no=i-1;return o}}
+  lv=!i&&first?0:i<(first?6:4)?1:i<(first?10:8)?2:3;i++;prev=[prev[prev.length-1],w];const o=D1&&first&&i===2?(n=>({goods:['bento','tea'],lines:[L('お弁当{べんとう}、温{あたた}めていただけますか？','도시락 데워 주시겠어요?','heat'),L(`お箸{はし}を${N.chop[n]}お願{ねが}いします。`,`젓가락 ${CNT('chop',n)} 부탁드려요.`,'chop')],want:W({heat:'bento',chop:n})}))(1+R(2)):WHO[w].order(lv,x,h,w==='yamada'?visit++:0);o.id=w;o.goods=[...o.goods];if(rule&&rule.id==='oshi')o.want.oshi=1;o.pat=1;o.no=i-1;return o}}
 
 /* ── 화면 틀 (이야기 장면도 같이 쓴다) ── */
 const hudHTML=(ck,pct,label,right)=>`<div class="hud"><button class="pz" id="pz" aria-label="일시정지"><svg viewBox="0 0 20 20"><path d="M6 3 V17 M14 3 V17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button><div class="clock" id="ck">${ck}</div><div><div class="day"><i id="dy" style="width:${pct}%"></i></div><small id="cb">${label}</small></div><div class="rt">${right}</div></div>`;
@@ -152,8 +152,9 @@ function tick(dt){const c=G.c;if(!c||G.pause||G.mid)return;lockGive();
 
 /* ── 손으로 하는 일 ── */
 function item(i,b){const c=G.c;if(G.busy||c.done)return;const k=c.goods[i];
- if(G.aim){G.aim=false;aim();if(c.hot.includes(k)){bump(b);tip('그건 이미 데웠어요.');return}return cook(i,b)}
+ if(G.aim){G.aim=false;aim();if(c.hot.includes(k)){bump(b);tip('그건 이미 데웠어요.');return}return NOHEAT[k]?stopHeat(k,b):cook(i,b)}
  if(c.scan.includes(i))return bump(b);c.scan.push(i);SE.scan();const s=document.createElement('div');s.className='scan';b.append(s);setTimeout(()=>{s.remove();b.insertAdjacentHTML('beforeend',`<span class="ok">${CK}</span>`)},200);coach()}
+function stopHeat(k,b){const c=G.c,t=$('#tip');bump(b);SE.bad();pop('잠깐!','r');c.stop=(c.stop||0)+1;if(t)t.innerHTML=`<b>린 선배</b> <span class="jp">${furi(STOP[0])}</span> ${NOHEAT[k]}${josa(NOHEAT[k],'은','는')} 전자레인지에 넣으면 위험해요.`;if(!speaking(c)){hush();speak(STOP[0],{who:'rin',pitch:CAST.rin.pitch,rate:1.1})}}
 function aim(){$('#goods').querySelectorAll('.good').forEach(b=>b.classList.toggle('aim',G.aim));$('.tool[data-k=heat]').classList.toggle('pick',G.aim);coach()}
 function cook(i,b){const len=G.rule&&G.rule.id==='slow'?HEAT*2.1:HEAT;G.heat={i,left:len,len,c:G.c};SE.put();b.classList.add('away');coach()}
 function heated(){const {i,c}=G.heat;G.heat=null;$('.tool .run').style.transform='scaleX(0)';if(G.c!==c)return;const k=c.goods[i],b=$(`.good[data-i="${i}"]`);c.hot.push(k);b.classList.remove('away');b.classList.add('hot');b.querySelector('.steam').removeAttribute('hidden');SE.ding();
@@ -171,7 +172,7 @@ function again(){const c=G.c;if(G.busy||!c||c.done)return;if(PAT[mode])c.pat=Mat
 function check(c){const e=[],w=c.want;
  c.hot.filter(k=>k!==w.heat).forEach(k=>e.push({k:'heat',say:oops(c.id,'hot',k),got:`${GOOD[k][1]}${(GOOD[k][1].charCodeAt(GOOD[k][1].length-1)-44032)%28?'을':'를'} 데웠어요`,need:'안 데우기',hot:k}));
  if(w.heat&&!c.hot.includes(w.heat))e.push({k:'heat',say:oops(c.id,'cold'),got:'안 데웠어요',need:`${GOOD[w.heat][1]} 데우기`});
- for(const k of['chop','spoon','straw','oshi','bag'])if(c.give[k]!==w[k]){const f=c.give[k]<w[k];e.push({k,say:oops(c.id,k,f?'few':'many'),got:c.give[k]?`${KN[c.give[k]]||c.give[k]+'개'} 드렸어요`:'안 드렸어요',need:w[k]?`${TOOL[k][1]} ${KN[w[k]]}`:`${TOOL[k][1]} 필요 없음`,rule:k==='oshi'&&G.rule&&G.rule.id==='oshi'})}
+ for(const k of['chop','spoon','straw','oshi','bag'])if(c.give[k]!==w[k]){const f=c.give[k]<w[k];e.push({k,say:oops(c.id,k,f?'few':'many'),got:c.give[k]?`${CNT(k,c.give[k])} 드렸어요`:'안 드렸어요',need:w[k]?`${TOOL[k][1]} ${CNT(k,w[k])}`:`${TOOL[k][1]} 필요 없음`,rule:k==='oshi'&&G.rule&&G.rule.id==='oshi'})}
  return e}
 
 function give(){const c=G.c;if(G.busy||!c||c.done)return;

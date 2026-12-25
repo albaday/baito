@@ -1,7 +1,7 @@
 # voice/need.json(녹음 없는 말) → 짧은 묶음 대본. voice/script.json 뒤에 번호를 이어 붙이고 /tmp/rec.json 에 읽을 글을 쓴다
 import json,re,sys
 src=open('tools/voice_script.py').read();ns={};i=src.index('RISK=');j=src.index("ORDER='nakai");exec('import re\n'+src[i:j],ns);RISK=ns['RISK']
-NUMK=re.compile(r'[一二三四五六七八九十百]');EXTRA={'娘','息子','役','木','今','外','声','頃','夢','冬','後','主人公','温','上','下','数','脱帽','次','床','暗','店','子'}
+NUMK=re.compile(r'[一二三四五六七八九十百]');EXTRA={'娘','息子','役','木','今','外','声','頃','夢','冬','後','主人公','温','上','下','数','脱帽','次','床','暗','店','子','印','分','鉢植','何','横','逆'}
 def tts(x):
     x=re.sub(r'([一-龥々〇ヶ]+)\{([^}]*)\}',lambda m:m[2] if m[1] in RISK or m[1] in EXTRA or NUMK.search(m[1]) else m[1],x)
     return ns['tts'](x)
@@ -16,8 +16,10 @@ def mood(x):
     if w=='rin' and x['ja'].startswith(('……ごめん','……私','……うん。隠')):return '[quiet] [sad]'
     return MOOD[w]
 no=max(o['no'] for o in S)+1;out=[];by={}
-for x in N:by.setdefault((x['who'],mood(x)),[]).append(x['ja'])
-by[('rin',' ')]=goods
+for x in N:
+    if x['scene']=='상품 진열':continue   # 견본으로만 나오는 말
+    by.setdefault((x['who'],mood(x)),[]).append(x['ja'])
+by.pop(('rin',' '),None)
 for (w,m),L in by.items():
     k=-(-len(L)//11);n=-(-len(L)//k)
     for q in range(0,len(L),n):
