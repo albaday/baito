@@ -47,7 +47,7 @@ async function say(d,id,ja,ko,mood='normal',o={}){alive(d);await show(id,mood);a
 // 고르기: r 2 정답, 1 아쉬움, 0 실수
 async function choose(d,q,os,free){alive(d);const a=[...os].sort(()=>Math.random()-.5);$('#pan').innerHTML=`<p class="ask">${q}</p><div class="opts">${a.map((o,i)=>`<button class="op" data-i="${i}"><span class="jp">${jp(o.ja)}</span>${mode==='easy'?`<small>${o.ko}</small>`:''}</button>`).join('')}</div><div class="mini"><button id="re">상대 말 다시 듣기</button>${mode==='easy'?'':'<button id="mean">뜻 보기</button>'}</div>`;
  $('#re').onclick=()=>d.redo&&d.redo();if($('#mean'))$('#mean').onclick=e=>{e.target.remove();const b=$('#bub small');if(b)b.hidden=false;$('#pan').querySelectorAll('.op').forEach(x=>x.insertAdjacentHTML('beforeend',`<small>${a[x.dataset.i].ko}</small>`))};
- const o=await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(a[b.dataset.i])));alive(d);hush();
+ const o=await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(a[b.dataset.i])));alive(d);evt('답',d.i+1,['틀림','아쉬움','맞음'][o.r],o.ko);hush();
  const good=os.find(x=>x.r===2);if(free)SE.ok();else{d.max+=2;d.got+=o.r;if(o.r===2)SE.ok();else SE.bad();if(o.r<2)noteAdd([good])}d.redo=null;
  await speak(o.ja,{pitch:1.15,rate:1.1,who:'me'});alive(d);
  if(o.re){await show(o.re[0],o.re[3]||(o.r===2?'bright':o.r===1?'normal':'hmm'));alive(d);$('#bub').innerHTML=bubHTML(...o.re.slice(0,3),true);speak(o.re[1],{pitch:who(o.re[0]).pitch,rate:who(o.re[0]).rate,lip:1})}

@@ -100,7 +100,7 @@ function pause(){if(PAUSED)return;PAUSED=true;if(G)G.pause=true;hush();BGM.hold(
 function unpause(){PAUSED=false;BGM.hold(false);if(G)G.pause=false;const d=$('#sheet');if(d)d.remove()}
 function resume(){unpause();retalk()}
 function retalk(){if(G&&G.retalk)return G.retalk();if(G&&G.c&&G.c.talking&&!G.c.done){G.c.said=[];talk(G.c.lines,true)}}
-function quit(){hush();if(G)clearInterval(G.iv);G=null;DAY=null;home()}
+function quit(){evBye();hush();if(G)clearInterval(G.iv);G=null;DAY=null;home()}
 
 /* ── 근무 ── */
 function start(rule,solo){BGM.play(solo?'story':'rush');LEN=DAY?115:150; // 하루 안에서는 짧게: 같은 손님이 세 번 넘게 오지 않도록
@@ -217,7 +217,7 @@ function give(){const c=G.c;if(G.busy||!c||c.done)return;
  if(left(c).length){tip('아직 바코드를 안 찍은 상품이 있어요.');$('#goods').querySelectorAll('.good').forEach((b,i)=>{if(left(c).includes(i))bump(b)});return}
  if(G.heat){tip('아직 데우는 중이에요. 조금만 기다려요.');return bump($('.tool[data-k=heat]'))}
  if(speaking(c)){tip('손님이 아직 말하고 있어요.');return}
- c.done=true;hush();if(G.aim){G.aim=false;aim()}G.n++;const e=check(c),g=G;g.busy=true;mine('お待{ま}たせいたしました！').then(()=>{if(G===g)e.length?wrong(c,e):right(c)})}
+ c.done=true;hush();if(G.aim){G.aim=false;aim()}G.n++;const e=check(c),g=G;g.busy=true;evt('손님',WHO[c.id].n,e.length?'틀림':'맞음',...(e.length?[{chop:'젓가락',spoon:'숟가락',straw:'빨대',oshi:'물수건',bag:'봉투',heat:'데우기',oden:'오뎅',sep:'따로담기',drop:'빼기'}[e[0].k]||e[0].k]:[]));mine('お待{ま}たせいたしました！').then(()=>{if(G===g)e.length?wrong(c,e):right(c)})}
 
 async function right(c){const g=G;if(c.id==='yamada'&&!g.solo){const y=store.get('rush-yamada',null)||{h:G0,n:-1};y.n++;store.set('rush-yamada',y);if(y.n>0&&STORY[y.n-1]){c.bye=L(...STORY[y.n-1]);g.story=c.bye}}G.perf++;G.combo++;G.maxc=Math.max(G.maxc,G.combo);const add=100+Math.round((PAT[mode]?Math.max(0,c.pat):.3)*50)+Math.min(G.combo-1,5)*20;G.pts+=add;$('#pt').textContent=G.pts.toLocaleString();$('#cb').textContent=G.combo>1?`${G.combo}명 연속 완벽!`:'저녁 러시';
  SE.ok();Actor.set(joy(c.id,G.combo));pop(G.combo>1?`${G.combo}연속! +${add}`:`완벽! +${add}`,'y');const [ja,ko]=c.bye?[c.bye.ja,c.bye.ko]:WHO[c.id].thx;c.said=[];bubble(L(ja,ko),mode==='easy'||!!c.bye);ear(true);
