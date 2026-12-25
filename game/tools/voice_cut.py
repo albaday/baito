@@ -28,6 +28,11 @@ for n in range(1,N+1):
 cut=[];e=M
 for n in range(N,0,-1):s=B[n][e];cut.append((s,e));e=s
 cut.reverse()
+# 자동으로 안 맞는 녹음은 대사가 시작되는 시각을 직접 적는다
+AT={112:[0,4.6,9.0,13.1,17.3,22.6,25.95,29.1,32.4]}
+if no in AT:
+    T=AT[no]+[1e9];assert len(AT[no])==N
+    cut=[(min(i for i,g in enumerate(seg) if g[0]>=T[n]),max(i for i,g in enumerate(seg) if g[0]<T[n+1])+1) for n in range(N)]
 lu=float([l.split()[2] for l in subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','loudnorm=print_format=summary','-f','null','-'],capture_output=True,text=True).stderr.splitlines() if 'Input Integrated' in l][0]);gain=10**((-18-lu)/20)
 P=f'voice/clips/{o["who"]}.json';os.makedirs('voice/clips',exist_ok=True);out=json.load(open(P)) if os.path.exists(P) else {}
 vk=lambda t:re.sub(r'[\s\u3000「」♪]','',re.sub(r'([一-龥々〇ヶ]+)\{[^}]*\}',r'\1',t))
