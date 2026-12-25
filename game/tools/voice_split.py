@@ -63,6 +63,11 @@ MOOD='''123 0 8.16
 122 12.16 26.96
 118 43.12 25.36
 120 72.48 9.28'''
+# 1일차 러시의 새 주문 (baito_voice_oden.mp3):  python3 tools/voice_split.py <mp3> oden
+ODEN='''124 0 11.2
+125 15.2 9.52
+126 28.72 27.6'''
+if 'oden' in sys.argv[2:]:CUE=ODEN
 if 'mood' in sys.argv[2:]:CUE=MOOD
 if 'story' in sys.argv[2:]:CUE=STORY
 os.makedirs('/tmp/vsplit',exist_ok=True);ME='voice/clips/me.json';old=json.load(open(ME));json.dump({},open(ME,'w'))   # 주인공은 새로 자른 것만 또렷하게 다듬고 합친다

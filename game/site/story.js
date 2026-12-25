@@ -28,12 +28,12 @@ const mids=n=>MID[n]().filter(x=>x.at),mid=(n,k)=>MID[n]().find(x=>x.k===k).run(
 async function interlude(g,after){const d=DAY,m=d&&d.mids&&d.mids[0];if(!m||g.solo||g.n<m.at)return true;d.mids.shift();g.mid=1;try{await veil();$('#pan').innerHTML='';await m.run(d)}catch(e){if(e!==EXIT)throw e;return false}g.mid=0;if(G!==g)return false;await VEIL;if(G!==g)return false;if(after)after();return true}
 
 const MID={
- 1:()=>[{at:4,run:d=>duo(d,['yamada','tanaka'],[
+ 1:()=>[{at:3,run:d=>duo(d,['yamada','tanaka'],[
    ['yamada','おう、田中{たなか}！まだ走{はし}ってるのか。','어이, 다나카! 아직도 뛰어다니냐.','bright','계산하고 나가던 야마다가 뛰어 들어온 다나카와 딱 마주쳤어요.'],
    ['tanaka','や、山田{やまだ}先輩{せんぱい}！？','야, 야마다 선배?!','worry'],
    ['yamada','高校{こうこう}の野球部{やきゅうぶ}の頃{ころ}から、変{か}わらないな。','고등학교 야구부 때랑 똑같네.','happy','둘은 고등학교 야구부 선후배였어요!'],
    ['tanaka','先輩{せんぱい}も、毎日{まいにち}唐揚{からあ}げですよね！','선배도 매일 가라아게잖아요!','bright']])},
-  {at:8,run:coins},
+  {at:6,run:coins},
   {k:'miya',run:d=>duo(d,['miyamoto','rin'],[
    ['miyamoto','……なるほど。いいお店{みせ}ですね。','…그렇군요. 좋은 가게네요.','gentle','미야모토 씨는 계산이 끝나도 수첩에 무언가를 적고 있어요.'],
    ['rin','あの人{ひと}、いつもメモしてるの。……なんでだろう？','저 사람, 늘 메모해. …왜일까?','hmm','린 선배가 작은 목소리로 속삭였어요.']])}],
