@@ -13,7 +13,7 @@ async function s7(d){await narr(d,'22:10','퇴근길',[['밤공기가 차가워�
  await put('あ、明日{あした}は店長{てんちょう}お休{やす}み。二人{ふたり}だけだよ。','아, 내일은 점장님 쉬는 날. 우리 둘뿐이야.');await put('宅配便{たくはいびん}の受付{うけつけ}、教{おし}えるね。……ちょっと怖{こわ}いお客{きゃく}さんが来{く}るかも。','택배 접수 알려 줄게. …조금 무서운 손님이 올지도.');await lineEnd(d)}
 
 /* ── 어제 놓친 말: 내가 못 알아들은 말만 다시 나온다 ── */
-async function recall(d,ck,w='rin'){const ls=note().sort((a,b)=>b.c-a.c||b.t-a.t).slice(0,2);if(!ls.length)return;scene(ck,'출근 전 한마디');
+async function recall(d,ck,w='rin'){const ls=note().sort((a,b)=>b.c-a.c||b.t-a.t).slice(0,2);if(!ls.length)return;await scene(ck,'출근 전 한마디');
  await say(d,w,'この前{まえ}、聞{き}き取{と}れなかった言葉{ことば}、ちょっと復習{ふくしゅう}しよっか。','지난번에 못 알아들은 말, 잠깐 복습할까?','bright');
  const pool=[...new Set(Object.keys(WHO).flatMap(w=>WHO[w].order?[...Array(6)].flatMap((_,i)=>{const h=WHO.yamada.habit({}),o=WHO[w].order(1+i%3,{},h,i%3);return[...o.lines,...(o.later?[o.later.line]:[])].map(l=>l.ko)}):[]))];
  for(const l of ls){alive(d);const by=teller(l.ja,l.w),me=!by||by==='me'||!who(by),id=me?w:by;await show(id);const os=[l.ko,...pool.filter(k=>k!==l.ko).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
@@ -28,12 +28,12 @@ async function tell(d,q,os,note='정답은 없어요.'){alive(d);$('#pan').inner
 
 /* ── 하루 돌리기 ── */
 const DAYS={1:{title:'처음 듣는 손님들',sub:'듣고 챙기기',who:'rin',ev:EVAL,sc:[['출근',s1],['상품 진열',s2],['길 안내',s3],['저녁 러시',s4],['잃어버린 물건',s5],['퇴근',s6],['퇴근길 LINE',s7]]}};
-const dayRec=n=>store.get('baito2-day'+n,{})||{},wage=n=>BASE+Array.from({length:n-1},(_,i)=>store.get('baito2-raise'+(i+1),0)).reduce((a,b)=>a+b,0);
+const dayRec=n=>store.get('baito2-day'+n,{})||{},doneAny=n=>LV.some(m=>(store.get('baito2-day'+n,null,m)||{}).done),wage=n=>BASE+Array.from({length:n-1},(_,i)=>store.get('baito2-raise'+(i+1),0)).reduce((a,b)=>a+b,0);
 // 통계: 체험판에서만 켜진다(demo.py). 누가 했는지는 모르고, 어디까지 했는지만 센다
 const stat=(e,p)=>{try{window.gtag&&gtag('event',e,p||{})}catch(_){}};
 async function runDay(n,from){if(n>LAST)return home();const sv=from?store.get('baito2-save',null):null;await ready(n,sv?sv.i:0);const D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{}};if(sv)mode=sv.mode;noVoice=mute();stat('day'+n+(sv?'_continue':'_start'),{mode});
  try{for(;d.i<D.sc.length;d.i++){stat('day'+n+'_scene'+(d.i+1),{mode});store.set('baito2-save',{n,i:d.i,got:d.got,max:d.max,rush:d.rush,miss:d.miss,x:d.x,mode});await ready(n,d.i);alive(d);await D.sc[d.i][1](d);alive(d)}
-  store.set('baito2-save',null);payday(d)}catch(e){if(e!==EXIT)throw e}}
+  await veil();store.set('baito2-save',null);payday(d)}catch(e){if(e!==EXIT)throw e}}
 const day1=from=>runDay(1,from);
 // 체험판은 3일차까지. 시험판(build.py)은 만들어 둔 5일차까지 연다
 const LAST=3;
@@ -42,7 +42,7 @@ const SURVEY='';
 // 체험판을 마친 사람에게 두 가지만 묻는다. 누른 답은 통계로만 모인다
 const ASK3=[['1~3일차, 어땠어요?',[['재미있었어요','fun_3'],['괜찮았어요','fun_2'],['아쉬웠어요','fun_1']]],['7일차까지 다 나오면 얼마까지 낼 것 같아요?',[['9,900원','pay_9900'],['5,900원','pay_5900'],['3,900원','pay_3900'],['사지는 않을래요','pay_0']]]];
 function ask3(e,i=0){if(i>=ASK3.length){store.set('baito2-asked',1);e.innerHTML='<p><b>고마워요!</b> 다음 이야기를 만드는 데 큰 힘이 돼요.</p>';return}e.innerHTML=`<p><b>${ASK3[i][0]}</b></p><div>${ASK3[i][1].map(([t,k])=>`<button class="op" data-k="${k}">${t}</button>`).join('')}</div>`;e.querySelectorAll('button').forEach(b=>b.onclick=()=>{SE.put();stat(b.dataset.k,{mode});ask3(e,i+1)})}
-function payday(d){const g=grade(d),b=dayRec(d.n);b[mode]=Math.max(b[mode]||0,g.star);const first=!b.done;b.done=1;stat('day'+d.n+'_done',{mode,star:g.star});store.set('baito2-day'+d.n,b);store.set('baito2-raise'+d.n,Math.max(store.get('baito2-raise'+d.n,0),g.raise));DAY=null;G=null;const nt=DAYS[d.n].night,w=wage(d.n),mt=[...d.miss].sort((a,b)=>b.c-a.c||b.q-a.q).slice(0,3),nx=DAYS[d.n+1],go=nx&&d.n<LAST;window.__day={n:d.n,star:g.star,got:d.got,max:d.max};
+function payday(d){const g=grade(d),b=dayRec(d.n);b[mode]=Math.max(b[mode]||0,g.star);const first=!doneAny(d.n);b.done=1;stat('day'+d.n+'_done',{mode,star:g.star});store.set('baito2-day'+d.n,b);store.set('baito2-raise'+d.n,Math.max(store.get('baito2-raise'+d.n,0),g.raise));DAY=null;G=null;const nt=DAYS[d.n].night,w=wage(d.n),mt=[...d.miss].sort((a,b)=>b.c-a.c||b.q-a.q).slice(0,3),nx=DAYS[d.n+1],go=nx&&d.n<LAST;window.__day={n:d.n,star:g.star,got:d.got,max:d.max};
  app.innerHTML=`<div class="sec"><div class="slip"><h2 class="jp">ミナトマート</h2><p>${d.n}일차 급여 명세서</p><p class="stars">${'★'.repeat(g.star)}<span>${'★'.repeat(5-g.star)}</span></p><dl><dt>${nt?'22:00~03:00 (심야 25% 더)':'17:00~22:00 (5시간)'}</dt><dd>${Math.round(w*5*(nt?1.25:1)).toLocaleString()}엔</dd>${(d.rows?d.rows():[]).map(([a,c])=>`<dt>${a}</dt><dd>${c}</dd>`).join('')}<dt>다음 근무 시급</dt><dd><b>${(w+store.get('baito2-raise'+d.n,0)).toLocaleString()}엔</b></dd></dl></div>
  <h2>${mt.length?`오늘 놓친 말${d.miss.length>3?' 3개':''}`:'놓친 말이 하나도 없어요!'}</h2>${mt.length?`<ul class="note">${mt.map((l,i)=>`<li><button data-i="${i}" aria-label="듣기">${PLAY}</button><span>${furi(l.ja)}<small>${l.ko}</small></span></li>`).join('')}</ul>${d.miss.length>3?`<p class="more">나머지 ${d.miss.length-3}개는 알바 노트에 있어요.</p>`:''}`:''}
  <div class="tmr">${facePic(nx?nx.who:'rin')}<div>${nx?`<b>${d.n+1}일차: ${nx.title}</b>${nx.tease}${go?'':'<br><strong>준비 중이에요.</strong>'}`:'<b>6일차: 내가 선배가 되는 날</b>신입이 첫 출근을 해요. 이번엔 내가 가르칠 차례예요.<br><strong>준비 중이에요.</strong>'}</div></div>
@@ -60,7 +60,7 @@ const HELLO={1:['聞{き}いて、動{うご}く。それだけ！','듣고, 움
 // 처음 화면 왼쪽은 진열대. 상품을 누르면 이름표가 한국어로 뒤집힌다. 그날 나오는 상품은 노란 이름표
 const RACK=[['cupnoodle',2],['mikan',2],['ice',2],['bread',2],['bento',1],['chicken',2],['tea',3],['milk',2],['coffee',2],['cancoffee',3],['beer',3]],TAGYEN={...{coffee:120,cancoffee:130,beer:230}},HOT={1:['bento','tea','chicken','beer'],2:['bread','milk','coffee','cancoffee'],3:['cupnoodle','mikan','ice','bento'],4:['bread','milk','bento'],5:['ice','tea','bread','milk'],0:['bento','coffee','mikan']},
  POP={1:['新人{しんじん}、はじめました。','신입, 시작했습니다'],2:['宅配便{たくはいびん}、受付中{うけつけちゅう}！','택배 접수 중!'],3:['観光{かんこう}のお客{きゃく}さま、大歓迎{だいかんげい}！','관광객 대환영!'],4:['夜{よる}も、やってます。','밤에도 열려 있어요'],5:['冬{ふゆ}のアイス、おいしいです！','겨울 아이스크림, 맛있어요!'],0:['新人{しんじん}、好評{こうひょう}です。','신입, 평판이 좋습니다']};
-function home(){hush();DAY=null;mode=store.get('rush-mode','easy');BGM.play('home');const sv0=store.get('baito2-save',null),sv=sv0&&DAYS[sv0.n||1]&&sv0.i&&(sv0.n||1)<=LAST?sv0:null,nt=note(),best=store.get('rush-best',{}),N=Object.keys(DAYS).map(Number),nextN=N.find(n=>n<=LAST&&!dayRec(n).done)||0,seen=OPEN_ALL||dayRec(1).done||store.get('rush-plays',0),sn=sv&&(sv.n||1),open=n=>n<=LAST&&(OPEN_ALL||n===1||!!dayRec(n-1).done);
+function home(){hush();DAY=null;vt++;document.querySelectorAll('.veil').forEach(e=>e.remove());mode=store.get('rush-mode','easy');BGM.play('home');const sv0=store.get('baito2-save',null),sv=sv0&&DAYS[sv0.n||1]&&sv0.i&&(sv0.n||1)<=LAST?sv0:null,nt=note(),best=store.get('rush-best',{}),N=Object.keys(DAYS).map(Number),nextN=N.find(n=>n<=LAST&&!dayRec(n).done)||0,seen=OPEN_ALL||doneAny(1)||store.get('rush-plays',0),sn=sv&&(sv.n||1),open=n=>n<=LAST&&(OPEN_ALL||n===1||!!dayRec(n-1).done);
  const met=Object.keys(PEOPLE).filter(i=>pages(i).length),fresh=met.filter(i=>pages(i).length>(seenPg()[i]||0)).length,hi=HELLO[nextN]||HELLO[0];let day=sv?sn:nextN||LAST;G={story:1};const hot=HOT[nextN]||HOT[0],pop=POP[nextN]||POP[0],yen={...YEN,...TAGYEN},slot=([g,k])=>`<button class="slot s-${g}" data-g="${g}" aria-label="${GOOD[g][1]}"><span class="fc">${`<img src="${SRC('stage/'+g)}" alt="">`.repeat(k)}</span><span class="tag${hot.includes(g)?' hot':''}"><span class="nm jp" lang="ja">${GOOD[g][0].replace(/\{.*?\}/g,'')}</span><span class="kn">${GOOD[g][1]}</span><b>${yen[g]}<i>円</i></b></span></button>`;
  app.innerHTML=`<div class="lounge"><div class="shop"><div class="top"><div class="lamp"></div>${SIGN}<button class="snd" id="sd" aria-label="배경 음악" aria-pressed="${BGM.on}">${SPK(BGM.on)}</button><time class="wall" id="wc"></time></div><div class="rack"><div class="sh">${slot(RACK[0])}${slot(RACK[1])}<button class="memo3" id="hi" aria-label="메모 듣기"><span class="hnd jp" lang="ja">${furi(hi[0])}</span><small>${hi[1]}</small><em>${hi[3]?'ナカイ':'りん'}</em></button>${slot(RACK[2])}</div><div class="sh">${slot(RACK[4])}${slot(RACK[5])}${slot(RACK[6])}${slot(RACK[7])}</div><div class="sh c">${slot(RACK[3])}${slot(RACK[8])}<div class="pop3"><span class="hnd jp" lang="ja">${furi(pop[0])}</span><small>${pop[1]}</small></div>${slot(RACK[9])}${slot(RACK[10])}</div></div></div>
  <div class="desk"><section class="tc" aria-label="출근 카드"><header><b class="jp" lang="ja">タイムカード</b><span>시급 <b>${wage(nextN||LAST+1).toLocaleString()}</b>엔</span></header>
@@ -72,12 +72,12 @@ function home(){hush();DAY=null;mode=store.get('rush-mode','easy');BGM.play('hom
  $('#sd').onclick=e=>{const o=BGM.toggle(),b=$('#sd');b.innerHTML=SPK(o);b.setAttribute('aria-pressed',o)};
  $('#hi').onclick=()=>{hush();speak(hi[0],{who:hi[3]||'rin',pitch:who(hi[3]||'rin').pitch})};
  app.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('ko');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');SE.put();if(on){hush();const w=GOOD[b.dataset.g][0];if(clipOf(w,{who:'rin'}))speak(w,{who:'rin'})}});
- const tick=()=>{const e=$('#wc');if(!e)return;const t=new Date;e.textContent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');setTimeout(tick,5000)};tick();
+ const wc=$('#wc'),tick=()=>{const e=wc;if(!e.isConnected)return;const t=new Date;e.textContent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');setTimeout(tick,5000)};tick();
  const sel=()=>{const D=DAYS[day],r=dayRec(day),go=sv&&sn===day,st=r[mode];app.querySelectorAll('.wk button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===day));$('#jt').textContent=D.title;
-  $('#js').innerHTML=go?`${DAYS[sn].sc[sv.i][0]}부터 이어서 할 수 있어요.`:r.done?(st?`내 기록 <b>${'★'.repeat(st)}${'☆'.repeat(Math.max(0,5-st))}</b>`:'이 난이도로는 아직 안 해 봤어요.'):D.sub;
+  $('#js').innerHTML=go?`${DAYS[sn].sc[sv.i][0]}부터 이어서 할 수 있어요.`:r.done?(st?`내 기록 <b>${'★'.repeat(st)}${'☆'.repeat(Math.max(0,5-st))}</b>`:'이 난이도로는 아직 안 해 봤어요.'):day===1&&LV.some(m=>m!==mode&&(store.get('baito2-save',null,m)||(store.get('baito2-day1',null,m)||{}).done))?'이 난이도는 첫날부터 시작해요. 다른 난이도 기록은 그대로 있어요.':D.sub;
   $('#d1').textContent=go?`${day}일차 이어서 하기`:r.done?`${day}일차 다시 하기`:day===1?'첫 출근하기':`${day}일차 출근하기`;
   app.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.m===mode));$('#md').textContent=MODES[mode][1];if($('#rb'))$('#rb').textContent=best[mode]?`최고 ${best[mode].toLocaleString()}점`:'2분 30초 도전'};sel();
- app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('rush-mode',mode);SE.put();sel()});
+ app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('rush-mode',mode);const y=scrollY;home();SE.put();scrollTo(0,y)});
  app.querySelectorAll('.wk button').forEach(b=>b.onclick=()=>{day=+b.dataset.n;SE.put();sel()});
  const go=f=>()=>{hush();SE.door();loadV();f()};
  // 출근 도장: 빨간 시각이 찍히고 하루가 시작된다

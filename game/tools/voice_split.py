@@ -58,6 +58,12 @@ STORY='''110 0 33.04
 116 182.56 14.4
 117 200.96 14.56'''
 if 'fix' in sys.argv[2:]:CUE=FIX
+# 주인공의 대답을 상대의 다음 말에 맞춰 밝게 또는 차분하게 (baito_voice_mood2.mp3):  python3 tools/voice_split.py <mp3> mood
+MOOD='''123 0 8.16
+122 12.16 26.96
+118 43.12 25.36
+120 72.48 9.28'''
+if 'mood' in sys.argv[2:]:CUE=MOOD
 if 'story' in sys.argv[2:]:CUE=STORY
 os.makedirs('/tmp/vsplit',exist_ok=True);ME='voice/clips/me.json';old=json.load(open(ME));json.dump({},open(ME,'w'))   # 주인공은 새로 자른 것만 또렷하게 다듬고 합친다
 for l in CUE.split('\n'):

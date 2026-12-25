@@ -272,3 +272,10 @@ a.cta{display:grid;place-items:center;text-decoration:none}
 .post .hnd{font-size:17px}.post .big{font-size:26px;color:#c93a2e;line-height:1.7}.post small{display:block;margin-top:8px;color:#5c6470;font-size:13px;line-height:1.5}.post .ers{margin-top:12px;font-size:21px;color:#7d8494;opacity:.72;-webkit-text-stroke:0;background:radial-gradient(60% 60% at 50% 55%,#d9d6c8,#fffdf300 75%)}
 .photo{overflow:visible}@media(prefers-reduced-motion:reduce){.nar p,.post,.nar .letter{animation:none;opacity:1}}
 #goods .photo{left:20%!important;width:30%;transition:opacity .25s}#app:has(.opts) .photo{opacity:0}@media(max-height:700px){#app:has(.opts) .story .letter{opacity:0}}
+/* 장면 사이: 천천히 어두워졌다가 밝아진다 */
+.veil{position:fixed;inset:0;z-index:45;background:#07121a;opacity:0;transition:opacity .44s ease;display:grid;place-items:center;text-align:center;color:#f4f1e6;cursor:default}.veil.on{opacity:1}.veil.off{opacity:0;transition:opacity .56s ease;pointer-events:none}
+.veil div{animation:nar .6s both;padding:0 28px}.veil b{display:block;font:600 40px/1.1 var(--ko);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#ffd58a}.veil span{display:block;margin-top:10px;font-size:19px;font-weight:600;word-break:keep-all}.veil small{display:block;margin-top:9px;font-size:14.5px;color:#b9c8cf;word-break:keep-all}
+.nar{transition:opacity .3s}.nar.bye{opacity:0}.nar.all p{animation:none;opacity:1}
+.story #cust,.story #cust2{transition:transform .55s cubic-bezier(.3,.8,.3,1),bottom .55s cubic-bezier(.3,.8,.3,1),translate .62s cubic-bezier(.25,.8,.35,1),opacity .46s ease}
+.story #cust.in{translate:7% 0}.story #cust.gone{translate:-6% 0}.duo:not(.solo) #cust.in{translate:-7% 0}.duo #cust2.in{translate:7% 0}.duo:not(.solo) #cust.gone{translate:-7% 0}.duo #cust2.gone{translate:7% 0}
+.story .bub p,.story .bub .who{animation:line .5s ease both}@keyframes line{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}

@@ -12,7 +12,7 @@ while i<len(on):
         i=j
     else:i+=1
 kana=lambda t:len(re.sub(r'[ゃゅょ。、！？…〜「」\s]','',re.sub(r'[一-龥々〇ヶ]+\{([^}]*)\}',r'\1',t)))
-K=[max(2,kana(l['ja'][0])) for l in L];N=len(L);M=len(seg)
+K=[max(2,kana((l['ja'] or [l['tts']])[0])) for l in L]   # ja 가 빈 줄은 쓰지 않는 녹음;N=len(L);M=len(seg)
 rate=sum(b-a for a,b in seg)/sum(K)                    # 한 글자에 걸리는 시간
 # 어디서 자를지: 쉼이 길수록 좋고, 길이가 글자 수와 맞을수록 좋다
 GP=sorted((seg[i][0]-seg[i-1][1] for i in range(1,M)),reverse=True);TH=min(1.1,GP[min(N-2,len(GP)-1)]) if N>1 and GP else 1.1;W=8/max(.45,TH)*.9   # 이 녹음에서 대사 사이로 볼 쉼 길이

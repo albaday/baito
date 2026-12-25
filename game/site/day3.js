@@ -67,24 +67,28 @@ function talkShift(d,o){return new Promise(done=>{BGM.play(o.dark?null:o.calm?'s
 const jo=t=>(t.charCodeAt(t.length-1)-44032)%28?'이':'가';
 
 /* ── 3일차 장면 ── */
-async function c1(d){await narr(d,'16:50','출근길',[['나흘 만의 출근이에요.','문에 붙어 있던 그 종이는 없어졌어요. 테이프 자국만 남아 있었어요.']],'#ff8a3c',.12);SE.door();scene('17:00','출근');
+async function c1(d){await narr(d,'16:50','출근길',[['나흘 만의 출근이에요.','문에 붙어 있던 그 종이는 없어졌어요. 테이프 자국만 남아 있었어요.']],'#ff8a3c',.12);SE.door();await scene('17:00','출근');
  await say(d,'tencho','おはよう！今日{きょう}は観光客{かんこうきゃく}の団体{だんたい}さんが来{く}るよ。','안녕! 오늘은 관광객 단체 손님이 와.','normal',{cap:'3일차. 가게 앞에 관광버스 안내판이 섰어요.'});
  await say(d,'tencho','実{じつ}は、私{わたし}……英語{えいご}が、ぜんぜん……。','실은 나… 영어를 전혀….','hmm');
  await say(d,'tencho','前{まえ}に「ホット？」って聞{き}いたら、「ノー、アイム、クール」って……。','전에 "핫?"이라고 물었더니 "노, 아임 쿨"이라고….','worry',{cap:'커피를 따뜻한 걸로 드릴지 묻고 싶었대요.'});
  await say(d,'rin','あはは！それ、断{ことわ}られたんですよ！','아하하! 그거 거절당한 거예요!','happy');await recall(d,'17:05')}
-async function c2(d){scene('17:30','먼저 물어보기');
+async function c2(d){await scene('17:30','먼저 물어보기');
  await say(d,'rin','大丈夫{だいじょうぶ}！商品{しょうひん}を見{み}れば、聞{き}くことが分{わ}かるよ！','괜찮아! 상품을 보면 물어볼 말이 보여!','bright',{cap:'오늘은 듣는 게 아니라 <b>내가 먼저 물어볼</b> 차례예요.'});
  await say(d,'rin','あ、もう来{き}た。言{い}ってみて！','아, 벌써 왔다. 말해 봐!','bright',{next:'첫 손님 맞이하기'});
+ await veil('17:30','말하기 연습','상품을 보고, 먼저 물어보기',1);
  await talkShift(d,{list:['t1','t2'],calm:1,tut:1,hint:3,op:0,ck:'17:30',pct:10,label:'말하기 연습'});alive(d);
- scene('17:55','먼저 물어보기');await say(d,'rin','いい声{こえ}！必要{ひつよう}なことは、こっちから聞{き}いてね。','목소리 좋다! 필요한 건 우리가 먼저 물어봐 줘.','bright',{cap:'여기서 <b class="jp">だいじょうぶです</b>는 "필요 없어요"라는 뜻이에요. 묻는 말은 가게와 상품에 따라 조금씩 달라요.',next:'손님 맞이하기'})}
-async function c3(d){const P=a=>a[R(a.length)];d.mids=MID[3]();
+ await scene('17:55','먼저 물어보기');await say(d,'rin','いい声{こえ}！必要{ひつよう}なことは、こっちから聞{き}いてね。','목소리 좋다! 필요한 건 우리가 먼저 물어봐 줘.','bright',{cap:'여기서 <b class="jp">だいじょうぶです</b>는 "필요 없어요"라는 뜻이에요. 묻는 말은 가게와 상품에 따라 조금씩 달라요.',next:'손님 맞이하기'})}
+async function c3(d){const P=a=>a[R(a.length)];await scene('18:00','수다스러운 손님');await mid(3,'leo');d.mids=mids(3);
+ await veil('18:10','관광객 응대','필요한 말을 먼저 물어보기',1);
  const g=await talkShift(d,{clock:1,list:['a','b','c',P(['e','f']),P(['g','h','d'])]});d.mids=null;alive(d);d.rush={n:g.n,perf:g.perf,pts:g.pts};d.max+=10;d.got+=g.n?Math.round(g.sum/g.n*10):0;const tb=store.get('talk-best',{});tb[mode]=Math.max(tb[mode]||0,g.pts);store.set('talk-best',tb);
- scene('19:05','잠깐 쉬는 시간','#ff8a3c',.12);const q=g.n?g.perf/g.n:0;await say(d,'rin',q>=.6?'すごい！全部{ぜんぶ}通{つう}じてる！':'うん、いい感{かん}じ！最初{さいしょ}はみんなこうだよ。',q>=.6?'대단해! 다 통하고 있어!':'응, 좋아! 처음엔 다들 이래.',q>=.6?'happy':'bright',{cap:`손님 <b>${g.n}명</b> · 완벽하게 <b>${g.perf}명</b> · ${g.pts.toLocaleString()}점`})}
-async function c4(d){scene('19:30','버스가 떠나기 전','#1b2a5a',.14);
+ await scene('19:05','잠깐 쉬는 시간','#ff8a3c',.12);const q=g.n?g.perf/g.n:0;await say(d,'rin',q>=.6?'すごい！全部{ぜんぶ}通{つう}じてる！':'うん、いい感{かん}じ！最初{さいしょ}はみんなこうだよ。',q>=.6?'대단해! 다 통하고 있어!':'응, 좋아! 처음엔 다들 이래.',q>=.6?'happy':'bright',{cap:`손님 <b>${g.n}명</b> · 완벽하게 <b>${g.perf}명</b> · ${g.pts.toLocaleString()}점`});
+ await gone();await scene('19:15','조심스러운 질문','#ff8a3c',.14);await mid(3,'miya')}
+async function c4(d){await scene('19:30','버스가 떠나기 전','#1b2a5a',.14);
  await say(d,'mori','すみません！バスが十分後{じゅっぷんご}に出{で}ます！','죄송해요! 버스가 10분 뒤에 떠나요!','hmm',{cap:'가이드 모리 씨가 손님들을 데리고 뛰어 들어왔어요.'});
  await say(d,'mori','みんなに、まとめて案内{あんない}してもらえますか？','모두에게 한꺼번에 안내해 주실 수 있을까요?','normal',{cap:'손님이 한꺼번에 몰렸어요. <b>꼭 전할 말</b>을 정확하게 말해요.',next:'모두에게 말하기'});
+ await veil('19:30','단체 손님','꼭 전할 말을 정확하게',1);
  const g=await talkShift(d,{list:['line','cash'],calm:1,group:1,hint:1,ck:'19:30',pct:50,label:'단체 손님',tint:'#1b2a5a',op:.14});alive(d);d.max+=6;d.got+=Math.round(g.sum/2*6);
- scene('19:40','버스가 떠나기 전','#1b2a5a',.18);await say(d,'mori',g.sum>=2?'完璧{かんぺき}です！通訳{つうやく}、いりませんね！':'間{ま}に合{あ}いました！助{たす}かりました！',g.sum>=2?'완벽해요! 통역이 필요 없네요!':'시간 맞췄어요! 덕분에 살았어요!',g.sum>=2?'happy':'bright');
+ await scene('19:40','버스가 떠나기 전','#1b2a5a',.18);await say(d,'mori',g.sum>=2?'完璧{かんぺき}です！通訳{つうやく}、いりませんね！':'間{ま}に合{あ}いました！助{たす}かりました！',g.sum>=2?'완벽해요! 통역이 필요 없네요!':'시간 맞췄어요! 덕분에 살았어요!',g.sum>=2?'happy':'bright');
  await say(d,'leo','ねえ、店員{てんいん}さん！今日{きょう}、最後{さいご}の日{ひ}なんだ。','있지, 점원님! 나 오늘이 마지막 날이야.','hmm');
  await say(d,'leo','モリさんに、かっこいい「ありがとう」、言{い}いたい！','모리 씨한테 멋진 "고마워"를 말하고 싶어!','bright',{next:'한마디 가르쳐 주기'});
  const th=await choose(d,'레오에게 어떤 말을 가르쳐 줄까요?',[{ja:'お世話{せわ}になりました。',ko:'신세 많이 졌습니다.',r:2,e:'그동안 신세를 진 사람과 헤어질 때 하는 감사 인사예요. 알바를 그만두는 날에도 써요.',re:['mori','え……レオくん、どこで覚{おぼ}えたんだ？……泣{な}かせるなよ。','어… 레오 군, 어디서 배웠어? …사람 울리지 마.','hmm']},{ja:'お疲{つか}れ様{さま}です。',ko:'수고하십니다.',r:1,e:'상대의 수고를 알아주는 인사예요. 며칠 동안의 고마움을 전하기에는 조금 아쉬워요.',re:['mori','ははは、会社{かいしゃ}の人{ひと}みたいだな！','하하하, 회사 사람 같은데!','bright']},{ja:'ごちそうさまでした。',ko:'잘 먹었습니다.',r:0,e:'밥을 다 먹고 하는 인사예요. 함께 먹은 게 없어서 모리 씨가 당황했어요.',re:['mori','え？ 俺{おれ}、何{なに}もおごってないぞ？','어? 나 아무것도 안 사 줬는데?']}]);
@@ -93,15 +97,16 @@ async function c4(d){scene('19:30','버스가 떠나기 전','#1b2a5a',.14);
  await say(d,'mori','この店{みせ}で「温{あたた}めますか？」って聞{き}かれて、初{はじ}めて「はい」って言{い}えたそうです。','이 가게에서 "데워 드릴까요?"라는 말을 듣고, 처음으로 "네"라고 말할 수 있었대요.','gentle');
  await say(d,'mori','こういう店{みせ}、減{へ}りましたよね。……ずっと、続{つづ}けてくださいね。','이런 가게, 많이 줄었잖아요. …오래오래 계속해 주세요.','gentle');SE.door();
  await say(d,'tencho','……ありがとうございます。','…감사합니다.','hmm',{cap:'점장님은 그 말밖에 하지 않았어요. "네"라고는 대답하지 못했어요.'})}
-async function c5(d){scene('20:30','조용해진 가게','#1b2a5a',.2);$('#goods').innerHTML=PHOTO;
+async function c5(d){await scene('20:30','조용해진 가게','#1b2a5a',.2);$('#goods').innerHTML=PHOTO;
  await say(d,'tencho','その写真{しゃしん}、気{き}になる？となりはね、うちの最初{さいしょ}のアルバイト。','그 사진, 궁금해? 옆에 있는 건 우리 가게 첫 알바생이야.','gentle',{cap:'점장님이 사진 액자의 먼지를 닦고 있었어요.'});
  await say(d,'tencho','「いらっしゃいませ」も言{い}えなくてね。毎日{まいにち}、二人{ふたり}で練習{れんしゅう}したよ。','"어서 오세요"도 못 해서, 매일 둘이서 연습했지.','gentle');
  await say(d,'tencho','今度{こんど}は丁寧{ていねい}すぎて、お客{きゃく}さんに笑{わら}われてたなあ。','나중엔 말이 너무 정중해서, 손님들이 웃곤 했어.','happy',{next:'한마디 건네기'});
  const ph=await tell(d,'사진을 보는 점장님에게',[{ja:'会{あ}いたいですか？',ko:'만나고 싶으세요?'},{ja:'私{わたし}も、写真{しゃしん}に入{はい}りたいです。',ko:'저도 사진에 들어가고 싶어요.'},{ja:'店長{てんちょう}、髪{かみ}が黒{くろ}いですね。',ko:'점장님, 머리가 까맣네요.'}]);store.set('baito2-photo',ph);
  await say(d,'tencho',...[['……うん。会{あ}えたら、「おかえり」って言{い}うよ。','…응. 만나면 "어서 와"라고 할 거야.','gentle'],['……いいね。じゃあ日曜日{にちようび}に、みんなで撮{と}ろうか。','…좋네. 그럼 일요일에 다 같이 찍을까.','gentle'],['はは、そこ？苦労{くろう}したんだよ、いろいろと。','하하, 거기야? 고생했거든, 이것저것.','happy']][ph]);$('#goods').innerHTML='';
- scene('21:00','마지막 손님','#1b2a5a',.24);await say(d,'rin','あ、木村{きむら}さんだ。……今日{きょう}、ちょっと違{ちが}う？','아, 기무라 씨다. …오늘 좀 다른데?','normal',{next:'계산대에 서기'});
+ await scene('21:00','마지막 손님','#1b2a5a',.24);await say(d,'rin','あ、木村{きむら}さんだ。……今日{きょう}、ちょっと違{ちが}う？','아, 기무라 씨다. …오늘 좀 다른데?','normal',{next:'계산대에 서기'});
+ await veil('21:00','마지막 손님','기무라 씨의 부탁 듣기',1);
  const g=await new Promise(r=>{d.onRush=r;start(null,[{id:'kimura',goods:['bento','cancoffee'],lines:[L('……温{あたた}めて。','…데워 줘.','heat'),L(`……箸{はし}、${N.chop[2]}。`,'…젓가락, 두 벌.','chop')],want:W({heat:'bento',chop:2}),pat:1,no:0}])});d.onRush=null;alive(d);d.max+=2;d.got+=g.perf?2:1;
- scene('21:05','마지막 손님','#1b2a5a',.24);await say(d,'rin','木村{きむら}さん、今日{きょう}はお箸{はし}、二膳{にぜん}なんですね。','기무라 씨, 오늘은 젓가락이 두 벌이네요.');
+ await scene('21:05','마지막 손님','#1b2a5a',.24);await say(d,'rin','木村{きむら}さん、今日{きょう}はお箸{はし}、二膳{にぜん}なんですね。','기무라 씨, 오늘은 젓가락이 두 벌이네요.');
  const A=[['「俺{おれ}も会{あ}いたい」って。……来{き}たんだ。孫{まご}が。','"나도 보고 싶어"래. …왔어. 손주가.'],['「もう二十歳{はたち}だよ」って、笑{わら}われた。……今{いま}、外{そと}にいる。','"나 벌써 스무 살이야"라며 웃더군. …지금 밖에 있어.'],['「ずっと待{ま}ってたよ」って。……来{き}たんだ。孫{まご}が。','"계속 기다렸어"래. …왔어. 손주가.']][store.get('baito2-card',2)??2];
  await say(d,'kimura',...A,'happy',{cap:'지난주에 함께 쓴 생일 카드의 답장이 왔나 봐요.'});
  await say(d,'kimura','……あんたの、おかげだ。','…자네 덕분이야.','happy');
@@ -111,7 +116,7 @@ async function c5(d){scene('20:30','조용해진 가게','#1b2a5a',.2);$('#goods
  const w=await tell(d,'몇 초 차이로 놓친 스즈키 할머니에게',[{ja:'まだ、近{ちか}くにいるかもしれません！',ko:'아직 근처에 있을지도 몰라요!'},{ja:'何{なに}か、お伝{つた}えしましょうか？',ko:'뭔가 전해 드릴까요?'},{ja:'次{つぎ}は、お声{こえ}をかけておきますね！',ko:'다음엔 제가 말씀드려 볼게요!'}]);store.set('baito2-near',w);
  await say(d,'suzuki',...[['いいの、いいの。走{はし}る年{とし}じゃないもの。','괜찮아요, 괜찮아요. 뛸 나이도 아닌걸요.','gentle'],['ううん。……会{あ}えたら、自分{じぶん}で言{い}いたいの。','아니에요. …만나면, 직접 말하고 싶어요.','gentle'],['ふふ、頼{たの}もしいわ。約束{やくそく}よ。','후후, 든든하네요. 약속이에요.','happy']][w],{cap:'창밖으로 기무라와 손주가 나란히 걸어가고 있었어요.'})})}
 const BADGE='<svg class="letter" viewBox="0 0 90 46" aria-hidden="true"><rect x="3" y="5" width="84" height="37" rx="7" fill="#fff" stroke="#17302b" stroke-width="2.600"/><path d="M4 12 q0 -7 7 -7 H79 q7 0 7 7 V15 H4Z" fill="#0f7c6e"/><circle cx="17" cy="29" r="7" fill="#ffc531" stroke="#17302b" stroke-width="2"/><path d="M31 25 H77 M31 33 H62" stroke="#17302b" stroke-width="4" stroke-linecap="round"/></svg>';
-async function c6(d){scene('22:00','퇴근','#101c44',.32);const g=grade(d);SE.ok();await say(d,'tencho',g.ja,g.ko,g.star>3?'happy':'bright',{cap:`점장님의 평가 ${'★'.repeat(g.star)}${'☆'.repeat(5-g.star)}${g.raise?` · 시급 +${g.raise}엔`:''}`});$('#goods').innerHTML=BADGE;
+async function c6(d){await scene('22:00','퇴근','#101c44',.32);const g=grade(d);SE.ok();await say(d,'tencho',g.ja,g.ko,g.star>3?'happy':'bright',{cap:`점장님의 평가 ${'★'.repeat(g.star)}${'☆'.repeat(5-g.star)}${g.raise?` · 시급 +${g.raise}엔`:''}`});$('#goods').innerHTML=BADGE;
  await say(d,'tencho','それと、その「研修中{けんしゅうちゅう}」のバッジ、もう外{はず}していいよ。','그리고 그 "연수 중" 배지, 이제 떼도 돼.','gentle',{cap:'새 이름표를 받았어요. 이제 어엿한 점원이에요!'});
  await say(d,'rin','おめでとう！これで、本当{ほんとう}の仲間{なかま}だね！','축하해! 이제 진짜 동료네!','happy');
  await say(d,'rin','ねえ、店長{てんちょう}。一週間{いっしゅうかん}だけじゃなくて、延長{えんちょう}しましょうよ！','있잖아요, 점장님. 일주일만 말고 연장해요!','bright');

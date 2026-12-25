@@ -1,12 +1,23 @@
 // 저녁 러시: 손님 말을 알아듣고 직접 챙겨 주는 3분
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
-const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// 근무 기록과 이야기의 선택은 난이도마다 따로 저장한다(열쇠 뒤에 @난이도). 수첩, 노트, 설정은 함께 쓴다
+const SLOT=/^baito2-(save|day\d|raise\d|why|card|sato|leo|photo|near|stay|ice|rin|open|title|suspect|yamada4)$/,LV=['easy','basic','real'];
+const store={key:(k,m)=>SLOT.test(k)?k+'@'+(m||mode):k,get(k,d,m){try{const v=localStorage.getItem(store.key(k,m));return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v,m){try{localStorage.setItem(store.key(k,m),JSON.stringify(v))}catch(e){}},
+ // 지금 난이도에 없으면 다른 난이도의 기록이라도 찾는다
+ any(k,d){for(const m of[mode,...LV]){const v=store.get(k,null,m);if(v!=null)return v}return d}};
 const furi=s=>s.replace(/([\u3400-\u9fff々]+)\{([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>'),plain=s=>s.replace(/\{[^}]+\}/g,''),kana=s=>s.replace(/[\u3400-\u9fff々]+\{([^}]+)\}/g,'$1');
 let PAUSED=false;const raw=ms=>new Promise(r=>setTimeout(r,ms));
 const wait=async ms=>{let t=ms;while(t>0||PAUSED){const d=PAUSED?80:Math.min(t,80);await raw(d);if(!PAUSED)t-=d}}; // 일시정지 동안에는 시간이 흐르지 않는다
 let LEN=150,HEAT=2.8,MODES={easy:['입문','한국어 뜻이 함께 나와요. 손님이 기다려 줘요.'],basic:['기본','일본어만 보여요. 손님이 조금씩 지쳐요.'],real:['실전','자막 없이 소리로만 들어요. 손님이 급해요.']};
 const PAT={easy:0,basic:46,real:34};
 let DAY=null,G0=null,mode='basic',G=null,noVoice=false;
+// 난이도를 나누기 전의 기록을 하던 난이도로 옮긴다
+(()=>{try{const L=Object.keys(localStorage).filter(k=>SLOT.test(k));if(!L.length)return;const g=(k,d=null)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},sv=g('baito2-save'),N=[1,2,3,4,5,6,7],last=LV.includes(sv&&sv.mode)?sv.mode:g('rush-mode','easy');
+ for(const m of LV){let top=Math.max(0,...N.filter(n=>g('baito2-day'+n,{})[m]!=null));if(!top&&m===last)top=Math.max(0,...N.filter(n=>g('baito2-day'+n,{}).done));if(!top&&m!==last)continue;
+  for(const n of N)if(n<=top){const v=g('baito2-day'+n,{})[m];store.set('baito2-day'+n,v==null?{done:1}:{done:1,[m]:v},m);store.set('baito2-raise'+n,g('baito2-raise'+n,0),m)}
+  for(const k of L)if(!/save|day\d|raise\d/.test(k))store.set(k,g(k),m)}
+ if(sv)store.set('baito2-save',sv,last);L.forEach(k=>localStorage.removeItem(k))}catch(e){}})();
+mode=store.get('rush-mode','easy');if(!LV.includes(mode))mode='easy';
 
 /* ── 소리 ── */
 let ac;

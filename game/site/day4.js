@@ -23,27 +23,27 @@ async function listen(d,id,ls,o={}){alive(d);const T={easy:0,basic:7,real:4.7}[m
 
 /* ── 4일차 장면 ── */
 const NT='#0b1540';
-async function e1(d){await narr(d,'21:55','밤 출근길',[['밤 열 시. 거리의 불이 하나씩 꺼져요.','멀리서 보면, 이 가게만 네모나게 빛나고 있어요.']],NT,.36);scene('22:00','밤 출근',NT,.36);SE.door();
+async function e1(d){await narr(d,'21:55','밤 출근길',[['밤 열 시. 거리의 불이 하나씩 꺼져요.','멀리서 보면, 이 가게만 네모나게 빛나고 있어요.']],NT,.36);await scene('22:00','밤 출근',NT,.36);SE.door();
  await say(d,'nakai','おはよう〜。……あ、もう夜{よる}か。','안녕~. …아, 벌써 밤이구나.','normal',{cap:'4일차. 오늘은 밤 10시부터 새벽 3시까지, 나카이 씨와 둘이에요.'});
  await say(d,'nakai','夜{よる}はね、話{はな}したい人{ひと}が来{く}るんだ。','밤에는 말이야, 이야기하고 싶은 사람이 와.','gentle');await recall(d,'22:05','nakai')}
-async function e2(d){scene('22:20','맞장구 배우기',NT,.36);
+async function e2(d){await scene('22:20','맞장구 배우기',NT,.36);
  await say(d,'nakai','黙{だま}って聞{き}いてると、相手{あいて}が不安{ふあん}になることもあるんだ。','가만히 듣고만 있으면 상대가 불안해할 때도 있어.','normal',{cap:'일본에서는 듣는 사람이 중간중간 <b>맞장구(あいづち)</b>를 쳐 줘요.'});
  await say(d,'nakai','ぼくの話{はなし}で、練習{れんしゅう}してみて。','내 이야기로 연습해 봐.','bright',{next:'맞장구 쳐 보기'});
  await listen(d,'nakai',[['さっき、朝{あさ}ごはんを食{た}べたんだ。','아까 아침밥을 먹었거든.',['ee','hee'],['sore'],'normal'],['カレーを、三杯{さんばい}。','카레를 세 그릇.',['ee'],['hee','sore'],'bright'],['……食{た}べすぎて、おなかが痛{いた}い。','…너무 먹어서 배가 아파.',['taihen'],['ee'],'hmm']],{tut:1});
  await say(d,'nakai','いいね。話{はな}しやすいよ。','좋네. 말하기 편해.','happy',{next:'밤 손님 맞이하기'})}
-async function e3(d){scene('23:10','야마다의 밤',NT,.4);SE.door();
+async function e3(d){await scene('23:10','야마다의 밤',NT,.4);SE.door();
  await say(d,'yamada','おう。……今日{きょう}は、ちょっと話{はなし}、いいか？','어이. …오늘은 잠깐 얘기 좀 해도 되나?','hmm',{cap:'쉬는 날인데도 야마다가 찾아왔어요. 가라아게도 집지 않고요.',next:'이야기 듣기'});
  const op=await listen(d,'yamada',[['娘{むすめ}がな、韓国{かんこく}に留学{りゅうがく}するんだ。','딸이 말이야, 한국으로 유학을 가.',['hee'],['ee','yokatta'],'normal'],['小{ちい}さい頃{ころ}からの夢{ゆめ}だったんだ。','어릴 때부터 꿈이었거든.',['yokatta','hee'],['ee'],'bright'],['でもな……昨日{きのう}、けんかしちまった。','근데… 어제 싸우고 말았어.',['sore'],['ee','taihen'],'hmm'],['「行{い}くな」って、言{い}っちまったんだ。','"가지 마"라고 말해 버렸어.',['taihen','sore'],['ee'],'hmm'],['それから、一言{ひとこと}も話{はな}してない。','그 뒤로 한마디도 안 했어.',['taihen'],['ee'],'hmm']],
   {secret:[['本当{ほんとう}は……「いってらっしゃい」って、言{い}いたかった。','사실은… "잘 다녀와"라고 말하고 싶었어.','hmm',{cap:'야마다가 모자를 벗고 처음으로 작게 말했어요.'}]]});
  if(op){const i=await tell(d,'야마다에게 어떤 한국어를 알려 줄까요?',[{ja:'「チャル、ダニョワ。」',ko:'잘 다녀와.'},{ja:'「ポゴ、シプルコヤ。」',ko:'보고 싶을 거야.'},{ja:'「ファイティン！」',ko:'파이팅!'}]);store.set('baito2-yamada4',i);
   await say(d,'yamada',...[['チャル、ダニョワ……。よし、空港{くうこう}で言{い}う。','잘, 다녀와…. 좋아, 공항에서 말할게.','happy'],['ポゴ、シプルコヤ……。言{い}ったら、泣{な}くな。俺{おれ}が。','보고, 싶을 거야…. 말하면 울겠네. 내가.','hmm'],['ファイティン！……お、これは言{い}いやすい！','파이팅! …오, 이건 말하기 쉽네!','bright']][i])}
  await say(d,'yamada','……唐揚{からあ}げ、二{ふた}つくれ。娘{むすめ}の分{ぶん}も。','…가라아게 두 개 줘. 딸 것도.','gentle');await gone()}
-async function e4(d){scene('00:30','다나카의 밤',NT,.44);SE.door();
+async function e4(d){await scene('00:30','다나카의 밤',NT,.44);SE.door();
  await say(d,'tanaka','こんばんは。……今日{きょう}は、走{はし}ってませんよ。','안녕하세요. …오늘은 안 뛰었어요.','gentle',{cap:'막차에서 내린 다나카가 처음으로 천천히 들어왔어요.',next:'이야기 듣기'});
  await listen(d,'tanaka',[['明日{あした}、息子{むすこ}の発表会{はっぴょうかい}なんです。','내일 아들 학예회예요.',['hee'],['yokatta'],'bright'],['役{やく}は……木{き}です。','역할은… 나무예요.',['hee'],['ee'],'normal'],['今{いま}まで三回{さんかい}、仕事{しごと}で行{い}けませんでした。','지금까지 세 번, 일 때문에 못 갔어요.',['taihen'],['ee'],'hmm'],['でも、明日{あした}は休{やす}みを取{と}ったんです！','그런데 내일은 휴가를 냈어요!',['yokatta'],['hee','ee'],'bright'],['実{じつ}は、会社{かいしゃ}を休{やす}むの、十年{じゅうねん}ぶりで。','사실 회사를 쉬는 게 10년 만이에요.',['ee'],['hee','taihen'],'normal']],
   {secret:[['木{き}のせりふ、一{ひと}つだけ、あるんです。','나무한테 대사가 딱 하나 있어요.','gentle'],['「がんばって」って。……ぼくに、言{い}ってる気{き}がして。','"힘내"래요. …저한테 하는 말 같아서요.','gentle',{cap:'1일차에 주운 편지에도 「がんばって」라고 쓰여 있었어요.'}]]});
  await say(d,'tanaka','お弁当{べんとう}、温{あたた}めなくていいです。ゆっくり帰{かえ}ります。','도시락 안 데워도 돼요. 천천히 갈게요.','happy');await gone()}
-async function e5(d){scene('01:40','나카이의 노트',NT,.46);$('#goods').innerHTML='';
+async function e5(d){await scene('01:40','나카이의 노트',NT,.46);$('#goods').innerHTML='';
  $('#pan').innerHTML='<p class="cap2">손님이 뚝 끊긴 시간. 계산대 밑에서 낡은 노트를 발견했어요.</p>';const P=[['suzuki','happy'],['kimura','stern'],['sato','hmm'],['yamada','bright']],im=await Promise.all(P.map(p=>sketch(...p)));alive(d);
  $('#pan').innerHTML=`<p class="cap2">손님이 뚝 끊긴 시간. 계산대 밑에서 낡은 노트를 발견했어요.</p><div class="book">${im.map((s,i)=>`<figure><img src="${s}" alt="${who(P[i][0]).n} 연필 그림"></figure>`).join('')}</div><button class="cta" id="nx">노트 덮기</button>`;$('#st').classList.add('empty');await new Promise(r=>$('#nx').onclick=r);alive(d);$('#st').classList.remove('empty');SE.put();
  await say(d,'nakai','あ……見{み}ちゃった？','아… 봐 버렸어?','hmm',{next:'이야기 듣기'});
@@ -51,7 +51,7 @@ async function e5(d){scene('01:40','나카이의 노트',NT,.46);$('#goods').inn
   {secret:[['主人公{しゅじんこう}はね……新人{しんじん}の店員{てんいん}なんだ。','주인공은 말이야… 신입 점원이야.','gentle',{cap:'노트 마지막 장에는 계산대에 선 내가 그려져 있었어요.'}]]});
  const y=store.get('baito2-why',null);if(op&&y!=null)await say(d,'nakai',`最初{さいしょ}のせりふは……「${WHY[y][0]}」`,`첫 대사는… "${WHY[y][1]}"`,'gentle',{cap:'첫날 린 선배에게 한 내 대답이었어요. 린 선배한테 들었대요.'});
  if(op){const i=await tell(d,'만화 제목을 골라 줄까요?',[{ja:'「アルバイト初日{しょにち}」',ko:'알바 첫날'},{ja:'「夜{よる}のミナトマート」',ko:'밤의 미나토마트'},{ja:'「温{あたた}めますか？」',ko:'데워 드릴까요?'}]);store.set('baito2-title',i);await say(d,'nakai',...[['いいね。全部{ぜんぶ}、あの日{ひ}から始{はじ}まったもんね。','좋네. 전부 그날부터 시작됐으니까.','bright'],['かっこいい。ちょっと、こわそうだけど。','멋있다. 조금 무서울 것 같지만.','bright'],['……それ、泣{な}ける話{はなし}になりそう。','…그거, 눈물 나는 이야기가 될 것 같아.','gentle']][i])}}
-async function e6(d){scene('02:30','본부에서 온 봉투',NT,.5);
+async function e6(d){await scene('02:30','본부에서 온 봉투',NT,.5);
  await say(d,'nakai','……これ、店長{てんちょう}が捨{す}てようとしてた。','…이거, 점장님이 버리려고 했어.','hmm',{cap:'나카이 씨가 구겨진 종이를 폈어요.',next:'읽어 보기'});
  const doc=`<div class="doc jp"><b>${mode==='real'?'ミナトマート各店へ':furi('ミナトマート 各店{かくてん}へ')}</b><p>${jp('閉店{へいてん}を検討{けんとう}しています。')}</p><p>${jp('日曜日{にちようび}に、最後{さいご}の審査{しんさ}をします。')}</p><p>${jp('審査員{しんさいん}は、もうお店{みせ}に通{かよ}っています。')}</p><i>${jp('本部{ほんぶ}')}</i></div>`,os=[['이 가게의 문을 닫을지, 일요일에 마지막으로 심사한다',1],['일요일에는 가게를 쉬고 대청소를 한다',0],['일요일부터 24시간 영업을 시작한다',0]].sort(()=>Math.random()-.5);
  $('#st').classList.add('empty');$('#pan').innerHTML=`${doc}<p class="ask">무슨 내용일까요?</p><div class="opts">${os.map((o,i)=>`<button class="op" data-i="${i}">${o[0]}</button>`).join('')}</div>`;const k=await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(+b.dataset.i)));alive(d);d.max+=2;const ok=os[k][1];d.got+=ok?2:0;if(ok)SE.ok();else SE.bad();$('#st').classList.remove('empty');
@@ -61,7 +61,7 @@ async function e6(d){scene('02:30','본부에서 온 봉투',NT,.5);
  await say(d,'nakai','審査員{しんさいん}って……だれだと思{おも}う？','심사원 말이야… 누구라고 생각해?','hmm',{next:'떠올려 보기'});
  const w=await tell(d,'이미 가게에 오고 있다는 심사원은 누구일까요?',[{ja:'宮本{みやもと}さん……？',ko:'미야모토 씨…?'},{ja:'木村{きむら}さん……？',ko:'기무라 씨…?'},{ja:'……わかりません。',ko:'…모르겠어요.'}],'아직은 아무도 몰라요.');store.set('baito2-suspect',w);
  await say(d,'nakai',...[['ぼくも、そう思{おも}う。いつも、メモしてるし。','나도 그렇게 생각해. 늘 메모하잖아.','hmm'],['あはは、まさか。あの木村{きむら}さんが？','아하하, 설마. 그 기무라 씨가?','bright'],['だよね。みんな、いいお客{きゃく}さんだもん。','그렇지. 다들 좋은 손님이니까.','gentle']][w])}
-async function e7(d){scene('03:00','퇴근',NT,.5);const g=grade(d);SE.ok();await say(d,'nakai',g.ja,g.ko,g.star>3?'happy':g.star>1?'bright':'gentle',{cap:`나카이 씨의 평가 ${'★'.repeat(g.star)}${'☆'.repeat(5-g.star)}${g.raise?` · 시급 +${g.raise}엔`:''}`})}
+async function e7(d){await scene('03:00','퇴근',NT,.5);const g=grade(d);SE.ok();await say(d,'nakai',g.ja,g.ko,g.star>3?'happy':g.star>1?'bright':'gentle',{cap:`나카이 씨의 평가 ${'★'.repeat(g.star)}${'☆'.repeat(5-g.star)}${g.raise?` · 시급 +${g.raise}엔`:''}`})}
 async function e8(d){await narr(d,'03:10','새벽 퇴근길',[[`종이에서 지워져 있던 글자가 떠올랐어요. ${J('「最後{さいご}に」')}.`,'점장님은 마지막으로 한 번 더, 북적이는 가게를 보고 싶었던 걸까요.']],NT,.5);const a=d.x.ai||{n:0,ok:0,op:0};d.rows=()=>[['딱 맞는 맞장구',`${a.ok}/${a.n}번`],['마음을 연 사람',`${a.op||0}/3명`]];const put=lineUI(d,'rin','リン','03:20');
  await put('起{お}きてる？','깨어 있어?');await reply(d,put,[['今{いま}、バイト終{お}わったところです。','지금 막 알바 끝났어요.','おつかれ！夜{よる}の店{みせ}、静{しず}かだったでしょ？','수고했어! 밤에는 가게가 조용했지?'],['寝{ね}てます。','자고 있어요.','起{お}きてるじゃん！','깨어 있잖아!'],['先輩{せんぱい}こそ、なんで起{お}きてるんですか？','선배야말로 왜 깨어 있어요?','……ちょっと、眠{ねむ}れなくて。','…좀, 잠이 안 와서.']]);
  await put('明日{あした}、話{はな}したいことがあるの。','내일, 하고 싶은 얘기가 있어.');await put('……声{こえ}が変{へん}でも、笑{わら}わないでね？','…목소리가 이상해도 웃지 마?');await lineEnd(d)}

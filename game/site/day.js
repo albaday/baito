@@ -16,26 +16,34 @@ function fit(){const st=$('#st'),im=!!(st&&st.classList.contains('story'));app.c
   top=66+Math.max(0,H-640)*(duo?.3:.14); // 머리 꼭대기가 올 자리. 화면이 길수록 조금 내려온다
  // 먼저 크게 다가서고, 그래도 낮으면 몸을 들어 올린다. 몸 아래쪽은 글자 뒤의 어둠에 묻힌다
  let bot=Math.min(ph+bh*.34,H*.5);const z=Math.max(1.18,Math.min(duo?1.86:2.5,(H-top-bot)/u));bot=Math.min(Math.max(bot,H-top-z*u),Math.max(bot,duo?ph+bh*1.25+26:Math.max(ph+bh*.95,252))); // 대사가 짧아도 얼굴 높이는 그대로
- app.style.setProperty('--ph',ph+'px');app.style.setProperty('--bh',bh+'px');app.style.setProperty('--cb',Math.max(0,bot)+'px');app.style.setProperty('--cz',z.toFixed(3))}
+ app.style.setProperty('--ph',ph+'px');app.style.setProperty('--bh',bh+'px');app.style.setProperty('--cb',(st.classList.contains('nr')?0:Math.max(0,bot))+'px');app.style.setProperty('--cz',z.toFixed(3))}
 new MutationObserver(fit).observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
-function scene(ck,label,tint='#fff',op=0){BGM.play(DAY&&DAYS[DAY.n].night?'night':DAY&&DAY.n===5&&tint==='#0b1540'?null:'story');cur=null;G={story:1};const h=+ck.slice(0,2)+ +ck.slice(3)/60,nt=DAY&&DAYS[DAY.n].night;app.innerHTML=hudHTML(ck,(nt?(h<12?h+24:h)-22:h-17)/5*100,label,`<div class="pts">${wage(DAY?DAY.n:1).toLocaleString()}엔</div><small>시급</small>`)+stageHTML(tint,op)+'<div class="pan" id="pan"></div>';bindPause();big($('#st'));scrollTo(0,0)}
-async function show(id,mood='normal'){const el=$('#cust');if(cur!==id){el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),id,mood);cur=id;void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await wait(280)}else if(Actor.mood!==mood)Actor.set(mood)}
+// 장막: 화면이 천천히 어두워지고, 시각과 장면 이름이 잠깐 나온 뒤 밝아진다. 누르면 바로 넘어간다
+// 어두워지면 돌아오므로 그 뒤에 새 화면을 그린다. play=1(놀이 시작)이면 글자를 다 보여 준 뒤에 돌아온다
+let VEIL=Promise.resolve(),vt=0,vl='';
+async function veil(ck,label,sub,play){const d=DAY,my=++vt;hush();let e=$('.veil');if(!e||e.classList.contains('off')){if(e)e.remove();e=document.createElement('div');e.className='veil';document.body.append(e);void e.offsetWidth;e.classList.add('on');await wait(440)}
+ if(DAY!==d||my!==vt){e.remove();throw EXIT}
+ e.innerHTML=label?`<div>${ck?`<b>${ck}</b>`:''}<span>${label}</span>${sub?`<small>${sub}</small>`:''}</div>`:'';let go;const tp=new Promise(r=>go=r);e.onclick=()=>go();const ms=!label?0:!ck?700:sub?1900:label===vl?850:1300;if(label)vl=label;
+ const lift=async()=>{await raw(70);if(my!==vt)return;e.classList.add('off');await wait(label?480:340);if(my===vt)e.remove()};
+ if(play){await Promise.race([wait(ms),tp]);if(DAY!==d||my!==vt){e.remove();throw EXIT}VEIL=lift()}else VEIL=Promise.race([wait(ms),tp]).then(lift)}
+async function scene(ck,label,tint='#fff',op=0,bare){await veil(ck,bare?'':label);BGM.play(DAY&&DAYS[DAY.n].night?'night':DAY&&DAY.n===5&&tint==='#0b1540'?null:'story');cur=null;G={story:1};const h=+ck.slice(0,2)+ +ck.slice(3)/60,nt=DAY&&DAYS[DAY.n].night;app.innerHTML=hudHTML(ck,(nt?(h<12?h+24:h)-22:h-17)/5*100,label,`<div class="pts">${wage(DAY?DAY.n:1).toLocaleString()}엔</div><small>시급</small>`)+stageHTML(tint,op)+'<div class="pan" id="pan"></div>';bindPause();big($('#st'));scrollTo(0,0)}
+async function show(id,mood='normal'){await VEIL;const el=$('#cust');if(cur!==id){if(cur){$('#bub').innerHTML='';el.classList.add('gone');await wait(340)}el.classList.remove('gone');el.classList.add('in');Actor.show(Puppet.ok?el:$('#cg'),id,mood);cur=id;void el.getBoundingClientRect();await wait(40);el.classList.remove('in');await wait(430)}else if(Actor.mood!==mood)Actor.set(mood)}
 // 독백: 인물 없이 주인공의 혼잣말만 천천히 나온다. pages: [[줄, 줄], ...], 첫 칸이 {art} 이면 그림을 함께 보여 준다
-async function narr(d,ck,label,pages,tint='#101c44',op=.3){alive(d);scene(ck,label,tint,op);const st=$('#st');st.classList.add('empty','nr');
+async function narr(d,ck,label,pages,tint='#101c44',op=.3){alive(d);await scene(ck,label,tint,op,1);const st=$('#st');st.classList.add('empty','nr');await VEIL;
  for(const g of pages){alive(d);const a=g[0]&&g[0].art?g[0].art:'',L=a?g.slice(1):g,o=$('.nar');if(o)o.remove();st.insertAdjacentHTML('beforeend',`<div class="nar">${a}${L.map((t,i)=>`<p style="animation-delay:${(.15+(a?.5:0)+i*.75).toFixed(2)}s">${t}</p>`).join('')}</div>`);$('#pan').innerHTML='<button class="cta nxt" id="nx">다음</button>';
-  await new Promise(r=>{$('#nx').onclick=r;st.onclick=e=>{if(!e.target.closest('button'))r()}});st.onclick=null;SE.put()}alive(d)}
+  const t0=performance.now(),full=(a?650:150)+(L.length-1)*750+500;let all=0;await new Promise(r=>{const ok=()=>{if(!all&&performance.now()-t0<full){all=1;$('.nar').classList.add('all');return}r()};$('#nx').onclick=ok;st.onclick=e=>{if(!e.target.closest('button'))ok()}});st.onclick=null;SE.put();$('.nar').classList.add('bye');await wait(320)}alive(d);await veil()}
 const J=t=>`<span class="jp" lang="ja">${furi(t)}</span>`;
 const POSTER=x=>`<div class="post"><span class="hnd jp" lang="ja">${furi('アルバイト募集{ぼしゅう}')}</span><span class="hnd jp big" lang="ja">${furi('一週間{いっしゅうかん}だけ')}</span><span class="hnd jp" lang="ja">${furi('未経験{みけいけん}、大歓迎{だいかんげい}')}</span>${x?`<span class="hnd jp ers" lang="ja">${furi('最後{さいご}に')}</span>`:'<small>알바 모집. 딱 일주일만.<br>경험 없어도 대환영.</small>'}</div>`;
 // 15년 전 사진: 점장과 첫 알바생(미야모토). 얼굴은 바래서 보이지 않는다
 const PHOTO='<svg class="letter photo" viewBox="0 0 120 92" aria-hidden="true"><rect x="2" y="2" width="116" height="88" rx="2" fill="#5b3f28"/><rect x="7" y="7" width="106" height="78" fill="#f6ead0"/><rect x="11" y="11" width="98" height="70" fill="#d9bf92"/><path d="M11 11H109V25H11Z" fill="#a98a5c"/><path d="M11 25H109V29H11Z" fill="#efdcb4"/><path d="M17 33H47V81H17ZM73 33H103V81H73Z" fill="#cdb081"/><path d="M50 33H70V81H50Z" fill="#ecd8ae"/><path d="M28 81V63Q28 54 37 53H46Q55 54 55 63V81Z" fill="#8b6f48"/><path d="M36 53 41.500 60 47 53Z" fill="#efdcb4"/><circle cx="41.500" cy="43" r="9.500" fill="#e8cfa2"/><path d="M31.500 43Q30 31 41.500 31.500 53 31 51.500 43 49 37 41.500 37.500 34 37 31.500 43Z" fill="#4b3622"/><path d="M37.500 47.500Q41.500 45 45.500 47.500" stroke="#4b3622" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M66 81V62Q66 56 72 55H80Q86 56 86 62V81Z" fill="#8b6f48"/><path d="M72 55 76 61 80 55Z" fill="#efdcb4"/><circle cx="76" cy="46" r="8.200" fill="#e8cfa2"/><path d="M67 52Q65 36.500 76 36.500 87 36.500 85 52L83 52Q83.500 43 76 42.500 68.500 43 69 52Z" fill="#6d5033"/><path d="M11 11H109V81H11Z" fill="#fff3d6" opacity=".2"/><path d="M60 40 93 33 96 60 68 60Z" fill="#fff8e6" opacity=".5"/></svg>';
-async function gone(){$('#bub').innerHTML='';$('#cust').classList.add('gone');await wait(300);cur=null}
+async function gone(){$('#bub').innerHTML='';$('#cust').classList.add('gone');await wait(460);cur=null}
 const bubHTML=(id,ja,ko,force)=>`<div class="bub${force?' react':''}"><p>${jp(ja)}<small${mode==='easy'||force?'':' hidden'}>${ko}</small></p><div class="who">${who(id).n} · ${({sato:'대학생 손님',tanaka:'회사원 손님'})[id]||who(id).tag}</div></div>`;
 // 한마디: 누르면 다음으로. 말하는 중에 눌러도 된다
 async function say(d,id,ja,ko,mood='normal',o={}){alive(d);await show(id,mood);alive(d);$('#bub').innerHTML=bubHTML(id,ja,ko);hush();
  const talkIt=()=>{hush();return speak(ja,{pitch:who(id).pitch,rate:who(id).rate,lip:1})};d.redo=talkIt;talkIt();if(o.stay)return;
  $('#pan').innerHTML=`${o.cap?`<p class="cap2">${o.cap}</p>`:''}<button class="cta${o.next?'':' nxt'}" id="nx">${o.next||'다음'}</button><div class="mini"><button id="re">다시 듣기</button>${mode==='easy'?'':'<button id="mean">뜻 보기</button>'}</div>`;
  $('#re').onclick=talkIt;if($('#mean'))$('#mean').onclick=e=>{$('#bub small').hidden=false;e.target.remove()};
- await new Promise(r=>{$('#nx').onclick=r;$('#st').onclick=e=>{if(!e.target.closest('button'))r()}});$('#st').onclick=null;hush();SE.put();alive(d)}
+ const t0=performance.now();await new Promise(r=>{const ok=()=>performance.now()-t0>280&&r();$('#nx').onclick=ok;$('#st').onclick=e=>{if(!e.target.closest('button'))ok()}});$('#st').onclick=null;hush();SE.put();await wait(150);alive(d)}
 // 고르기: r 2 정답, 1 아쉬움, 0 실수
 async function choose(d,q,os,free){alive(d);const a=[...os].sort(()=>Math.random()-.5);$('#pan').innerHTML=`<p class="ask">${q}</p><div class="opts">${a.map((o,i)=>`<button class="op" data-i="${i}"><span class="jp">${jp(o.ja)}</span>${mode==='easy'?`<small>${o.ko}</small>`:''}</button>`).join('')}</div><div class="mini"><button id="re">상대 말 다시 듣기</button>${mode==='easy'?'':'<button id="mean">뜻 보기</button>'}</div>`;
  $('#re').onclick=()=>d.redo&&d.redo();if($('#mean'))$('#mean').onclick=e=>{e.target.remove();const b=$('#bub small');if(b)b.hidden=false;$('#pan').querySelectorAll('.op').forEach(x=>x.insertAdjacentHTML('beforeend',`<small>${a[x.dataset.i].ko}</small>`))};
@@ -47,7 +55,7 @@ async function choose(d,q,os,free){alive(d);const a=[...os].sort(()=>Math.random
  await new Promise(r=>$('#nx').onclick=r);hush();alive(d);return o}
 
 /* ── 장면 1. 출근 ── */
-async function s1(d){await narr(d,'16:50','첫 출근길',[['일본에 온 지 한 달.',`하고 싶은 말은 많은데, 입에서는 늘 ${J('「すみません」')}만 나왔어요.`],[{art:POSTER()},'그러다 골목 끝 편의점에서 이 종이를 봤어요.','딱 일주일만이라니, 이상한 종이였어요.'],['그리고 오늘이 그 첫날이에요.','자동문이 열리고, 따뜻한 불빛이 쏟아졌어요.']],'#ff8a3c',.12);SE.door();scene('17:00','출근');
+async function s1(d){await narr(d,'16:50','첫 출근길',[['일본에 온 지 한 달.',`하고 싶은 말은 많은데, 입에서는 늘 ${J('「すみません」')}만 나왔어요.`],[{art:POSTER()},'그러다 골목 끝 편의점에서 이 종이를 봤어요.','딱 일주일만이라니, 이상한 종이였어요.'],['그리고 오늘이 그 첫날이에요.','자동문이 열리고, 따뜻한 불빛이 쏟아졌어요.']],'#ff8a3c',.12);SE.door();await scene('17:00','출근');
  await say(d,'tencho','おはようございます！','안녕하세요! (아침 인사)','bright',{cap:'오후 5시, 미나토마트 아르바이트 첫날이에요. 그런데 점장님이 아침 인사를 하네요?',next:'대답하기'});
  await choose(d,'점장님께 뭐라고 답할까요? <small>첫인사라 점수는 없어요.</small>',[{ja:'おはようございます。',ko:'안녕하세요. (아침 인사)',r:2,e:'이 가게는 저녁에도 그날 처음 만나면 이렇게 인사해요. 「お疲{つか}れ様{さま}です」를 쓰는 가게도 많아요.',re:['tencho','うん、いい挨拶{あいさつ}だ！','응, 인사 좋네!']},{ja:'こんばんは。',ko:'안녕하세요. (저녁 인사)',r:1,e:'「こんばんは」도 저녁 인사로 맞는 말이에요. 다만 이 가게에서는 밤에도 「おはようございます」로 인사해요.',re:['tencho','うちはね、夜{よる}でも「おはよう」なんだよ。','우리는 밤에도 「おはよう」야.']},{ja:'お疲{つか}れ様{さま}でした。',ko:'수고하셨습니다.',r:1,e:'「お疲{つか}れ様{さま}でした」는 주로 일이 끝났을 때 해요. 이 가게의 출근 인사는 「おはようございます」예요.',re:['tencho','ははは、まだ始{はじ}まったばかりだよ！','하하, 이제 막 시작했어!','happy']}],true);
  await say(d,'tencho','面接{めんせつ}でも言{い}ったけど、一週間{いっしゅうかん}だけ、頼{たの}むね。','면접 때도 말했지만, 딱 일주일만 부탁할게.','gentle',{cap:'왜 일주일만일까요? 점장님은 웃기만 하고 말해 주지 않았어요.'});
@@ -59,16 +67,17 @@ async function s1(d){await narr(d,'16:50','첫 출근길',[['일본에 온 지 �
  await say(d,'rin',...[['じゃあ、ここは最高{さいこう}の教室{きょうしつ}だよ！','그럼 여기가 최고의 교실이야!','bright'],['……わかる。私{わたし}も、そうだったから。','…알 것 같아. 나도 그랬거든.','gentle'],['あはは、正直{しょうじき}！ コンビニは、逃{に}げ場所{ばしょ}にもなるよ。','아하하, 솔직하네! 편의점은 도망쳐 오기에도 좋은 곳이야.','bright']][w]);
  await say(d,'rin','私{わたし}はね、もう二年{にねん}。……すぐ辞{や}めるつもりだったのに。','나는 벌써 2년째야. …금방 그만둘 생각이었는데.','gentle');
  await say(d,'rin','この店{みせ}、変{へん}な人{ひと}ばっかり来{く}るの。……いい意味{いみ}でね！','이 가게, 이상한 사람만 와. …좋은 뜻으로!','bright')}
-const WHY=[['日本語{にほんご}で、ちゃんと話{はな}したくて。','일본어로 제대로 말하고 싶어서요.'],['ちがう自分{じぶん}に、なりたくて。','다른 내가 되고 싶어서요.'],['ちょっと、逃{に}げてきました。','좀… 도망치듯 왔어요.']];
+const WHY=[['日本語{にほんご}で、ちゃんと話{はな}したいんです！','일본어로 제대로 말하고 싶어요!'],['ちがう自分{じぶん}に、なりたいんです。','다른 내가 되고 싶어요.'],['ちょっと、逃{に}げてきました！','사실은 좀, 도망쳐 왔어요!']];
 
 /* ── 장면 2. 진열: 듣고 제자리에 놓기 ── */
 const ROW=[['上{うえ}の段{だん}','윗단'],['真{ま}ん中{なか}の段{だん}','가운데 단'],['下{した}の段{だん}','아랫단']];
 const SHELF=[[['tea','bread','milk','cancoffee','beer'],[2,0,1]],[['milk','cancoffee','bread','tea','beer'],[0,2,1]],[['bread','beer','tea','milk','cancoffee'],[1,2,0]]];
-async function s2(d){scene('17:30','상품 진열');await say(d,'rin','まずは品出{しなだ}し！私{わたし}の言{い}う場所{ばしょ}に並{なら}べてね。','먼저 상품 진열! 내가 말하는 자리에 놓아 줘.','bright',{next:'진열 시작'});
+async function s2(d){await scene('17:30','상품 진열');await say(d,'rin','まずは品出{しなだ}し！私{わたし}の言{い}う場所{ばしょ}に並{なら}べてね。','먼저 상품 진열! 내가 말하는 자리에 놓아 줘.','bright',{next:'진열 시작'});
  const [P,R3]=SHELF[R(SHELF.length)].map(a=>[...a]),J=k=>GOOD[k][0],K=k=>GOOD[k][1],eun=w=>(w.charCodeAt(w.length-1)-44032)%28?'은':'는',wa=w=>(w.charCodeAt(w.length-1)-44032)%28?'과':'와';
  const at={},want={},[a,b,c,e,f]=P,row=(k,r)=>({k,r,ja:`${J(k)}は、${ROW[r][0]}に。`,ko:`${K(k)}${eun(K(k))} ${ROW[r][1]}에.`});
  const jobs=[row(a,R3[0]),row(b,R3[1]),row(c,R3[2]),{k:e,r:R3[0],ja:`${J(e)}は、${J(a)}の隣{となり}に。`,ko:`${K(e)}${eun(K(e))} ${K(a)} 옆에.`},{swap:[b,c],ja:`あっ、ごめん！${J(b)}と${J(c)}、逆{ぎゃく}だった！`,ko:`앗, 미안! ${K(b)}${wa(K(b))} ${K(c)}, 반대였어!`},{k:f,r:R3[1],ja:`最後{さいご}に、${J(f)}を${J(c)}の隣{となり}に。`,ko:`마지막으로 ${K(f)}${(K(f).charCodeAt(K(f).length-1)-44032)%28?'을':'를'} ${K(c)} 옆에.`}];
- let sel=null,j=0,bad=0,lock=false,done,hl=0,wr=0,hints=0,idle=0;const guide=!(store.get('baito2-day1',{})||{}).done;const fin=new Promise(r=>done=r),V=()=>({who:'rin',pitch:CAST.rin.pitch,rate:mode==='real'?1.15:1});
+ let sel=null,j=0,bad=0,lock=false,done,hl=0,wr=0,hints=0,idle=0;const guide=!doneAny(1);const fin=new Promise(r=>done=r),V=()=>({who:'rin',pitch:CAST.rin.pitch,rate:mode==='real'?1.15:1});
+ await veil('17:30','상품 진열','듣고, 제자리에 놓기',1);
  app.innerHTML=hudHTML('17:30',10,'상품 진열',`<div class="pts" id="sc">0/6</div><small>진열</small>`)+`<div class="shelf"><div class="boss rinsay">${facePic('rin')}<div id="rs1"></div></div><div class="rows">${ROW.map((x,i)=>`<button class="srow" data-r="${i}" aria-label="${x[1]}">${mode==='easy'?`<em>${furi(x[0])}<small>${x[1]}</small></em>`:''}<span></span></button>`).join('')}</div></div><div class="pan"><div class="say"><span id="tip">상품을 누르고, 놓을 단을 누르세요.</span></div><div class="crate" id="crate"></div><div class="mini"><button id="re">다시 듣기</button><button id="hi">힌트 보기</button></div></div>`;bindPause();scrollTo(0,0);G={story:1};
  const pic=k=>`<button class="sg${sel===k?' on':''}" data-k="${k}" aria-label="${K(k)}"><img src="stage/${k}.webp" alt="" style="height:${k==='bread'?74:92}%"></button>`;
  const draw=()=>{app.querySelectorAll('.srow').forEach((e,i)=>{e.querySelector('span').innerHTML=Object.keys(at).filter(k=>at[k]===i).map(k=>pic(k).replace(/button/g,'i')).join('')});$('#crate').innerHTML=P.filter(k=>at[k]==null).map(pic).join('')||'<small>다 꺼냈어요!</small>';$('#sc').textContent=j+'/6';
@@ -85,36 +94,37 @@ async function s2(d){scene('17:30','상품 진열');await say(d,'rin','まずは
  app.querySelectorAll('.srow').forEach(e=>e.onclick=()=>{if(lock||PAUSED)return;const r=+e.dataset.r,q=jobs[j];if(!sel)return bump(e);const k=sel;
   if(q.swap){at[k]=r;sel=null;SE.put();draw();const [x,y]=q.swap;if(at[x]===R3[2]&&at[y]===R3[1])ok();return}
   if(k!==q.k)return no(`それは${J(k)}だよ！`,`그건 ${K(k)}${(K(k).charCodeAt(K(k).length-1)-44032)%28?'이야':'야'}!`);if(r!==q.r)return no('そこじゃないよ〜！','거기 아니야~!');at[k]=r;ok()});
- step();await fin;clearTimeout(idle);alive(d);d.max+=4;d.got+=Math.max(0,4-bad);hush();scene('18:00','한가한 시간');
+ step();await fin;clearTimeout(idle);alive(d);d.max+=4;d.got+=Math.max(0,4-bad);hush();await scene('18:00','한가한 시간');
  await say(d,'rin',bad||hints?'うん、いい感{かん}じ！最初{さいしょ}はみんなこうだよ。':'すごい、一回{いっかい}で全部{ぜんぶ}！',(bad||hints?'응, 좋아! 처음엔 다 이래.':'대단해, 한 번에 전부!'),bad||hints?'bright':'happy');$('#goods').innerHTML=PHOTO;
  await say(d,'rin','ねえ、レジの上{うえ}、見{み}て。十五年前{じゅうごねんまえ}の写真{しゃしん}。','있잖아, 계산대 위 좀 봐. 15년 전 사진이야.','bright',{cap:'빛바랜 사진이 작은 액자에 들어 있어요.'});
  await say(d,'rin','店長{てんちょう}、髪{かみ}が真{ま}っ黒{くろ}！別人{べつじん}みたいでしょ。','점장님 머리가 새까매! 딴사람 같지?','happy');
  await say(d,'rin','となりの子{こ}は……だれだろう。聞{き}いても、教{おし}えてくれないんだよね。','옆에 있는 애는… 누굴까. 물어봐도 안 알려 주더라.','hmm',{cap:'허리를 꼿꼿이 편 앳된 알바생이에요. 얼굴은 바래서 잘 보이지 않아요.'})}
 
 /* ── 장면 3. 길 안내 ── */
-async function s3(d){scene('18:30','한가한 시간');SE.door();
+async function s3(d){await scene('18:30','한가한 시간');SE.door();
  await say(d,'sato','すみません、電池{でんち}ってどこにありますか？','저기요, 건전지 어디 있어요?','normal',{cap:'대학생 손님이 두리번거리며 다가왔어요. 건전지는 안쪽 선반에 있어요.',next:'대답하기'});
  await choose(d,'어떻게 안내할까요?',[{ja:'ご案内{あんない}します。こちらでございます。',ko:'안내해 드릴게요. 이쪽입니다.',r:2,e:'직접 데려다주는 가장 친절한 안내예요.',re:['sato','あ、ありがとうございます！','아, 감사합니다!']},{ja:'あっちです。',ko:'저쪽이요.',r:1,e:'뜻은 통하지만 손님에게는 조금 퉁명스러워요.',re:['sato','あ、あっち……ですか。','아, 저, 저쪽이요…?']},{ja:'電池{でんち}は扱{あつか}っておりません。',ko:'건전지는 취급하지 않습니다.',r:0,e:'있는 상품을 없다고 했어요. 모를 때는 「確認{かくにん}いたします」(확인해 드릴게요)라고 하면 돼요.',re:['sato','え、そこに見{み}えてますけど……','어, 저기 보이는데요…']}]);
  await say(d,'sato','あ、やっぱり……電球{でんきゅう}にします。','아, 생각해 보니… 전구로 할게요.','hmm');
  await say(d,'rin','あの子{こ}、よく気{き}が変{か}わるんだよね。「やっぱり」に気{き}をつけて！','저 애, 마음이 자주 바뀌어. 「やっぱり」(아, 그냥…)가 나오면 조심해!','bright')}
 
 /* ── 장면 4. 저녁 러시 ── */
-async function s4(d){scene('18:55','곧 저녁 러시','#ff8a3c',.1);
+async function s4(d){await scene('18:55','곧 저녁 러시','#ff8a3c',.1);
  await say(d,'tencho','昔{むかし}からね、この時間{じかん}が一番{いちばん}好{す}きなんだ。','옛날부터 난 이 시간이 제일 좋더라.','gentle',{cap:'점장님은 유리문 너머, 역에서 나오는 사람들을 보고 있었어요.'});
  await say(d,'tencho','みんな、「ただいま」って顔{かお}で入{はい}ってくるから。','다들 "다녀왔습니다" 하는 얼굴로 들어오거든.','gentle');
  await say(d,'tencho','そろそろ混{こ}む時間{じかん}だ。レジ、頼{たの}んだよ！','슬슬 붐빌 시간이야. 계산대 부탁해!');
  await say(d,'rin','聞{き}いて、動{うご}く。それだけ！','듣고, 움직인다. 그게 다야!','bright',{next:'러시 시작'});
- noVoice=mute();SE.door();const g=await new Promise(r=>{d.onRush=r;d.mids=MID[1]();start(null)});d.onRush=null;alive(d);const q=g.n?(g.perf+(g.near||0)*.5)/g.n:0; // 하나만 틀린 손님은 절반
+ await veil('19:00','저녁 러시','듣고, 챙기고, 건네기',1);noVoice=mute();SE.door();const g=await new Promise(r=>{d.onRush=r;d.mids=mids(1);start(null)});d.onRush=null;alive(d);const q=g.n?(g.perf+(g.near||0)*.5)/g.n:0; // 하나만 틀린 손님은 절반
  d.rush={n:g.n,perf:g.perf,pts:g.pts,maxc:g.maxc};d.max+=10;d.got+=Math.round(q*10);
- scene('20:05','러시 끝','#1b2a5a',.16);
+ await scene('20:05','러시 끝','#1b2a5a',.16);
  $('#bub').innerHTML='';await say(d,'rin',q>=.8?'完璧{かんぺき}！本当{ほんとう}に初日{しょにち}？':q>=.5?'ふう、乗{の}り切{き}ったね！':'お疲{つか}れ！すごい行列{ぎょうれつ}だったね。',q>=.8?'완벽해! 진짜 첫날 맞아?':q>=.5?'휴, 잘 버텼다!':'수고했어! 줄이 엄청났지.',q>=.8?'happy':'bright',{cap:`<b>${g.n}명</b> 중 <b>${g.perf}명</b> 완벽 · 최고 <b>${g.maxc}연속</b> · ${g.pts.toLocaleString()}점`});
  await say(d,'rin','はい、お水{みず}。……声{こえ}、だんだん大{おお}きくなってたよ。','자, 물. …목소리가 점점 커지더라.','gentle');
  await say(d,'tencho','どう？「ただいま」の顔{かお}、見{み}えた？','어때? "다녀왔습니다" 하는 얼굴, 보였어?','bright',{next:'대답하기'});
- await say(d,'tencho',...[['うん。それが見{み}えたら、もう立派{りっぱ}な店員{てんいん}だ。','응. 그게 보였으면 벌써 훌륭한 점원이야.','happy'],['はは、それでいいんだ。そのうち、見{み}えてくるよ。','하하, 괜찮아. 곧 보이기 시작할 거야.','gentle'],['ははは！それも、正解{せいかい}だ！','하하하! 그것도 정답이네!','happy']][await tell(d,'손님들의 얼굴은 어땠나요?',[{ja:'はい、見{み}えました。',ko:'네, 보였어요.'},{ja:'忙{いそが}しくて、見{み}えませんでした。',ko:'바빠서 못 봤어요.'},{ja:'みんな、お腹{なか}が空{す}いた顔{かお}でした。',ko:'다들 배고픈 얼굴이었어요.'}])])}
+ await say(d,'tencho',...[['うん。それが見{み}えたら、もう立派{りっぱ}な店員{てんいん}だ。','응. 그게 보였으면 벌써 훌륭한 점원이야.','happy'],['はは、それでいいんだ。そのうち、見{み}えてくるよ。','하하, 괜찮아. 곧 보이기 시작할 거야.','gentle'],['ははは！それも、正解{せいかい}だ！','하하하! 그것도 정답이네!','happy']][await tell(d,'손님들의 얼굴은 어땠나요?',[{ja:'はい、見{み}えました。',ko:'네, 보였어요.'},{ja:'忙{いそが}しくて、見{み}えませんでした。',ko:'바빠서 못 봤어요.'},{ja:'みんな、お腹{なか}が空{す}いた顔{かお}でした。',ko:'다들 배고픈 얼굴이었어요.'}])]);
+ await gone();await scene('20:30','남아 있던 손님','#1b2a5a',.2);await mid(1,'miya')}
 
 /* ── 장면 5. 잃어버린 물건 ── */
 const LETTER='<svg class="letter" viewBox="0 0 90 62" aria-hidden="true"><path d="M4 6 L84 2 L87 54 L8 60 Z" fill="#fffdf4" stroke="#17302b" stroke-width="2.6" stroke-linejoin="round"/><g fill="#e2574c" font-family="var(--jp)" font-weight="800" font-size="12.5" transform="rotate(-3 45 30)"><text x="13" y="27">パパ、</text><text x="13" y="46" fill="#2f77b8">がんばって</text></g><path d="M66 13 q4 -6 8 0 q4 5 -8 13 q-12 -8 -8 -13 q4 -6 8 0" fill="#ffb3ba"/></svg>';
-async function s5(d){scene('21:00','조용해진 가게','#1b2a5a',.24);$('#goods').innerHTML=LETTER;
+async function s5(d){await scene('21:00','조용해진 가게','#1b2a5a',.24);$('#goods').innerHTML=LETTER;
  await say(d,'rin','あれ？これ、誰{だれ}の忘{わす}れ物{もの}かな。','어? 이거, 누가 두고 간 걸까.','hmm',{cap:'계산대에 아이가 쓴 편지가 남아 있어요.'});
  const HINT=[['眼鏡{めがね}をかけた人{ひと}だったと思{おも}う。','안경 쓴 사람이었던 것 같아.'],['すごく急{いそ}いでた人{ひと}だよ。','엄청 급해 보이던 사람이야.'],['ネクタイもしてたかな。','넥타이도 매고 있었나.']];let miss=0;
  for(;;){const [ja,ko]=HINT[Math.min(miss,2)];await say(d,'rin',ja,ko,'normal',{stay:1});
@@ -133,7 +143,7 @@ async function s5(d){scene('21:00','조용해진 가게','#1b2a5a',.24);$('#good
 /* ── 장면 6. 퇴근 ── */
 const EVAL=[[.88,'初日{しょにち}とは思{おも}えないね！','첫날이라고는 안 믿기네!',50],[.72,'いい感{かん}じだよ。この調子{ちょうし}で！','좋아, 이대로 쭉!',30],[.55,'初日{しょにち}にしては上出来{じょうでき}。','첫날치고는 잘했어.',20],[.35,'明日{あした}も、焦{あせ}らずにね。','내일도 서두르지 말고 해.',10],[-1,'大丈夫{だいじょうぶ}、最初{さいしょ}はみんなそうだよ。','괜찮아, 처음엔 다 그래.',0]];
 const grade=d=>{const E=DAYS[d.n].ev,q=d.max?d.got/d.max:0,i=E.findIndex(x=>q>=x[0]);return{star:5-i,ja:E[i][1],ko:E[i][2],raise:E[i][3]}};
-async function s6(d){scene('22:00','퇴근','#101c44',.32);
+async function s6(d){await scene('22:00','퇴근','#101c44',.32);
  await say(d,'tencho','お疲{つか}れ様{さま}。今日{きょう}はもう上{あ}がっていいよ。','수고했어. 오늘은 이제 퇴근해도 돼.');
  await choose(d,'뭐라고 하고 나갈까요?',[{ja:'お先{さき}に失礼{しつれい}します。',ko:'먼저 실례하겠습니다.',r:2,e:'남은 사람보다 먼저 갈 때 하는 퇴근 인사예요.',re:['tencho','お疲{つか}れ様{さま}！','수고했어!','gentle']},{ja:'お疲{つか}れ様{さま}でした。',ko:'수고하셨습니다.',r:1,e:'이것도 자연스러운 퇴근 인사예요. 먼저 간다는 뜻까지 전하려면 「お先{さき}に失礼{しつれい}します」가 더 정확해요.',re:['tencho','うん、お疲{つか}れ様{さま}！','응, 수고했어!']},{ja:'お先{さき}にどうぞ。',ko:'먼저 하세요.',r:0,e:'점장님에게 먼저 가라고 양보하는 말이 됐어요.',re:['tencho','え、私{わたし}が先{さき}に帰{かえ}るの？','어, 내가 먼저 가라고?']}]);
  const g=grade(d);SE.ok();await say(d,'tencho',g.ja,g.ko,g.star>3?'happy':g.star>1?'bright':'gentle',{cap:`오늘의 평가 ${'★'.repeat(g.star)}${'☆'.repeat(5-g.star)}${g.raise?` · 시급 +${g.raise}엔`:''}`});

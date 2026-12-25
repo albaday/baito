@@ -1,6 +1,6 @@
 // 깜짝 이벤트: 같은 일이 이어지다 지루해질 때쯤 하루에 하나씩 끼어드는 짧은 놀이
 // 막간에 한 사람을 크게 세우고, 끝나면 원래 화면으로 돌려놓는다
-async function special(d,id,body){alive(d);const g=G,re=g.retalk,st=$('#st');cur=null;hush();$('#bub').innerHTML='';$('#goods').innerHTML='';if($('#pat'))$('#pat').hidden=true;const back=big(st);st.classList.add('duo','solo');g.retalk=()=>d.redo&&d.redo();SE.door();await body();await gone();alive(d);st.classList.remove('duo','solo');back();g.retalk=re;$('#pan').innerHTML=''}
+async function special(d,id,body){alive(d);const g=G,re=g.retalk,st=$('#st');cur=null;hush();$('#bub').innerHTML='';$('#goods').innerHTML='';if($('#pat'))$('#pat').hidden=true;const back=big(st);st.classList.add('duo','solo');g.retalk=()=>d.redo&&d.redo();SE.door();await body();await gone();alive(d);if(!g.story)await veil('','다시 일하러 가요');st.classList.remove('duo','solo');back();g.retalk=re;$('#pan').innerHTML=''}
 
 /* 듣고 고르기. tiles:{tag,img,label}  rounds:{ja,ko,need:{tag:개수},ok:[내 말,뜻],re:[대답,뜻]}  keep: 맞혀도 남겨 둔다 */
 async function pickOut(d,id,tiles,rounds,o={}){alive(d);let miss=0;const T=mode==='easy'||!o.time?0:o.time*(mode==='real'?.75:1);
@@ -24,7 +24,7 @@ const coins=d=>special(d,'suzuki',async()=>{const [pj,pk,sum]=pick(PRICE);let mi
  if(G)G.coin=0;SE.ok();d.max+=2;d.got+=miss>1?0:miss?1:2;await say(d,'suzuki','まあ、助{たす}かったわ。……お礼{れい}に、飴{あめ}をどうぞ。','어머, 덕분에 살았네. …고마우니까 사탕 하나 받아요.','happy',{cap:miss?'':'한 번에 딱 맞게 꺼냈어요!'})});
 
 /* 2일차: 트럭 싣기 */
-async function truck(d){scene('19:00','트럭 도착','#1b2a5a');SE.horn();const c=(k,n)=>Array(n).fill(0).map(()=>({tag:k,img:'box',label:CITY[k][0],ko:CITY[k][1]}));
+async function truck(d){await scene('19:00','트럭 도착','#1b2a5a');SE.horn();const c=(k,n)=>Array(n).fill(0).map(()=>({tag:k,img:'box',label:CITY[k][0],ko:CITY[k][1]}));
  await say(d,'rin','トラックが来{き}た！言{い}った箱{はこ}だけ、渡{わた}して！','트럭 왔다! 내가 말한 상자만 건네줘!','bright',{cap:'도쿄로 가는 상자는 다음 트럭이 가져가요.',next:'상자 싣기'});
  const tiles=[...c('sapporo',3),...c('fukuoka',2),...c('okinawa',1),...c('tokyo',2),...c('osaka',2)].sort(()=>Math.random()-.5);
  const m=await pickOut(d,'rin',tiles,[{ja:'札幌{さっぽろ}行{ゆ}きを、二{ふた}つ！',ko:'삿포로행 두 개!',need:{sapporo:2}},{ja:'次{つぎ}、福岡{ふくおか}と沖縄{おきなわ}を、一{ひと}つずつ！',ko:'다음, 후쿠오카랑 오키나와 하나씩!',need:{fukuoka:1,okinawa:1}},{ja:'最後{さいご}！ 東京{とうきょう}以外{いがい}、全部{ぜんぶ}！',ko:'마지막! 도쿄 빼고 전부!',need:{sapporo:1,fukuoka:1,osaka:2},m:'hmm',re:['出発{しゅっぱつ}！ 間{ま}に合{あ}った〜！','출발! 시간 맞췄다~!']}],{tip:'상자에 적힌 도시를 읽고 눌러요.',time:13,no:'<b>그 상자가 아니에요.</b> 다시 들어 봐요.'});SE.horn();return m}
@@ -36,6 +36,6 @@ const riddle=d=>special(d,'emma',async()=>{await say(d,'emma','名前{なまえ}
  await pickOut(d,'emma',tiles,q.slice(0,3).map(([k,ja,ko],i)=>({ja,ko,m:'bright',need:{[k]:1},ok:[`それは、${GOOD[k][0]}です！`,`그건 ${YE(GOOD[k][1])}!`],re:i<2?['それ！ それです！','그거! 그거예요!']:['名前{なまえ}、おぼえました！ ありがとう！','이름 외웠어요! 고마워요!']})),{keep:1,tip:'설명을 듣고 물건을 골라요. 이름은 내가 알려 줘요.',time:14})});
 
 /* 4일차: 유통기한 골라내기 */
-async function expiry(d){scene('01:10','유통기한 확인','#0b1540');const it=(k,n)=>({tag:k+n,img:k,label:`${n}日`});
+async function expiry(d){await scene('01:10','유통기한 확인','#0b1540');const it=(k,n)=>({tag:k+n,img:k,label:`${n}日`});
  await say(d,'nakai','夜{よる}の仕事{しごと}、もう一{ひと}つ。日付{ひづけ}のチェック。','밤 일이 하나 더 있어. 날짜 확인.','normal',{cap:'날짜 읽는 법이 특별한 날을 조심해요. 四日, 八日, 十日, 二十日…',next:'시작하기'});
  await pickOut(d,'nakai',[it('bread',9),it('bread',10),it('bread',15),it('bread',18),it('milk',8),it('milk',4),it('milk',20),it('bento',10),it('bento',24)].sort(()=>Math.random()-.5),[{ja:'十日{とおか}までのパンとお弁当{べんとう}、下{さ}げて。','ko':'10일까지인 빵이랑 도시락, 빼 줘.',need:{bread9:1,bread10:1,bento10:1}},{ja:'あ、四日{よっか}と八日{ようか}の牛乳{ぎゅうにゅう}が、まだある！すぐ下{さ}げて！','ko':'앗, 4일이랑 8일 우유가 아직 있어! 얼른 빼 줘!',need:{milk4:1,milk8:1},m:'hmm'},{ja:'最後{さいご}に、二十日{はつか}の牛乳{ぎゅうにゅう}を、奥{おく}に入{い}れて。',ko:'마지막으로 20일 우유를 안쪽에 넣어 줘.',need:{milk20:1},re:['完璧{かんぺき}。……ぼくより、目{め}が覚{さ}めてるね。','완벽해. …나보다 잠이 깼네.']}],{date:1,tip:'날짜를 듣고 해당하는 물건을 전부 눌러요.',time:15})}
