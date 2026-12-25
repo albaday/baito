@@ -107,8 +107,8 @@ async function c5(d){await scene('20:30','조용해진 가게','#1b2a5a',.2);$('
  await say(d,'tencho',...[['……うん。会{あ}えたら、「おかえり」って言{い}うよ。','…응. 만나면 "어서 와"라고 할 거야.','gentle'],['……いいね。じゃあ日曜日{にちようび}に、みんなで撮{と}ろうか。','…좋네. 그럼 일요일에 다 같이 찍을까.','gentle'],['はは、そこ？苦労{くろう}したんだよ、いろいろと。','하하, 거기야? 고생했거든, 이것저것.','happy']][ph]);$('#goods').innerHTML='';
  await scene('21:00','마지막 손님','#1b2a5a',.24);await say(d,'rin','あ、木村{きむら}さんだ。……今日{きょう}、ちょっと違{ちが}う？','아, 기무라 씨다. …오늘 좀 다른데?','normal',{next:'계산대에 서기'});
  await veil('21:00','마지막 손님','기무라 씨의 부탁 듣기',1);
- const g=await new Promise(r=>{d.onRush=r;start(null,[{id:'kimura',goods:['bento','cancoffee'],lines:[L('……温{あたた}めて。','…데워 줘.','heat'),L(`……箸{はし}、${N.chop[2]}。`,'…젓가락, 두 벌.','chop')],want:W({heat:'bento',chop:2}),pat:1,no:0}])});d.onRush=null;alive(d);d.max+=2;d.got+=g.perf?2:1;
- await scene('21:05','마지막 손님','#1b2a5a',.24);await say(d,'rin','木村{きむら}さん、今日{きょう}はお箸{はし}、二膳{にぜん}なんですね。','기무라 씨, 오늘은 젓가락이 두 벌이네요.');
+ const g=await new Promise(r=>{d.onRush=r;start(null,[{id:'kimura',goods:['bento','cancoffee'],lines:[L('……温{あたた}めて。','…데워 줘.','heat'),L(`……箸{はし}、${N.chop[2]}。`,'…젓가락, 두 개.','chop')],want:W({heat:'bento',chop:2}),pat:1,no:0}])});d.onRush=null;alive(d);d.max+=2;d.got+=g.perf?2:1;
+ await scene('21:05','마지막 손님','#1b2a5a',.24);await say(d,'rin','木村{きむら}さん、今日{きょう}はお箸{はし}、二膳{にぜん}なんですね。','기무라 씨, 오늘은 젓가락이 두 개네요.');
  const A=[['「俺{おれ}も会{あ}いたい」って。……来{き}たんだ。孫{まご}が。','"나도 보고 싶어"래. …왔어. 손주가.'],['「もう二十歳{はたち}だよ」って、笑{わら}われた。……今{いま}、外{そと}にいる。','"나 벌써 스무 살이야"라며 웃더군. …지금 밖에 있어.'],['「ずっと待{ま}ってたよ」って。……来{き}たんだ。孫{まご}が。','"계속 기다렸어"래. …왔어. 손주가.']][store.get('baito2-card',2)??2];
  await say(d,'kimura',...A,'happy',{cap:'지난주에 함께 쓴 생일 카드의 답장이 왔나 봐요.'});
  await say(d,'kimura','……あんたの、おかげだ。','…자네 덕분이야.','happy');
