@@ -124,6 +124,12 @@ async function s4(d){if(!d.rs){await scene('18:55','곧 저녁 러시','#ff8a3c'
 
 /* ── 장면 5. 잃어버린 물건 ── */
 const LETTER='<svg class="letter" viewBox="0 0 90 62" aria-hidden="true"><path d="M4 6 L84 2 L87 54 L8 60 Z" fill="#fffdf4" stroke="#17302b" stroke-width="2.6" stroke-linejoin="round"/><g fill="#e2574c" font-family="var(--jp)" font-weight="800" font-size="12.5" transform="rotate(-3 45 30)"><text x="13" y="27">パパ、</text><text x="13" y="46" fill="#2f77b8">がんばって</text></g><path d="M66 13 q4 -6 8 0 q4 5 -8 13 q-12 -8 -8 -13 q4 -6 8 0" fill="#ffb3ba"/></svg>';
+// 편지 뒷면. 아들이 만들어 준 답장 칸. ans 가 있으면 그 말이 천천히 써진다
+const REPLY=['ありがとう','パパも、がんばるよ','にちようび、あそぼう'];
+const LETTERB=ans=>`<svg class="letter wide" viewBox="0 0 120 66" aria-hidden="true"><path d="M4 4 L115 6 L113 62 L6 60 Z" fill="#fffdf4" stroke="#17302b" stroke-width="2.600" stroke-linejoin="round"/><text x="12" y="20" font-family="var(--jp)" font-weight="800" font-size="10.500" fill="#e2574c" transform="rotate(-2 30 20)">おへんじ</text><path d="M12 28 H106 V53 H12 Z" fill="none" stroke="#8fb7d6" stroke-width="1.800" stroke-dasharray="4 3"/>${ans?`<g><clipPath id="wr"><rect x="12" y="28" width="94" height="26"><animate attributeName="width" from="0" to="94" dur="2.4s" fill="freeze"/></rect></clipPath><text x="59" y="44.500" text-anchor="middle" clip-path="url(#wr)" font-family="var(--jp)" font-weight="700" font-size="9.500" fill="#1d3f7a">${ans}</text></g>`:''}</svg>`;
+// 2일차: 아직 열지 않은 새 편지. 3일차: 열어 본 편지
+const LETTERC='<svg class="letter" viewBox="0 0 90 62" aria-hidden="true"><path d="M8 8 L82 5 L84 55 L10 57 Z" fill="#fffdf4" stroke="#17302b" stroke-width="2.600" stroke-linejoin="round"/><path d="M8 8 L46 34 L82 5" fill="none" stroke="#17302b" stroke-width="2.200" stroke-linejoin="round"/><circle cx="46" cy="32" r="6" fill="#ffb3ba" stroke="#17302b" stroke-width="2"/><text x="46" y="50" text-anchor="middle" font-family="var(--jp)" font-weight="800" font-size="10" fill="#2f77b8">パパへ</text></svg>';
+const LETTERD='<svg class="letter wide" viewBox="0 0 132 72" aria-hidden="true"><path d="M4 6 L126 3 L129 66 L7 69 Z" fill="#fffdf4" stroke="#17302b" stroke-width="2.600" stroke-linejoin="round"/><g font-family="var(--jp)" font-weight="800" font-size="11"><text x="13" y="24" fill="#2f8a4e">すいようび、</text><text x="13" y="40" fill="#e2574c">はっぴょうかい。</text><text x="13" y="57" fill="#2f77b8">パパ、きてね。</text></g><path d="M112 40v16" stroke="#8a5226" stroke-width="4" stroke-linecap="round"/><circle cx="112" cy="33" r="10" fill="#7cc576"/></svg>';
 async function s5(d){await scene('21:00','조용해진 가게','#1b2a5a',.24);$('#goods').innerHTML=LETTER;
  await say(d,'rin','あれ？これ、誰{だれ}の忘{わす}れ物{もの}かな。','어? 이거, 누가 두고 간 걸까.','hmm',{cap:'계산대에 아이가 쓴 편지가 남아 있어요.'});
  const HINT=[['眼鏡{めがね}をかけた人{ひと}だったと思{おも}う。','안경 쓴 사람이었던 것 같아.'],['すごく急{いそ}いでた人{ひと}だよ。','엄청 급해 보이던 사람이야.'],['ネクタイもしてたかな。','넥타이도 매고 있었나.']];let miss=0;
@@ -136,9 +142,19 @@ async function s5(d){await scene('21:00','조용해진 가게','#1b2a5a',.24);$(
  await say(d,'tanaka','す、すみません！子{こ}どもが書{か}いた手紙{てがみ}、届{とど}いてませんか？','죄, 죄송해요! 아이가 쓴 편지, 들어온 거 없나요?','worry',{cap:'다나카 씨가 숨을 헐떡이며 뛰어 들어왔어요.',next:'대답하기'});
  await choose(d,'편지를 건네며 뭐라고 할까요?',[{ja:'こちらのお手紙{てがみ}でしょうか？',ko:'이 편지가 맞나요?',r:2,e:'맞는지 확인하며 건네는 정중한 말이에요.',re:['tanaka','それです！ああ、よかった……！','그거예요! 아, 다행이다…!','happy']},{ja:'はい、どうぞ。',ko:'네, 여기요.',r:1,e:'건네는 말로는 자연스러워요. 잃어버린 물건은 맞는지 한번 확인하고 건네면 더 좋아요.',re:['tanaka','あ、これです！ありがとうございます！','아, 이거예요! 감사합니다!','happy']},{ja:'温{あたた}めますか？',ko:'데워 드릴까요?',r:0,e:'입에 붙어 버린 말이 나왔네요. 러시가 힘들긴 했나 봐요.',re:['tanaka','て、手紙{てがみ}は温{あたた}めないでください……！','펴, 편지는 데우지 마세요…!','worry']}]);
  $('#goods').innerHTML='';
+ await say(d,'tanaka','さっきは急{いそ}がせて、すみません。……今日{きょう}が初日{しょにち}？そうは見{み}えませんでしたよ。','아까는 재촉해서 미안해요. …오늘이 첫날이라고요? 그렇게 안 보였어요.','gentle');
  await say(d,'tanaka','息子{むすこ}が書{か}いてくれたんです。毎日{まいにち}、お弁当{べんとう}を食{た}べながら読{よ}んでて。','아들이 써 준 거예요. 매일 도시락을 먹으면서 읽거든요.','gentle');
- await say(d,'tanaka','さっきは急{いそ}がせて、すみません。……今日{きょう}が初日{しょにち}？そうは見{み}えませんでしたよ。','아까는 재촉해서 미안해요. …오늘이 첫날이라고요? 그렇게 안 보였어요.','gentle');SE.door();await gone();
- await say(d,'rin','「がんばって」か。……あの字{じ}、反則{はんそく}だよね。','"힘내"라니. …그 글씨는 반칙이지.','gentle',{cap:'린 선배는 다나카 씨가 나간 문을 잠깐 바라봤어요.'})}
+ $('#goods').innerHTML=LETTERB();
+ await say(d,'tanaka','裏{うら}に、返事{へんじ}を書{か}くところがあるんです。','뒤에 답장 쓰는 칸이 있어요.','gentle',{cap:'편지 뒷면에 삐뚤빼뚤한 글씨로 <b class="jp">おへんじ</b>(답장)라고 적혀 있었어요. 그 아래는 비어 있었어요.'});
+ await say(d,'tanaka','もう二週間{にしゅうかん}、書{か}けてなくて。','벌써 2주째, 못 쓰고 있어요.','hmm');
+ await say(d,'tanaka','書{か}こうとすると、「ごめんね」しか出{で}てこなくて。','쓰려고 하면 "미안해"밖에 안 나와서요.','hmm');$('#goods').innerHTML='';
+ await say(d,'tanaka','帰{かえ}ると、いつも寝{ね}てるんです。あと五分{ごふん}早{はや}ければって、毎日{まいにち}思{おも}います。','집에 가면 늘 자고 있어요. 5분만 빨랐으면, 하고 매일 생각해요.','gentle',{cap:'그래서 다나카 씨는 늘 뛰어 들어왔던 거예요.',next:'한마디 건네기'});
+ const rp=await tell(d,'"미안해" 대신, 뭐라고 쓰면 좋을까요?',[{ja:'「ありがとう」は、どうですか？',ko:'"고마워"는 어때요?'},{ja:'「パパもがんばるよ」は、どうですか？',ko:'"아빠도 힘낼게"는 어때요?'},{ja:'「日曜日{にちようび}、あそぼう」は、どうですか？',ko:'"일요일에 놀자"는 어때요?'}]);store.set('baito2-tanaka',rp);
+ await say(d,'tanaka',...[['……そうか。まだ、言{い}ってなかったな。','…그러네. 아직 말한 적이 없네.','gentle'],['はは、いいですね。約束{やくそく}みたいで。','하하, 좋네요. 약속 같아서.','bright'],['……日曜日{にちようび}。うん、日曜日{にちようび}なら。','…일요일. 응, 일요일이라면.','bright']][rp]);
+ $('#goods').innerHTML=LETTERB(REPLY[rp]);
+ await say(d,'tanaka','今日{きょう}は、五分{ごふん}早{はや}く帰{かえ}れそうです。','오늘은 5분 일찍 갈 수 있을 것 같아요.','happy',{cap:'계산대 볼펜으로, 다나카 씨는 아주 천천히 답장을 썼어요.'});$('#goods').innerHTML='';SE.door();await gone();
+ await say(d,'rin','「がんばって」か。……あの字{じ}、反則{はんそく}だよね。','"힘내"라니. …그 글씨는 반칙이지.','gentle',{cap:'다나카 씨는 또 뛰어 나갔어요. 그런데 이번에는, 웃고 있었어요.'});
+ await say(d,'rin','……間{ま}に合{あ}うといいね。','…늦지 않았으면 좋겠다.','gentle')}
 
 /* ── 장면 6. 퇴근 ── */
 const EVAL=[[.88,'初日{しょにち}とは思{おも}えないね！','첫날이라고는 안 믿기네!',50],[.72,'いい感{かん}じだよ。この調子{ちょうし}で！','좋아, 이대로 쭉!',30],[.55,'初日{しょにち}にしては上出来{じょうでき}。','첫날치고는 잘했어.',20],[.35,'明日{あした}も、焦{あせ}らずにね。','내일도 서두르지 말고 해.',10],[-1,'大丈夫{だいじょうぶ}、最初{さいしょ}はみんなそうだよ。','괜찮아, 처음엔 다 그래.',0]];

@@ -108,6 +108,10 @@ async function b3(d){await veil('18:00','택배 접수','못 들은 곳만 되�
 }
 async function b35(d){await truck(d);alive(d);
  await scene('19:05','트럭 출발','#ff8a3c',.12);const g=d.rush,q=g.n?g.perf/g.n:0;await say(d,'rin',d.x.lost?'一{ひと}つ、違{ちが}う町{まち}に行{い}っちゃったかも……。':q>=.7?'全部{ぜんぶ}ぴったり！プロみたい！':'間{ま}に合{あ}った〜！おつかれ！',d.x.lost?'하나는 다른 도시로 가 버렸을지도….':q>=.7?'전부 딱 맞아! 프로 같아!':'시간 맞췄다~! 수고했어!',d.x.lost?'hmm':q>=.7?'happy':'bright',{cap:`손님 <b>${g.n}명</b> · <b>${g.perf}명</b> 한 번에 완벽 · 되묻기 <b>${d.x.asks||0}번</b> · ${g.pts.toLocaleString()}점`});
+ SE.door();$('#goods').innerHTML=LETTERC;
+ await say(d,'tanaka','返事{へんじ}、読{よ}んでくれたみたいです。朝{あさ}、かばんにこれが入{はい}ってて。','답장, 읽어 줬나 봐요. 아침에 가방에 이게 들어 있더라고요.','bright',{cap:'다나카 씨가 접힌 편지를 조심스럽게 꺼냈어요.'});
+ await say(d,'tanaka','まだ開{あ}けてません。……帰{かえ}って、いっしょに開{あ}けようと思{おも}って。','아직 안 열어 봤어요. …집에 가서 같이 열어 보려고요.','gentle');
+ await say(d,'tanaka','今日{きょう}は、間{ま}に合{あ}いそうなので。','오늘은 안 늦을 것 같거든요.','happy');$('#goods').innerHTML='';SE.door();await gone();
  await scene('19:20','잠깐 쉬는 시간','#1b2a5a',.12);
  await say(d,'rin','休憩{きゅうけい}、休憩{きゅうけい}！はい、メロンパン。半分{はんぶん}こね。','휴식, 휴식! 자, 메론빵. 반씩 나눠 먹자.','bright',{cap:'트럭이 떠나자 가게가 거짓말처럼 조용해졌어요.'});
  await say(d,'rin','私{わたし}ね、最初{さいしょ}の日{ひ}、レジで泣{な}いたの。','나 말이야, 첫날에 계산대에서 울었어.','gentle');

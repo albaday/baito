@@ -553,3 +553,6 @@ a.cta{display:grid;place-items:center;text-decoration:none}
 /* 아래로 당겨도 새로고침되지 않게, 틀렸을 때 '다음' 버튼은 늘 화면 안에 */
 html,body{overscroll-behavior-y:none}
 .miss+.cta{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -10px 22px 8px #0a2926}
+
+/* 글자를 읽어야 하는 편지는 크게 */
+.story .letter.wide{width:min(43%,230px)}
