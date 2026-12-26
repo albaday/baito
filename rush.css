@@ -550,3 +550,6 @@ a.cta{display:grid;place-items:center;text-decoration:none}
 
 /* 다음 이야기 알림: 린이 보낸 메시지와 신청 단추 */
 .news{margin:16px 0 4px}.news .msg>div{min-width:0}.news .msg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}.news .msg svg,.news .msg img{width:52px;height:52px;border-radius:50%;background:#23404b;object-fit:cover}.news .msg span{display:block;font-size:12.5px;color:#c5ddd7;margin:0 0 4px 2px}.news .msg div p{position:relative;display:inline-block;margin:0;padding:9px 12px 10px;border-radius:4px 16px 16px 16px;background:#fdfefb;color:#17302b;font-size:clamp(13px,4vw,16px);line-height:1.75;max-width:100%;word-break:normal;overflow-wrap:anywhere;white-space:normal}.news .msg small{display:block;margin:5px 0 0 2px;font-size:13.5px}.news .cta{margin-top:14px}.news .nwp{margin:8px 0 0;text-align:center;font-size:13px}
+/* 아래로 당겨도 새로고침되지 않게, 틀렸을 때 '다음' 버튼은 늘 화면 안에 */
+html,body{overscroll-behavior-y:none}
+.miss+.cta{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -10px 22px 8px #0a2926}

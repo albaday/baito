@@ -80,7 +80,7 @@ async function brief(){await ready(1,3);const n=store.get('rush-plays',0);noVoic
  speak(ja,{pitch:.8,rate:1,who:'tencho'});$('#go').onclick=()=>{hush();start(rule)};$('#bk').onclick=()=>home();scrollTo(0,0)}
 
 /* ── 손님 순서 ── */
-function dayOne(){store.set('rush-yamada',null);const x={},h=G0=WHO.yamada.habit(x),any=(f,ok)=>{for(;;){const o=f();if(ok(o))return o}};
+function dayOne(){const kept=DAY&&DAY.rs?store.get('rush-yamada',null):null;if(!kept)store.set('rush-yamada',null);const x={},h=G0=kept?kept.h:WHO.yamada.habit(x),any=(f,ok)=>{for(;;){const o=f();if(ok(o))return o}};
  const L1=[['tanaka',()=>WHO.tanaka.order(0,x)],['miyamoto',()=>any(()=>WHO.miyamoto.order(1,x),o=>o.want.straw)],['yamada',()=>WHO.yamada.order(1,x,h,0)],['emma',()=>WHO.emma.order(1,x)],['sato',()=>ALT.sato()],['suzuki',()=>ALT.suzuki()],['yamada',()=>WHO.yamada.order(1,x,h,1)],['miyamoto',()=>ALT.miyamoto()],['tanaka',()=>WHO.tanaka.order(3,x)]];let i=0;
  const f=()=>{if(i>=L1.length)return null;const [id,mk]=L1[i],o=mk();o.id=id;o.goods=[...o.goods];o.pat=1;o.no=i++;return o};f.len=L1.length;return f}
 function maker(rule,first){if(DAY&&DAY.n===1)store.set('rush-yamada',null);const x={[rule&&rule.id]:1},yam0=store.get('rush-yamada',null),h=yam0?{...yam0.h,known:1}:WHO.yamada.habit(x);if(!yam0)G0=h;let i=0,visit=0,bag=[],prev=[];const yam=first?(yam0?[3]:[3,7]):yam0?[1+R(4)]:[1,4+R(2)],intro=first?['tanaka','kimura','miyamoto','','suzuki','emma']:[],D1=DAY&&DAY.n===1;if(D1&&first)intro.splice(1,2,'miyamoto','sato');
@@ -103,13 +103,17 @@ function retalk(){if(G&&G.retalk)return G.retalk();if(G&&G.c&&G.c.talking&&!G.c.
 function quit(){evBye();hush();if(G)clearInterval(G.iv);G=null;DAY=null;home()}
 
 /* ── 근무 ── */
+// 1일차 러시는 손님 한 명이 끝날 때마다 적어 둔다. 새로고침되거나 나갔다 와도 그다음 손님부터 이어진다
+function keep(g){if(!g.seq||g.solo||!DAY)return;const sv=store.get('baito2-save',null);if(!sv||sv.n!==DAY.n||sv.i!==DAY.i)return;sv.rs=DAY.rs={n:g.n,pts:g.pts,combo:g.combo,maxc:g.maxc,perf:g.perf,near:g.near||0,left:g.left||0,missed:g.missed,shot:g.shot,story:g.story||null,mids:(DAY.mids||[]).length};store.set('baito2-save',sv)}
 function start(rule,solo){BGM.play(solo?'story':'rush');LEN=DAY?115:150; // 하루 안에서는 짧게: 같은 손님이 세 번 넘게 오지 않도록
- const first=!solo&&(!store.get('rush-plays',0)||!!DAY&&DAY.n===1),next=DAY&&DAY.n===1&&!solo?dayOne():maker(rule,first);
- G={seq:next.len||0,t:0,pts:0,combo:0,maxc:0,n:0,perf:0,missed:[],shot:null,rule,first,next,solo:!!solo,line:solo||[next(),next(),next()],c:null,busy:true,over:false,heat:null};
- app.innerHTML=hudHTML(solo?'21:00':'19:00',solo?80:40,solo?'마지막 손님':'저녁 러시','<div class="pts" id="pt">0</div><small>점수</small>')+stageHTML('eve')+'<div class="pan" id="pan"></div>';bindPause();
+ const first=!solo&&(!store.get('rush-plays',0)||!!DAY&&DAY.n===1),next=DAY&&DAY.n===1&&!solo?dayOne():maker(rule,first),rs=next.len&&DAY.rs||null;
+ if(rs){for(let i=0;i<rs.n;i++)next();if(DAY.mids)DAY.mids=DAY.mids.slice(DAY.mids.length-rs.mids)}
+ G={seq:next.len||0,t:0,pts:0,combo:0,maxc:0,n:0,perf:0,missed:[],shot:null,rule,first,next,solo:!!solo,line:solo||[next(),next(),next()].filter(Boolean),c:null,busy:true,over:false,heat:null};
+ if(rs){const {mids,...o}=rs;Object.assign(G,o);G.t=LEN*Math.min(.98,rs.n/G.seq)}
+ app.innerHTML=hudHTML(solo?'21:00':'19:00',solo?80:40,solo?'마지막 손님':'저녁 러시','<div class="pts" id="pt">'+G.pts.toLocaleString()+'</div><small>점수</small>')+stageHTML('eve')+'<div class="pan" id="pan"></div>';bindPause();
  panel();clearInterval(G.iv);let last=performance.now();const g=G;
  g.iv=setInterval(()=>{if(G!==g)return clearInterval(g.iv);const n=performance.now(),dt=Math.min(.25,(n-last)/1000);last=n;tick(dt)},100);
- enter();scrollTo(0,0)}
+ scrollTo(0,0);if(!rs)return enter();interlude(g,()=>{panel();drawLine()}).then(ok=>{if(ok&&G===g)g.line.length?enter():end()})}
 
 // 첫 러시: 손님 순서대로 도구가 열린다
 const OPEN=[['chop'],['heat'],['straw','bag'],['oshi'],['spoon']],NEWTIP=['','이제 데우기도 할 수 있어요. 부탁받으면 눌러요.','빨대와 봉투가 생겼어요. 부탁받을 때만 챙겨요.','물수건이 생겼어요. 부탁받을 때만 챙겨요.','숟가락까지 다 모였어요. 부탁받을 때만 챙겨요.'];
@@ -219,18 +223,19 @@ function give(){const c=G.c;if(G.busy||!c||c.done)return;
  if(speaking(c)){tip('손님이 아직 말하고 있어요.');return}
  c.done=true;hush();if(G.aim){G.aim=false;aim()}G.n++;const e=check(c),g=G;g.busy=true;evt('손님',WHO[c.id].n,e.length?'틀림':'맞음',...(e.length?[{chop:'젓가락',spoon:'숟가락',straw:'빨대',oshi:'물수건',bag:'봉투',heat:'데우기',oden:'오뎅',sep:'따로담기',drop:'빼기'}[e[0].k]||e[0].k]:[]));mine('お待{ま}たせいたしました！').then(()=>{if(G===g)e.length?wrong(c,e):right(c)})}
 
-async function right(c){const g=G;if(c.id==='yamada'&&!g.solo){const y=store.get('rush-yamada',null)||{h:G0,n:-1};y.n++;store.set('rush-yamada',y);if(y.n>0&&STORY[y.n-1]){c.bye=L(...STORY[y.n-1]);g.story=c.bye}}G.perf++;G.combo++;G.maxc=Math.max(G.maxc,G.combo);const add=100+Math.round((PAT[mode]?Math.max(0,c.pat):.3)*50)+Math.min(G.combo-1,5)*20;G.pts+=add;$('#pt').textContent=G.pts.toLocaleString();$('#cb').textContent=G.combo>1?`${G.combo}명 연속 완벽!`:'저녁 러시';
+async function right(c){const g=G;if(c.id==='yamada'&&!g.solo){const y=store.get('rush-yamada',null)||{h:G0,n:-1};y.n++;store.set('rush-yamada',y);if(y.n>0&&STORY[y.n-1]){c.bye=L(...STORY[y.n-1]);g.story=c.bye}}G.perf++;G.combo++;G.maxc=Math.max(G.maxc,G.combo);const add=100+Math.round((PAT[mode]?Math.max(0,c.pat):.3)*50)+Math.min(G.combo-1,5)*20;G.pts+=add;$('#pt').textContent=G.pts.toLocaleString();$('#cb').textContent=G.combo>1?`${G.combo}명 연속 완벽!`:'저녁 러시';keep(g);
  SE.ok();Actor.set(joy(c.id,G.combo));pop(G.combo>1?`${G.combo}연속! +${add}`:`완벽! +${add}`,'y');const [ja,ko]=c.bye?[c.bye.ja,c.bye.ko]:WHO[c.id].thx;c.said=[];bubble(L(ja,ko),mode==='easy'||!!c.bye);ear(true);
  const s=speak(ja,{pitch:WHO[c.id].pitch,rate:WHO[c.id].rate,lip:1});await Promise.race([s,wait(c.bye?6000:1500)]);if(c.bye)await wait(900);if(G===g)out()}
 async function wrong(c,e){if(c.id==='yamada'&&!store.get('rush-yamada',null))store.set('rush-yamada',{h:G0,n:0});G.combo=0;$('#cb').textContent='저녁 러시';if(e.length===1){G.near=(G.near||0)+1;G.pts+=30;$('#pt').textContent=G.pts.toLocaleString()}
  SE.bad();Actor.set(e.some(x=>x.hot==='ice')?'worry':'hmm');e.sort((a,b)=>(b.hot==='ice')-(a.hot==='ice')||!!b.hot-!!a.hot);const s=e[0].say;c.said=[];bubble(L(s[0],s[1]),true);speak(s[0],{pitch:WHO[c.id].pitch,rate:WHO[c.id].rate,lip:1});
  if(!G.shot||e[0].hot)G.shot={id:c.id,say:s,good:e[0].hot||c.goods[0],melt:e[0].hot==='ice'};
  const src=c.usual&&c.reveal?c.reveal:c.lines,rows=e.map(x=>{let l=x.rule?L(G.rule.ja,G.rule.ko):x.k==='oden'?src.filter(l=>l.k==='oden')[x.odd?1:0]:[...src].reverse().find(l=>l.k===x.k);if(l&&!G.missed.some(m=>m.ja===l.ja))G.missed.push(l);return`<li>${l?`<b>${furi(l.ja)}</b>${l.ko}<br>`:(x.k==='heat'?'데워 달라는 말은 없었어요.<br>':'부탁하지 않은 물건이에요.<br>')}<strong>정답: ${x.need}</strong> · ${x.got}</li>`});
+ keep(G);
  if(c.bye)rows.push(`<li><b>${furi(c.bye.ja)}</b>${c.bye.ko}</li>`);
  $('#pan').innerHTML=`<div class="miss"><h3>${e.length===1?'아깝다! 하나만 달랐어요 (+30)':'앗, 다르게 들었어요'}</h3><ul>${rows.join('')}</ul></div><button class="cta" id="nx">${G.solo?'다음':G.last||G.t>=LEN?'근무 마치기':'다음 손님'}</button>`;
  $('#nx').onclick=()=>{hush();panel();out()}}
 async function leave(){const c=G.c;c.done=true;hush();G.n++;G.combo=0;$('#cb').textContent='저녁 러시';SE.bad();if(G.aim){G.aim=false;aim()}Actor.set(upset(c.id));c.said=[];const g=G;bubble(leaveL(c.id),true);speak(leaveL(c.id).ja,{pitch:WHO[c.id].pitch,rate:WHO[c.id].rate,lip:1});
- const src=c.usual&&c.reveal?c.reveal:c.lines;src.filter(l=>l.k&&l.k!=='*').forEach(l=>{if(!G.missed.some(m=>m.ja===l.ja))G.missed.push(l)});G.left=(G.left||0)+1;await wait(1900);if(G===g)out()}
+ const src=c.usual&&c.reveal?c.reveal:c.lines;src.filter(l=>l.k&&l.k!=='*').forEach(l=>{if(!G.missed.some(m=>m.ja===l.ja))G.missed.push(l)});G.left=(G.left||0)+1;keep(g);await wait(1900);if(G===g)out()}
 async function out(){const g=G;G.busy=true;G.heat=null;$('#cust').classList.add('gone');$('#goods').innerHTML='';$('#bub').innerHTML='';const r=$('.tool .run');if(r)r.style.transform='scaleX(0)';await wait(260);if(G!==g||!await interlude(g,()=>{panel();drawLine()}))return;
  if(G.t>=LEN||!G.line.length)return end();enter()}
 

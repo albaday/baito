@@ -37,8 +37,8 @@ const evAt=()=>[DAY.i+1,DAYS[DAY.n].sc[DAY.i][0]];
 // 어디에서 그만뒀는지: 창을 닫거나 나가기를 누른 순간의 장면
 const evBye=()=>{if(DAY&&!DAY.left){DAY.left=1;evt('그만둠',...evAt())}};
 addEventListener('pagehide',evBye);addEventListener('pageshow',()=>{if(DAY)DAY.left=0});
-async function runDay(n,from){if(n>LAST)return home();const sv=from?store.get('baito2-save',null):null;await ready(n,sv?sv.i:0);const D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{},sec:sv&&sv.sec||0};if(sv)mode=sv.mode;noVoice=mute();stat('day'+n+(sv?'_continue':'_start'),{mode});evt(sv?'이어하기':'시작',MODES[mode][0]);
- try{for(;d.i<D.sc.length;d.i++){evt('도착',...evAt());store.set('baito2-save',{n,i:d.i,got:d.got,max:d.max,rush:d.rush,miss:d.miss,x:d.x,sec:d.sec,mode});const t0=performance.now();await ready(n,d.i);alive(d);await D.sc[d.i][1](d);alive(d);d.sec+=Math.min(900,(performance.now()-t0)/1000)}
+async function runDay(n,from){if(n>LAST)return home();const sv=from?store.get('baito2-save',null):null;await ready(n,sv?sv.i:0);const D=DAYS[n],d=DAY={n,i:sv?sv.i:0,got:sv?sv.got:0,max:sv?sv.max:0,rush:sv?sv.rush:null,miss:sv&&sv.miss||[],x:sv&&sv.x||{},sec:sv&&sv.sec||0,rs:sv&&sv.rs||null};if(sv)mode=sv.mode;noVoice=mute();stat('day'+n+(sv?'_continue':'_start'),{mode});evt(sv?'이어하기':'시작',MODES[mode][0]);
+ try{for(;d.i<D.sc.length;d.i++){evt('도착',...evAt());store.set('baito2-save',{n,i:d.i,got:d.got,max:d.max,rush:d.rush,miss:d.miss,x:d.x,sec:d.sec,rs:d.rs,mode});const t0=performance.now();await ready(n,d.i);alive(d);await D.sc[d.i][1](d);alive(d);d.rs=null;d.sec+=Math.min(900,(performance.now()-t0)/1000)}
   await veil();store.set('baito2-save',null);payday(d)}catch(e){if(e!==EXIT)throw e}}
 const day1=from=>runDay(1,from);
 // 체험판은 3일차까지. 시험판(build.py)은 만들어 둔 5일차까지 연다

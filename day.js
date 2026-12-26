@@ -108,11 +108,11 @@ async function s3(d){await scene('18:30','한가한 시간');SE.door();
  await say(d,'rin','あの子{こ}、よく気{き}が変{か}わるんだよね。「やっぱり」に気{き}をつけて！','저 애, 마음이 자주 바뀌어. 「やっぱり」(아, 그냥…)가 나오면 조심해!','bright')}
 
 /* ── 장면 4. 저녁 러시 ── */
-async function s4(d){await scene('18:55','곧 저녁 러시','#ff8a3c',.1);
+async function s4(d){if(!d.rs){await scene('18:55','곧 저녁 러시','#ff8a3c',.1); // 러시 도중에 돌아왔으면 앞 이야기는 건너뛴다
  await say(d,'tencho','昔{むかし}からね、この時間{じかん}が一番{いちばん}好{す}きなんだ。','옛날부터 난 이 시간이 제일 좋더라.','gentle',{cap:'점장님은 유리문 너머, 역에서 나오는 사람들을 보고 있었어요.'});
  await say(d,'tencho','みんな、「ただいま」って顔{かお}で入{はい}ってくるから。','다들 "다녀왔습니다" 하는 얼굴로 들어오거든.','gentle');
  await say(d,'tencho','そろそろ混{こ}む時間{じかん}だ。レジ、頼{たの}んだよ！','슬슬 붐빌 시간이야. 계산대 부탁해!');
- await say(d,'rin','聞{き}いて、動{うご}く。それだけ！','듣고, 움직인다. 그게 다야!','bright',{next:'러시 시작'});
+ await say(d,'rin','聞{き}いて、動{うご}く。それだけ！','듣고, 움직인다. 그게 다야!','bright',{next:'러시 시작'})}
  await veil('19:00','저녁 러시','듣고, 챙기고, 건네기',1);noVoice=mute();SE.door();const g=await new Promise(r=>{d.onRush=r;d.mids=mids(1);start(null)});d.onRush=null;alive(d);const q=g.n?(g.perf+(g.near||0)*.5)/g.n:0; // 하나만 틀린 손님은 절반
  d.rush={n:g.n,perf:g.perf,pts:g.pts,maxc:g.maxc};d.max+=10;d.got+=Math.round(q*10);
  await scene('20:05','러시 끝','#1b2a5a',.16);
