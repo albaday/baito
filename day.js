@@ -48,7 +48,7 @@ async function say(d,id,ja,ko,mood='normal',o={}){alive(d);await show(id,mood);a
 async function choose(d,q,os,free){alive(d);const a=[...os].sort(()=>Math.random()-.5);$('#pan').innerHTML=`<p class="ask">${q}</p><div class="opts">${a.map((o,i)=>`<button class="op" data-i="${i}"><span class="jp">${jp(o.ja)}</span>${mode==='easy'?`<small>${o.ko}</small>`:''}</button>`).join('')}</div><div class="mini"><button id="re">상대 말 다시 듣기</button>${mode==='easy'?'':'<button id="mean">뜻 보기</button>'}</div>`;
  $('#re').onclick=()=>d.redo&&d.redo();if($('#mean'))$('#mean').onclick=e=>{e.target.remove();const b=$('#bub small');if(b)b.hidden=false;$('#pan').querySelectorAll('.op').forEach(x=>x.insertAdjacentHTML('beforeend',`<small>${a[x.dataset.i].ko}</small>`))};
  const o=await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(a[b.dataset.i])));alive(d);evt('답',d.i+1,['틀림','아쉬움','맞음'][o.r],o.ko);hush();
- const good=os.find(x=>x.r===2);if(free)SE.ok();else{d.max+=2;d.got+=o.r;if(o.r===2)SE.ok();else SE.bad();if(o.r<2)noteAdd([good])}d.redo=null;
+ const good=os.find(x=>x.r===2);if(free)SE.ok();else{d.max+=2;d.got+=o.r;if(o.r===2)SE.ok();else if(o.r)SE.put();else SE.bad();if(o.r<2)noteAdd([good])}d.redo=null;
  await speak(o.ja,{pitch:1.15,rate:1.1,who:'me'});alive(d);
  if(o.re){await show(o.re[0],o.re[3]||(o.r===2?'bright':o.r===1?'normal':'hmm'));alive(d);$('#bub').innerHTML=bubHTML(...o.re.slice(0,3),true);speak(o.re[1],{pitch:who(o.re[0]).pitch,rate:who(o.re[0]).rate,lip:1})}
  $('#pan').innerHTML=`<div class="miss"><h3>${o.r===2?'좋아요!':free?'첫날이니까 괜찮아요!':o.r===1?'통하긴 해요':'앗, 실수!'}</h3><ul><li><b>${furi(good.ja)}</b>${good.ko}${o===good?`<br>${furi(o.e)}`:''}</li>${o===good?'':`<li class="mine">내가 고른 말: <span class="jp">${furi(o.ja)}</span><br>${furi(o.e)}</li>`}</ul></div><button class="cta" id="nx">다음</button>`;
@@ -161,7 +161,7 @@ const EVAL=[[.88,'初日{しょにち}とは思{おも}えないね！','첫날�
 const grade=d=>{const E=DAYS[d.n].ev,q=d.max?d.got/d.max:0,i=E.findIndex(x=>q>=x[0]);return{star:5-i,ja:E[i][1],ko:E[i][2],raise:E[i][3]}};
 async function s6(d){await scene('22:00','퇴근','#101c44',.32);
  await say(d,'tencho','お疲{つか}れ様{さま}。今日{きょう}はもう上{あ}がっていいよ。','수고했어. 오늘은 이제 퇴근해도 돼.');
- await choose(d,'뭐라고 하고 나갈까요?',[{ja:'お先{さき}に失礼{しつれい}します。',ko:'먼저 실례하겠습니다.',r:2,e:'남은 사람보다 먼저 갈 때 하는 퇴근 인사예요.',re:['tencho','お疲{つか}れ様{さま}！','수고했어!','gentle']},{ja:'お疲{つか}れ様{さま}でした。',ko:'수고하셨습니다.',r:1,e:'이것도 자연스러운 퇴근 인사예요. 먼저 간다는 뜻까지 전하려면 「お先{さき}に失礼{しつれい}します」가 더 정확해요.',re:['tencho','うん、お疲{つか}れ様{さま}！','응, 수고했어!']},{ja:'お先{さき}にどうぞ。',ko:'먼저 하세요.',r:0,e:'점장님에게 먼저 가라고 양보하는 말이 됐어요.',re:['tencho','え、私{わたし}が先{さき}に帰{かえ}るの？','어, 내가 먼저 가라고?']}]);
+ await choose(d,'뭐라고 하고 나갈까요?',[{ja:'お先{さき}に失礼{しつれい}します。',ko:'먼저 실례하겠습니다.',r:2,e:'남은 사람보다 먼저 갈 때 하는 퇴근 인사예요.',re:['tencho','お疲{つか}れ様{さま}！','수고했어!','gentle']},{ja:'お疲{つか}れ様{さま}でした。',ko:'수고하셨습니다.',r:2,e:'이것도 자연스러운 퇴근 인사예요. 남은 사람보다 먼저 간다는 뜻까지 전할 때는 「お先{さき}に失礼{しつれい}します」라고 해요.',re:['tencho','うん、お疲{つか}れ様{さま}！','응, 수고했어!']},{ja:'お先{さき}にどうぞ。',ko:'먼저 하세요.',r:0,e:'점장님에게 먼저 가라고 양보하는 말이 됐어요.',re:['tencho','え、私{わたし}が先{さき}に帰{かえ}るの？','어, 내가 먼저 가라고?']}]);
  const g=grade(d);SE.ok();await say(d,'tencho',g.ja,g.ko,g.star>3?'happy':g.star>1?'bright':'gentle',{cap:`오늘의 평가 ${'★'.repeat(g.star)}${'☆'.repeat(5-g.star)}${g.raise?` · 시급 +${g.raise}엔`:''}`});
  await say(d,'tencho','あの看板{かんばん}ね、ときどき消{き}えるんだ。','저 간판 말이야, 가끔 꺼져.','hmm',{cap:'나가려는데, 점장님이 문밖의 간판을 올려다봤어요.'});
  await say(d,'tencho','……あと少{すこ}しだけ、がんばってもらわないとね。','…조금만 더 버텨 줘야 할 텐데.','gentle',{cap:'간판 이야기인 줄 알았어요. 그때는요.'})}

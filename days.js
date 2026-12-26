@@ -13,10 +13,12 @@ async function s7(d){await narr(d,'22:10','퇴근길',[['밤공기가 차가워�
  await put('あ、明日{あした}は店長{てんちょう}お休{やす}み。二人{ふたり}だけだよ。','아, 내일은 점장님 쉬는 날. 우리 둘뿐이야.');await put('宅配便{たくはいびん}の受付{うけつけ}、教{おし}えるね。……ちょっと怖{こわ}いお客{きゃく}さんが来{く}るかも。','택배 접수 알려 줄게. …조금 무서운 손님이 올지도.');await lineEnd(d)}
 
 /* ── 어제 놓친 말: 내가 못 알아들은 말만 다시 나온다 ── */
+// 뜻이 사실상 같은 두 말인지: 물건, 개수, 거절, 데우기가 겹치면 같은 뜻으로 본다
+const sameKo=(a,b)=>{const f=t=>({o:(t.match(/도시락|빵|가라아게|아이스크림|젓가락|숟가락|빨대|물수건|봉투|늘 먹던/g)||[]).pop(),n:(t.match(/(한|두|세) 개/g)||[]).pop(),x:/안 데|필요 없|집에|그대로|안 살/.test(t),h:/데워/.test(t)&&!/안 데/.test(t)}),p=f(a),q=f(b),like=(u,v)=>!u||!v||u===v;if(p.x!==q.x||p.h!==q.h||!(p.o||p.n||p.h)||!(q.o||q.n||q.h))return false;return like(p.o,q.o)&&like(p.n,q.n)&&!!(p.o&&p.o===q.o||p.n&&p.n===q.n||p.h)};
 async function recall(d,ck,w='rin'){const ls=note().sort((a,b)=>b.c-a.c||b.t-a.t).slice(0,2);if(!ls.length)return;await scene(ck,'출근 전 한마디');
  await say(d,w,'この前{まえ}、聞{き}き取{と}れなかった言葉{ことば}、ちょっと復習{ふくしゅう}しよっか。','지난번에 못 알아들은 말, 잠깐 복습할까?','bright');
  const pool=[...new Set(Object.keys(WHO).flatMap(w=>WHO[w].order?[...Array(6)].flatMap((_,i)=>{const h=WHO.yamada.habit({}),o=WHO[w].order(1+i%3,{},h,i%3);return[...o.lines,...(o.later?[o.later.line]:[])].map(l=>l.ko)}):[]))];
- for(const l of ls){alive(d);const by=teller(l.ja,l.w),me=!by||by==='me'||!who(by),id=me?w:by;await show(id);const os=[l.ko,...pool.filter(k=>k!==l.ko).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
+ for(const l of ls){alive(d);const by=teller(l.ja,l.w),me=!by||by==='me'||!who(by),id=me?w:by;await show(id);const os=[l.ko,...pool.filter(k=>k!==l.ko&&!sameKo(k,l.ko)).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
   $('#bub').innerHTML=`<div class="bub"><p>${mode==='real'&&!noVoice?'<span class="ear on">'+'<i></i>'.repeat(9)+'</span>':furi(l.ja)}</p><div class="who">${me?'내가 했어야 할 말':`그때 ${who(id).n}의 말`}</div></div>`;const rp=()=>{hush();speak(l.ja,me?{who:by==='me'?'me':'',pitch:1.15}:{pitch:who(id).pitch,rate:who(id).rate,lip:1}).then(ok=>ok&&ear(false))};d.redo=rp;rp();
   $('#pan').innerHTML=`<p class="ask">무슨 뜻이었을까요?</p><div class="opts">${os.map((k,i)=>`<button class="op" data-i="${i}">${k}</button>`).join('')}</div><div class="mini"><button id="re">다시 듣기</button></div>`;$('#re').onclick=rp;
   const k=os[await new Promise(r=>$('#pan').querySelectorAll('.op').forEach(b=>b.onclick=()=>r(+b.dataset.i)))];alive(d);const ok=k===l.ko,n=note(),f=n.find(x=>x.ja===l.ja);if(f){f.c+=ok?-1:1;store.set('baito2-note',n.filter(x=>x.c>0))}
