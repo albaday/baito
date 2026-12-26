@@ -45,6 +45,9 @@ const day1=from=>runDay(1,from);
 const LAST=3;
 // 의견을 받을 설문 주소. 비어 있으면 단추가 나오지 않는다
 const SURVEY='';
+// 다음 이야기 소식을 받을 신청서 주소. 비어 있으면 나오지 않는다
+const NEWS='https://docs.google.com/forms/d/e/1FAIpQLSftWG0_Q5Tj0mfWHH7qbTPFU9sm-ioEDdUytX7-4uw56XdJ7w/viewform';
+const newsBox=()=>`<div class="news"><div class="msg">${facePic('rin')}<div><span>린</span><p class="jp" lang="ja">${furi('次{つぎ}のシフト、決{き}まったら連絡{れんらく}するね！')}</p><small>다음 근무 정해지면 연락할게!</small></div></div><a class="cta" id="nw" href="${NEWS}" target="_blank" rel="noopener">다음 이야기 알림 받기</a><p class="nwp">이메일만 적으면 돼요. 다음 이야기가 나오면 알려 드려요.</p></div>`;
 // 체험판을 마친 사람에게 두 가지만 묻는다. 누른 답은 통계로만 모인다
 const ASK3=[['1~3일차, 어땠어요?',[['재미있었어요','fun_3'],['괜찮았어요','fun_2'],['아쉬웠어요','fun_1']]],['7일차까지 다 나오면 얼마까지 낼 것 같아요?',[['9,900원','pay_9900'],['5,900원','pay_5900'],['3,900원','pay_3900'],['사지는 않을래요','pay_0']]]];
 function ask3(e,i=0){if(i>=ASK3.length){store.set('baito2-asked',1);e.innerHTML='<p><b>고마워요!</b> 다음 이야기를 만드는 데 큰 힘이 돼요.</p>';return}e.innerHTML=`<p><b>${ASK3[i][0]}</b></p><div>${ASK3[i][1].map(([t,k])=>`<button class="op" data-k="${k}">${t}</button>`).join('')}</div>`;e.querySelectorAll('button').forEach(b=>b.onclick=()=>{SE.put();stat(b.dataset.k,{mode});ask3(e,i+1)})}
@@ -52,8 +55,8 @@ function payday(d){const g=grade(d),b=dayRec(d.n);b[mode]=Math.max(b[mode]||0,g.
  app.innerHTML=`<div class="sec"><div class="slip"><h2 class="jp">ミナトマート</h2><p>${d.n}일차 급여 명세서</p><p class="stars">${'★'.repeat(g.star)}<span>${'★'.repeat(5-g.star)}</span></p><dl><dt>${nt?'22:00~03:00 (심야 25% 더)':'17:00~22:00 (5시간)'}</dt><dd>${Math.round(w*5*(nt?1.25:1)).toLocaleString()}엔</dd>${(d.rows?d.rows():[]).map(([a,c])=>`<dt>${a}</dt><dd>${c}</dd>`).join('')}<dt>다음 근무 시급</dt><dd><b>${(w+store.get('baito2-raise'+d.n,0)).toLocaleString()}엔</b></dd></dl></div>
  <h2>${mt.length?`오늘 놓친 말${d.miss.length>3?' 3개':''}`:'놓친 말이 하나도 없어요!'}</h2>${mt.length?`<ul class="note">${mt.map((l,i)=>`<li><button data-i="${i}" aria-label="듣기">${PLAY}</button><span>${furi(l.ja)}<small>${l.ko}</small></span></li>`).join('')}</ul>${d.miss.length>3?`<p class="more">나머지 ${d.miss.length-3}개는 알바 노트에 있어요.</p>`:''}`:''}
  <div class="tmr">${facePic(nx?nx.who:'rin')}<div>${nx?`<b>${d.n+1}일차: ${nx.title}</b>${nx.tease}${go?'':'<br><strong>준비 중이에요.</strong>'}`:'<b>6일차: 내가 선배가 되는 날</b>신입이 첫 출근을 해요. 이번엔 내가 가르칠 차례예요.<br><strong>준비 중이에요.</strong>'}</div></div>
- ${go?'':`<p class="fin"><b>${nx?'체험판은 여기까지예요. 끝까지 함께해 줘서 고마워요!':'끝까지 함께해 줘서 고마워요!'}</b>손님 수첩에 새 메모가 적혔어요. 처음 화면에서 펼쳐 보세요.</p>${window.gtag&&!store.get('baito2-asked',0)?`<div class="ask3" id="q3"></div>`:''}${SURVEY?`<a class="cta" href="${SURVEY}" target="_blank" rel="noopener">1분 설문으로 의견 남기기</a>`:''}`}${go?`<button class="cta" id="nd">${d.n+1}일차 출근하기</button><button class="sub" id="hm">${first&&d.n===1?'손님 수첩이 열렸어요! 보러 가기':'처음 화면으로'}</button>`:`<button class="cta" id="hm">처음 화면으로</button>`}</div>`;
- if($('#q3'))ask3($('#q3'));SE.ok();app.querySelectorAll('.note button').forEach(b=>b.onclick=()=>{hush();speak(mt[+b.dataset.i].ja,{rate:.9})});$('#hm').onclick=()=>home();if($('#nd'))$('#nd').onclick=()=>{SE.door();runDay(d.n+1)};scrollTo(0,0)}
+ ${go?'':`<p class="fin"><b>${nx?'체험판은 여기까지예요. 끝까지 함께해 줘서 고마워요!':'끝까지 함께해 줘서 고마워요!'}</b>손님 수첩에 새 메모가 적혔어요. 처음 화면에서 펼쳐 보세요.</p>${window.gtag&&!store.get('baito2-asked',0)?`<div class="ask3" id="q3"></div>`:''}${SURVEY?`<a class="cta" href="${SURVEY}" target="_blank" rel="noopener">1분 설문으로 의견 남기기</a>`:''}${NEWS?newsBox():''}`}${go?`<button class="cta" id="nd">${d.n+1}일차 출근하기</button><button class="sub" id="hm">${first&&d.n===1?'손님 수첩이 열렸어요! 보러 가기':'처음 화면으로'}</button>`:`<button class="${NEWS?'sub':'cta'}" id="hm">처음 화면으로</button>`}</div>`;
+ if($('#q3'))ask3($('#q3'));if($('#nw'))$('#nw').onclick=()=>{SE.put();stat('알림받기_누름',{mode,transport_type:'beacon'})};SE.ok();app.querySelectorAll('.note button').forEach(b=>b.onclick=()=>{hush();speak(mt[+b.dataset.i].ja,{rate:.9})});$('#hm').onclick=()=>home();if($('#nd'))$('#nd').onclick=()=>{SE.door();runDay(d.n+1)};scrollTo(0,0)}
 
 /* ── 처음 화면: 가게 간판 아래에서 린이 맞아 주고, 계산대 앞에 내 출근 카드가 놓여 있다 ── */
 const DATE5=['','4 水','5 木','9 月','10 火','11 水','14 土','15 日']; // 근무 날짜.
